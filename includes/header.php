@@ -29,7 +29,6 @@ $current_cat = $_GET['category'] ?? '';
         </div>
         <div class="flex items-center gap-4">
             <a href="business.php" class="hover:text-white transition">Small Business</a>
-            <a href="education.php" class="hidden md:inline hover:text-white transition">Education</a>
             <a href="promotions.php" class="hidden sm:inline hover:text-white transition">Campaigns</a>
             <a href="contact.php" class="hidden sm:inline hover:text-white transition">Contact</a>
         </div>
@@ -98,7 +97,6 @@ $current_cat = $_GET['category'] ?? '';
                     <a href="about.php" class="mobile-nav-item block py-1.5 text-[#0071e3]" style="transition-delay: 320ms;">About Us &amp; Moments &rarr;</a>
                     <a href="business.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 350ms;">Small Business Solutions</a>
                     <a href="services.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 380ms;">Services, Trade-In &amp; Support</a>
-                    <a href="education.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 440ms;">Student &amp; Teacher Programme</a>
                     <a href="promotions.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 470ms;">Approved Campaigns</a>
                     <a href="contact.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 500ms;">Contact Us</a>
                 </div>

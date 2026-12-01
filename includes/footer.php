@@ -123,7 +123,6 @@
                 <ul class="space-y-1.5 text-[#1d1d1f]">
                     <li><a href="about.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">About GE Tradecom &amp; Moments &rarr;</a></li>
                     <li><a href="business.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Small Business Solutions &rarr;</a></li>
-                    <li><a href="education.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Student &amp; Teacher Programme &rarr;</a></li>
                     <li><a href="promotions.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Approved Campaigns &rarr;</a></li>
                     <li><a href="services.php#service-centres" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Authorised Service Centres &rarr;</a></li>
                 </ul>
@@ -227,7 +226,6 @@ const CURTAIN_DATA = {
         ],
         tertiaryTitle: 'Programmes & Support',
         tertiary: [
-            { label: 'Student & Teacher Programme', href: 'education.php' },
             { label: 'Contact & Escalation Desk', href: 'contact.php' },
             { label: 'Talk to a Specialist', action: "openEnquiryModal('specialist', 'Mac Consultation')" }
         ]
@@ -238,8 +236,7 @@ const CURTAIN_DATA = {
             { label: 'Explore All iPad', href: 'products.php?category=iPad' },
             { label: 'iPad Pro', href: 'product-details.php?slug=ipad-pro' },
             { label: 'iPad Air', href: 'product-details.php?slug=ipad-air' },
-            { label: 'Apple Pencil Pro', href: 'product-details.php?slug=apple-pencil-pro' },
-            { label: 'iPad for Education', href: 'education.php' }
+            { label: 'iPad for Business', href: 'business.php' }
         ],
         secondaryTitle: 'Assam Channel',
         secondary: [

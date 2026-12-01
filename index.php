@@ -253,10 +253,7 @@ unset($_SESSION['flash_message']);
             </div>
             <div class="relative z-10 pt-8 flex flex-wrap gap-3">
                 <a href="business.php" class="btn-tactile px-5 py-2.5 rounded-full bg-[#1d1d1f] hover:bg-black text-white text-[13px] font-medium transition">
-                    Small Business
-                </a>
-                <a href="education.php" class="btn-tactile px-5 py-2.5 rounded-full bg-white hover:bg-[#e8e8ed] text-[#1d1d1f] border border-[#d2d2d7] text-[13px] font-medium transition">
-                    Education Programme
+                    Business &amp; Institutional
                 </a>
             </div>
         </div>
