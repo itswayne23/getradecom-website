@@ -8,7 +8,7 @@
             <img src="assets/images/getradecom-logo.png" alt="GE Tradecom Pvt. Ltd." class="h-9 w-auto object-contain">
             <p>
                 <strong class="font-semibold text-[#1d1d1f]">Distributor Corporate Governance Notice:</strong>
-                <?= e(SITE_NAME) ?> operates as an Apple Authorised Distributor in Assam focused on public product discovery, B2B consultation, education eligibility guidance, approved campaigns, and authorised service discovery. Trade-in evaluations, financing/EMI terms, and after-sales support are subject to official Apple &amp; partner programme terms.
+                <?= e(SITE_NAME) ?> operates as an Apple Authorised Distributor in Assam focused on Product Distributor services, B2B consultation, approved campaigns, and authorised service guidance. Trade-in evaluations, financing/EMI terms, and after-sales support are subject to official Apple &amp; partner programme terms.
             </p>
         </div>
 
@@ -30,7 +30,6 @@
                     <li><a href="about.php" class="hover:text-[#1d1d1f] hover:underline transition">About Us &amp; Story</a></li>
                     <li><a href="about.php#moments" class="hover:text-[#1d1d1f] hover:underline transition">Meetings &amp; Milestones</a></li>
                     <li><a href="business.php" class="hover:text-[#1d1d1f] hover:underline transition">Small Business Solutions</a></li>
-                    <li><a href="education.php" class="hover:text-[#1d1d1f] hover:underline transition">Student &amp; Teacher Programme</a></li>
                     <li><a href="promotions.php" class="hover:text-[#1d1d1f] hover:underline transition">Approved Campaigns</a></li>
                 </ul>
             </div>
@@ -341,7 +340,6 @@ const CURTAIN_DATA = {
         secondaryTitle: 'Programmes',
         secondary: [
             { label: 'Small Business Solutions', href: 'business.php' },
-            { label: 'Student & Teacher Programme', href: 'education.php' },
             { label: 'Approved Campaigns', href: 'promotions.php' }
         ],
         tertiaryTitle: 'Connect',
@@ -350,10 +348,9 @@ const CURTAIN_DATA = {
         ]
     },
     Business: {
-        primaryTitle: 'Business & Education',
+        primaryTitle: 'Business Solutions',
         primary: [
             { label: 'Small Business Solutions', href: 'business.php' },
-            { label: 'Student & Teacher Programme', href: 'education.php' },
             { label: 'Approved Assam Campaigns', href: 'promotions.php' }
         ],
         secondaryTitle: 'Enterprise Services',

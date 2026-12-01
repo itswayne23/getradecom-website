@@ -124,7 +124,7 @@ unset($_SESSION['flash_message']);
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
             <div class="reveal-card apple-card bg-white rounded-[26px] p-8 border border-black/[0.04]">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">01 / Product Discovery</span>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">01 / Product Distributor</span>
                 <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mt-2 mb-2">Verified Portfolio &amp; Specs</h3>
                 <p class="text-[14px] text-[#6e6e73] leading-relaxed">
                     Browse the Apple lineup across 6 categories, compare specifications side by side, and register for back-in-stock notifications.
@@ -246,9 +246,9 @@ unset($_SESSION['flash_message']);
             <div class="absolute -right-10 -bottom-10 w-52 h-52 rounded-full bg-[#0071e3]/10 blur-3xl pointer-events-none"></div>
             <div class="relative z-10">
                 <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Enterprise &amp; Campus</span>
-                <h3 class="font-display text-3xl font-semibold tracking-tight mt-2 mb-2">Business &amp; Education Solutions</h3>
+                <h3 class="font-display text-3xl font-semibold tracking-tight mt-2 mb-2">Business and Institutional Solution</h3>
                 <p class="text-[15px] text-[#6e6e73] max-w-md leading-relaxed">
-                    Structured Mac &amp; iPad fleet consultation for Assam SMEs and institutions, plus eligibility-led student and teacher guidance.
+                    Mac &amp; iPad fleet consultation and bulk supply for Assam businesses and institutions.
                 </p>
             </div>
             <div class="relative z-10 pt-8 flex flex-wrap gap-3">
