@@ -89,6 +89,12 @@ function get_product_color_images(string $slug): array {
             'Silver'   => 'assets/images/products/iphone-18-pro-silver.png',
             'Black'    => 'assets/images/products/iphone-18-pro-black.png',
         ],
+        'iphone-18-pro-max' => [
+            'Burgundy' => 'assets/images/products/iphone-18-pro-max-burgundy.png',
+            'Glacier'  => 'assets/images/products/iphone-18-pro-max-glacier.png',
+            'Silver'   => 'assets/images/products/iphone-18-pro-max-silver.png',
+            'Black'    => 'assets/images/products/iphone-18-pro-max-black.png',
+        ],
         'iphone-air' => [
             'Sky Blue'    => 'assets/images/products/iphone-air-sky-blue.png',
             'Cloud White' => 'assets/images/products/iphone-air-cloud-white.png',

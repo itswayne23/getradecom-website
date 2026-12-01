@@ -4,7 +4,7 @@ $page_title = 'Corporate Portfolio — Apple Distribution & Assam Channel Networ
 require_once 'includes/header.php';
 
 // Fetch featured products from MySQL
-$stmt = $pdo->query("SELECT * FROM products WHERE is_featured = 1 AND is_active = 1 ORDER BY id ASC LIMIT 6");
+$stmt = $pdo->query("SELECT * FROM products WHERE is_featured = 1 AND is_active = 1 ORDER BY id ASC LIMIT 9");
 $featured_products = $stmt->fetchAll();
 
 // Flash message after form submission

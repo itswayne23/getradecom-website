@@ -256,6 +256,7 @@ const CURTAIN_DATA = {
             { label: 'Explore All iPhone', href: 'products.php?category=iPhone' },
             { label: 'iPhone Duo', href: 'product-details.php?slug=iphone-duo' },
             { label: 'iPhone 18 Pro', href: 'product-details.php?slug=iphone-18-pro' },
+            { label: 'iPhone 18 Pro Max', href: 'product-details.php?slug=iphone-18-pro-max' },
             { label: 'iPhone Air', href: 'product-details.php?slug=iphone-air' },
             { label: 'iPhone for Business Mobility', href: 'business.php' }
         ],
