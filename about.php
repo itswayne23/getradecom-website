@@ -7,6 +7,26 @@ require_once 'includes/header.php';
 // Drop real meeting photos into assets/images/about/ and set 'image' => 'assets/images/about/your-photo.jpg'
 $moments = [
     [
+        'title'    => 'Traditional Assamese Gamosa Welcome',
+        'category' => 'Welcome & Inauguration',
+        'date'     => '9 September 2026',
+        'location' => 'Hotel Mayfair Spring Valley Resort, Sonapur, Assam',
+        'caption'  => 'Welcoming guests and Apple channel partners with the traditional Assamese Gamosa upon arrival at Jigar 2026.',
+        'image'    => 'assets/images/about/jigar-16-gamosa-welcome.jpg',
+        'pos'      => 'object-top',
+        'accent'   => 'from-[#0a192f] via-[#112240] to-[#1d4ed8]',
+    ],
+    [
+        'title'    => 'Ceremonial Lamp Lighting Inauguration',
+        'category' => 'Welcome & Inauguration',
+        'date'     => '9 September 2026',
+        'location' => 'Hotel Mayfair Spring Valley Resort, Sonapur, Assam',
+        'caption'  => 'Inaugurating Jigar — Apple Partners Connect 2026 with the traditional lighting of the ceremonial lamp on stage.',
+        'image'    => 'assets/images/about/jigar-17-lamp-lighting.jpg',
+        'pos'      => 'object-top',
+        'accent'   => 'from-[#161617] via-[#2c1654] to-[#6d28d9]',
+    ],
+    [
         'title'    => 'Jigar 2026 Keynote Address',
         'category' => 'Keynotes & Leadership',
         'date'     => '9 September 2026',
@@ -25,6 +45,16 @@ $moments = [
         'image'    => 'assets/images/about/jigar-02-podium-briefing.png',
         'pos'      => 'object-top',
         'accent'   => 'from-[#161617] via-[#2c1654] to-[#6d28d9]',
+    ],
+    [
+        'title'    => '#I ❤️ iPHONE Partner Showcase',
+        'category' => 'Partner Summit',
+        'date'     => '9 September 2026',
+        'location' => 'Hotel Mayfair Spring Valley Resort, Sonapur, Assam',
+        'caption'  => 'Apple partners posing together at the signature #I ❤️ iPHONE installation during Jigar 2026.',
+        'image'    => 'assets/images/about/jigar-18-iphone-stage-group.jpg',
+        'pos'      => 'object-top',
+        'accent'   => 'from-[#0f172a] via-[#1e293b] to-[#0284c7]',
     ],
     [
         'title'    => 'Jigar — Apple Partners Connect 2026 Group Portrait',
@@ -57,6 +87,26 @@ $moments = [
         'accent'   => 'from-[#06202a] via-[#0f3d4c] to-[#0d9488]',
     ],
     [
+        'title'    => '$ Attach Champion — GE Tradecom Pvt Ltd',
+        'category' => 'Awards & Recognition',
+        'date'     => '9 September 2026',
+        'location' => 'Hotel Mayfair Spring Valley Resort, Sonapur, Assam',
+        'caption'  => 'A moment of pride as GE Tradecom Pvt Ltd is honoured as $ Attach Champion at Jigar Apple Partner Connect 2026.',
+        'image'    => 'assets/images/about/jigar-19-attach-champion.jpg',
+        'pos'      => 'object-center',
+        'accent'   => 'from-[#1c1917] via-[#451a03] to-[#d97706]',
+    ],
+    [
+        'title'    => 'Jigar 2026 $ Attach Award Plaque',
+        'category' => 'Awards & Recognition',
+        'date'     => '9 September 2026',
+        'location' => 'Hotel Mayfair Spring Valley Resort, Sonapur, Assam',
+        'caption'  => 'Framed Jigar Apple Partner Connect 2026 $ Attach recognition awarded to GE Tradecom Pvt Ltd.',
+        'image'    => 'assets/images/about/jigar-20-attach-plaque.jpg',
+        'pos'      => 'object-center',
+        'accent'   => 'from-[#18181b] via-[#3f1d2b] to-[#be185d]',
+    ],
+    [
         'title'    => 'Partner Excellence Recognition',
         'category' => 'Awards & Recognition',
         'date'     => '9 September 2026',
@@ -85,6 +135,16 @@ $moments = [
         'image'    => 'assets/images/about/jigar-08-award-presentation-3.png',
         'pos'      => 'object-top',
         'accent'   => 'from-[#161617] via-[#2c1654] to-[#6d28d9]',
+    ],
+    [
+        'title'    => 'Partner Recognition on Main Stage',
+        'category' => 'Awards & Recognition',
+        'date'     => '9 September 2026',
+        'location' => 'Hotel Mayfair Spring Valley Resort, Sonapur, Assam',
+        'caption'  => 'Presenting the Assam heritage Jigar 2026 memento to channel partners on the main stage.',
+        'image'    => 'assets/images/about/jigar-21-award-presentation-4.png',
+        'pos'      => 'object-top',
+        'accent'   => 'from-[#0f172a] via-[#1e293b] to-[#0284c7]',
     ],
     [
         'title'    => 'Milestone Award Recipients',
@@ -248,7 +308,7 @@ $moments = [
     <div id="moments-marquee-view" class="marquee-wrapper space-y-5">
         <?php for ($row = 0; $row < 2; $row++):
             $trackClass = $row === 0 ? 'marquee-track-left' : 'marquee-track-right';
-            $rowItems = $row === 0 ? array_slice($moments, 0, 8) : array_slice($moments, 8);
+            $rowItems = $row === 0 ? array_slice($moments, 0, 11) : array_slice($moments, 11);
             $loopItems = array_merge($rowItems, $rowItems);
         ?>
         <div class="<?= $trackClass ?> gap-5 px-3">
