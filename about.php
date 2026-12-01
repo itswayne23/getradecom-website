@@ -7,58 +7,154 @@ require_once 'includes/header.php';
 // Drop real meeting photos into assets/images/about/ and set 'image' => 'assets/images/about/your-photo.jpg'
 $moments = [
     [
-        'title'    => 'Assam Leadership & Distribution Review',
-        'category' => 'Leadership Meetings',
-        'date'     => 'November 2026',
-        'location' => 'Guwahati HQ, Assam',
-        'caption'  => 'Quarterly executive alignment on Assam distribution targets, enterprise readiness, and Apple brand governance.',
-        'image'    => '',
+        'title'    => 'Jigar 2026 Keynote Address',
+        'category' => 'Keynotes & Leadership',
+        'date'     => '9 September 2026',
+        'location' => 'Hotel Mayfair Spring Valley Resort, Sonapur, Assam',
+        'caption'  => 'Opening keynote at Jigar — Apple Partners Connect 2026, setting the vision for Assam’s Apple partner ecosystem.',
+        'image'    => 'assets/images/about/jigar-01-keynote-address.jpg',
+        'pos'      => 'object-top',
         'accent'   => 'from-[#0a192f] via-[#112240] to-[#1d4ed8]',
     ],
     [
-        'title'    => 'Apple Channel Strategy Summit',
-        'category' => 'Partner Summits',
-        'date'     => 'October 2026',
-        'location' => 'Guwahati, Assam',
-        'caption'  => 'Strategic planning session covering upcoming Mac, iPad, and iPhone product launches across Northeast India.',
-        'image'    => '',
+        'title'    => 'Channel Strategy & Product Briefing',
+        'category' => 'Keynotes & Leadership',
+        'date'     => '9 September 2026',
+        'location' => 'Hotel Mayfair Spring Valley Resort, Sonapur, Assam',
+        'caption'  => 'Executive briefing on Apple portfolio growth, customer experience standards, and regional distribution readiness.',
+        'image'    => 'assets/images/about/jigar-02-podium-briefing.png',
+        'pos'      => 'object-top',
         'accent'   => 'from-[#161617] via-[#2c1654] to-[#6d28d9]',
     ],
     [
-        'title'    => 'Enterprise & Campus Enablement Briefing',
-        'category' => 'Leadership Meetings',
-        'date'     => 'October 2026',
-        'location' => 'Kamrup Metro, Assam',
-        'caption'  => 'Reviewing Apple Business Manager and institutional iPad/Mac deployment workflows with regional leads.',
-        'image'    => '',
+        'title'    => 'Jigar — Apple Partners Connect 2026 Group Portrait',
+        'category' => 'Partner Summit',
+        'date'     => '9 September 2026',
+        'location' => 'Hotel Mayfair Spring Valley Resort, Sonapur, Assam',
+        'caption'  => 'GE Tradecom leadership alongside Apple channel partners from across Assam gathered on stage at Jigar 2026.',
+        'image'    => 'assets/images/about/jigar-03-partners-group.jpg',
+        'pos'      => 'object-center',
         'accent'   => 'from-[#0f172a] via-[#1e293b] to-[#0284c7]',
     ],
     [
-        'title'    => 'GE Tradecom Annual Team Meet',
-        'category' => 'Team & Events',
-        'date'     => 'September 2026',
-        'location' => 'Guwahati, Assam',
-        'caption'  => 'Bringing together operations, B2B specialists, and support teams to celebrate milestones and service standards.',
-        'image'    => '',
+        'title'    => 'Leadership & Partner Connect',
+        'category' => 'Partner Summit',
+        'date'     => '9 September 2026',
+        'location' => 'Hotel Mayfair Spring Valley Resort, Sonapur, Assam',
+        'caption'  => 'Warm exchanges and one-on-one conversations strengthening long-term retail and enterprise partnerships.',
+        'image'    => 'assets/images/about/jigar-04-leadership-connect.jpg',
+        'pos'      => 'object-top',
         'accent'   => 'from-[#18181b] via-[#3f1d2b] to-[#be185d]',
     ],
     [
-        'title'    => 'Service Excellence & Care Desk Review',
-        'category' => 'Team & Events',
-        'date'     => 'August 2026',
-        'location' => 'Assam Operations',
-        'caption'  => 'Aligning escalation SLAs, customer support protocols, and official warranty guidance.',
-        'image'    => '',
+        'title'    => 'Assamese Welcome & Partner Hospitality',
+        'category' => 'Partner Summit',
+        'date'     => '9 September 2026',
+        'location' => 'Hotel Mayfair Spring Valley Resort, Sonapur, Assam',
+        'caption'  => 'Partners welcomed with traditional Assamese Gamosa ahead of the evening recognitions and celebrations.',
+        'image'    => 'assets/images/about/jigar-05-partner-hospitality.png',
+        'pos'      => 'object-top',
         'accent'   => 'from-[#06202a] via-[#0f3d4c] to-[#0d9488]',
     ],
     [
-        'title'    => 'Northeast Business & Education Roundtable',
-        'category' => 'Partner Summits',
-        'date'     => 'July 2026',
-        'location' => 'Guwahati, Assam',
-        'caption'  => 'Engaging institutional decision-makers and corporate IT leaders on Apple Silicon adoption.',
-        'image'    => '',
+        'title'    => 'Partner Excellence Recognition',
+        'category' => 'Awards & Recognition',
+        'date'     => '9 September 2026',
+        'location' => 'Hotel Mayfair Spring Valley Resort, Sonapur, Assam',
+        'caption'  => 'Presenting the framed Jigar 2026 memento in appreciation of outstanding regional partner performance.',
+        'image'    => 'assets/images/about/jigar-06-award-presentation-1.png',
+        'pos'      => 'object-top',
         'accent'   => 'from-[#1c1917] via-[#451a03] to-[#d97706]',
+    ],
+    [
+        'title'    => 'Assam Channel Achievement Honour',
+        'category' => 'Awards & Recognition',
+        'date'     => '9 September 2026',
+        'location' => 'Hotel Mayfair Spring Valley Resort, Sonapur, Assam',
+        'caption'  => 'Celebrating top-performing Apple partners for consistent customer trust and retail execution.',
+        'image'    => 'assets/images/about/jigar-07-award-presentation-2.png',
+        'pos'      => 'object-top',
+        'accent'   => 'from-[#0a192f] via-[#112240] to-[#1d4ed8]',
+    ],
+    [
+        'title'    => 'Leadership Appreciation Memento',
+        'category' => 'Awards & Recognition',
+        'date'     => '9 September 2026',
+        'location' => 'Hotel Mayfair Spring Valley Resort, Sonapur, Assam',
+        'caption'  => 'Honouring key contributors to GE Tradecom’s expanding Apple footprint across Assam.',
+        'image'    => 'assets/images/about/jigar-08-award-presentation-3.png',
+        'pos'      => 'object-top',
+        'accent'   => 'from-[#161617] via-[#2c1654] to-[#6d28d9]',
+    ],
+    [
+        'title'    => 'Milestone Award Recipients',
+        'category' => 'Awards & Recognition',
+        'date'     => '9 September 2026',
+        'location' => 'Hotel Mayfair Spring Valley Resort, Sonapur, Assam',
+        'caption'  => 'Award winners sharing the stage with their Jigar — Apple Partners Connect 2026 mementos.',
+        'image'    => 'assets/images/about/jigar-09-award-recipients.jpg',
+        'pos'      => 'object-top',
+        'accent'   => 'from-[#0f172a] via-[#1e293b] to-[#0284c7]',
+    ],
+    [
+        'title'    => 'Traditional Ganesh Vandana Opening',
+        'category' => 'Cultural & Gala',
+        'date'     => '9 September 2026',
+        'location' => 'Hotel Mayfair Spring Valley Resort, Sonapur, Assam',
+        'caption'  => 'An auspicious classical Ganesh Vandana invocation inaugurating the evening cultural showcase.',
+        'image'    => 'assets/images/about/jigar-10-ganesh-vandana.png',
+        'pos'      => 'object-top',
+        'accent'   => 'from-[#18181b] via-[#3f1d2b] to-[#be185d]',
+    ],
+    [
+        'title'    => 'Rhythms of Tradition on Stage',
+        'category' => 'Cultural & Gala',
+        'date'     => '9 September 2026',
+        'location' => 'Hotel Mayfair Spring Valley Resort, Sonapur, Assam',
+        'caption'  => 'Vibrant percussion and traditional choreography energising the Jigar 2026 main stage.',
+        'image'    => 'assets/images/about/jigar-11-cultural-dance.png',
+        'pos'      => 'object-center',
+        'accent'   => 'from-[#06202a] via-[#0f3d4c] to-[#0d9488]',
+    ],
+    [
+        'title'    => 'Starlight Stage Choreography',
+        'category' => 'Cultural & Gala',
+        'date'     => '9 September 2026',
+        'location' => 'Hotel Mayfair Spring Valley Resort, Sonapur, Assam',
+        'caption'  => 'Dancers lighting up the evening showcase with high-energy contemporary stage productions.',
+        'image'    => 'assets/images/about/jigar-12-stage-showcase.jpg',
+        'pos'      => 'object-center',
+        'accent'   => 'from-[#1c1917] via-[#451a03] to-[#d97706]',
+    ],
+    [
+        'title'    => 'Ensemble Cultural Performance',
+        'category' => 'Cultural & Gala',
+        'date'     => '9 September 2026',
+        'location' => 'Hotel Mayfair Spring Valley Resort, Sonapur, Assam',
+        'caption'  => 'Colourful ensemble performance bringing together heritage motifs and modern stagecraft.',
+        'image'    => 'assets/images/about/jigar-13-ensemble-performance.png',
+        'pos'      => 'object-top',
+        'accent'   => 'from-[#0a192f] via-[#112240] to-[#1d4ed8]',
+    ],
+    [
+        'title'    => 'Live Concert & Musical Evening',
+        'category' => 'Cultural & Gala',
+        'date'     => '9 September 2026',
+        'location' => 'Hotel Mayfair Spring Valley Resort, Sonapur, Assam',
+        'caption'  => 'Live vocal and band performance keeping the celebration vibrant into the night.',
+        'image'    => 'assets/images/about/jigar-14-live-music.png',
+        'pos'      => 'object-top',
+        'accent'   => 'from-[#161617] via-[#2c1654] to-[#6d28d9]',
+    ],
+    [
+        'title'    => 'Gala Banquet & Celebration Dinner',
+        'category' => 'Cultural & Gala',
+        'date'     => '9 September 2026',
+        'location' => 'Hotel Mayfair Spring Valley Resort, Sonapur, Assam',
+        'caption'  => 'Partners and leadership dining together beneath the illuminated gala stage at Hotel Mayfair Spring Valley Resort.',
+        'image'    => 'assets/images/about/jigar-15-gala-banquet.png',
+        'pos'      => 'object-center',
+        'accent'   => 'from-[#0f172a] via-[#1e293b] to-[#0284c7]',
     ],
 ];
 ?>
@@ -152,7 +248,7 @@ $moments = [
     <div id="moments-marquee-view" class="marquee-wrapper space-y-5">
         <?php for ($row = 0; $row < 2; $row++):
             $trackClass = $row === 0 ? 'marquee-track-left' : 'marquee-track-right';
-            $rowItems = $row === 0 ? $moments : array_reverse($moments);
+            $rowItems = $row === 0 ? array_slice($moments, 0, 8) : array_slice($moments, 8);
             $loopItems = array_merge($rowItems, $rowItems);
         ?>
         <div class="<?= $trackClass ?> gap-5 px-3">
@@ -163,7 +259,7 @@ $moments = [
                     class="group relative w-[320px] sm:w-[370px] h-[230px] rounded-[26px] overflow-hidden shrink-0 border border-black/[0.06] shadow-sm hover:shadow-xl transition-all duration-500 cursor-pointer">
                 <?php if (!empty($m['image'])): ?>
                     <img src="<?= e($m['image']) ?>" alt="<?= e($m['title']) ?>"
-                         class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                         class="absolute inset-0 w-full h-full object-cover <?= e($m['pos'] ?? 'object-center') ?> transition-transform duration-700 group-hover:scale-105">
                 <?php else: ?>
                     <div class="absolute inset-0 bg-gradient-to-br <?= e($m['accent']) ?> transition-transform duration-700 group-hover:scale-105"></div>
                     <div class="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(255,255,255,0.16),transparent_55%)]"></div>
@@ -243,8 +339,8 @@ function openMomentLightbox(idx) {
 
     const vis = document.getElementById('lb-visual');
     if (m.image) {
-        vis.className = 'h-64 sm:h-80 w-full relative bg-black';
-        vis.innerHTML = `<img src="${m.image}" alt="${m.title}" class="w-full h-full object-cover">`;
+        vis.className = 'h-72 sm:h-96 w-full relative bg-black flex items-center justify-center';
+        vis.innerHTML = `<img src="${m.image}" alt="${m.title}" class="w-full h-full object-contain">`;
     } else {
         vis.className = `h-64 sm:h-80 w-full relative flex items-center justify-center bg-gradient-to-br ${m.accent}`;
         vis.innerHTML = `<div class="text-center px-6"><div class="text-xs uppercase tracking-widest text-white/60 mb-2">Photo Slot Ready</div><div class="font-display text-xl text-white/90">${m.title}</div></div>`;
