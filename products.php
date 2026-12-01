@@ -26,7 +26,7 @@ if ($search !== '') {
     $params[':q3'] = $like;
 }
 
-$sql .= " ORDER BY is_featured DESC, id ASC";
+$sql .= " ORDER BY FIELD(category, 'iPhone', 'Mac', 'iPad', 'Watch', 'AirPods', 'TV & Home'), FIELD(slug, 'iphone-duo', 'iphone-18-pro-max', 'iphone-18-pro', 'iphone-air', 'iphone-17', 'iphone-17e', 'iphone-16'), id ASC";
 $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 $products = $stmt->fetchAll();
