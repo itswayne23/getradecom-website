@@ -17,13 +17,13 @@ unset($_SESSION['flash_message']);
 <section class="hero-titanium-glow text-white py-20 border-b border-white/10">
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
         <span class="inline-block text-[11px] font-semibold uppercase tracking-widest text-[#2997ff] mb-3">
-            GE Tradecom B2B &amp; Institutional Channel &mdash; Assam
+            Become a Partner &amp; B2B Channel &mdash; Assam
         </span>
         <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight max-w-3xl leading-[1.08]">
-            Apple Solutions for Businesses &amp; Institutions.
+            Partner with GE Tradecom for Apple Distribution.
         </h1>
         <p class="text-[#a1a1a6] text-[16px] sm:text-[18px] mt-5 max-w-2xl leading-relaxed">
-            Connect with GE Tradecom Pvt Ltd for productivity, security, device management guidance, bulk enquiries, and authorised partner fulfilment across Assam SMEs, offices, clinics, and enterprises.
+            Looking to retail Apple or procure enterprise fleets across Assam? Connect with GE Tradecom Pvt Ltd for the right SKUs, structured inventory allocation, distributor pricing, and disciplined supply chain execution.
         </p>
     </div>
 </section>
@@ -65,8 +65,8 @@ unset($_SESSION['flash_message']);
 
     <!-- Bulk & Business Enquiry Form -->
     <div id="b2b-form" class="bg-[#fbfbfd] border border-[#d2d2d7]/80 rounded-[32px] p-8 sm:p-12 shadow-sm max-w-4xl mx-auto">
-        <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">B2B &amp; Institutional Concierge</span>
-        <h2 class="font-display text-3xl font-semibold tracking-tight text-[#1d1d1f] mt-1 mb-2">Submit a Business or Bulk Enquiry</h2>
+        <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Authorized B2B &amp; Retail Purchasing</span>
+        <h2 class="font-display text-3xl font-semibold tracking-tight text-[#1d1d1f] mt-1 mb-2">Request Stock Allocation or Bulk Enquiry</h2>
         <p class="text-[14px] text-[#6e6e73] mb-8">
             Provide your organisation details and requirements. Commercial quotations and fulfilment are coordinated through authorised channel partners subject to approval.
         </p>

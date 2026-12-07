@@ -87,12 +87,13 @@ unset($_SESSION['flash_message']);
     <!-- Pickup / Delivery & Apple Hardware Care Clarification -->
     <div id="pickup-delivery" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="reveal-card motion-card bg-[#fbfbfd] border border-[#d2d2d7]/70 rounded-[28px] p-8">
-            <h2 class="font-display text-xl font-semibold text-[#1d1d1f] mb-2">Fulfilment &amp; Delivery Guidance</h2>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">Authorized B2B Purchasing</span>
+            <h2 class="font-display text-xl font-semibold text-[#1d1d1f] mt-1.5 mb-2">Looking for Distributor Stock &amp; Allocation?</h2>
             <p class="text-[14px] text-[#6e6e73] leading-relaxed mb-5">
-                GE Tradecom Pvt Ltd operates as an Apple Authorised Distributor across Assam. Fulfilment and delivery timelines are confirmed directly by our operations team based on stock allocation and district location.
+                Connect with GE Tradecom Pvt Ltd to access distributor pricing, confirm Assam warehouse stock availability, and coordinate bulk B2B or retail channel orders with timely fulfilment.
             </p>
-            <a href="contact.php" class="text-[13px] font-medium text-[#0071e3] hover:underline apple-link-arrow">
-                <span>Contact Our Distribution Desk</span>
+            <a href="business.php#b2b-form" class="text-[13px] font-medium text-[#0071e3] hover:underline apple-link-arrow">
+                <span>Submit B2B / Partner Stock Enquiry</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
             </a>
         </div>

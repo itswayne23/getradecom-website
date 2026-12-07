@@ -46,10 +46,10 @@ unset($_SESSION['flash_message']);
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">GE Tradecom Portfolio Lineup</span>
-                <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-[#1d1d1f] mt-1">Products &amp; Compare</h1>
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Authorized Brand Portfolio &middot; GE Tradecom Pvt Ltd</span>
+                <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-[#1d1d1f] mt-1">Products &amp; Distribution</h1>
                 <p class="text-[#6e6e73] text-[15px] sm:text-[17px] mt-2 max-w-2xl">
-                    Browse specifications across Apple categories, compare up to 3 models side by side, register for stock notifications, or connect with our specialist desk.
+                    Direct Apple distribution across iPhone, Mac, iPad, Apple Watch, AirPods, and TV &amp; Home &mdash; compare up to 3 models side by side, request stock alerts, or connect with our B2B desk.
                 </p>
             </div>
 

@@ -67,11 +67,11 @@ unset($_SESSION['flash_message']);
 
     <div class="relative z-10 max-w-[1080px] mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-14 text-center">
         <h1 class="font-display text-4xl sm:text-6xl lg:text-[68px] font-semibold tracking-tight leading-[1.05] mb-4">
-            Apple Distribution <span class="text-[#86868b] font-normal">for</span> <span class="ai-gradient-text">Assam</span>
+            Official Apple <span class="text-[#86868b] font-normal">Distributor for</span> <span class="ai-gradient-text">Assam</span>
         </h1>
 
         <p class="text-[17px] sm:text-[21px] text-[#a1a1a6] font-normal max-w-2xl mx-auto leading-relaxed mb-8">
-            Corporate portfolio &amp; distribution hub for GE Tradecom Pvt Ltd &mdash; connecting Assam consumers, businesses, and channel partners with the official Apple ecosystem.
+            Premium Apple distribution with disciplined execution &mdash; structured inventory planning, supply chain efficiency, and reliable availability across Assam for retail partners, businesses, and consumers.
         </p>
 
         <div class="flex flex-wrap justify-center items-center gap-3.5 mb-12">
@@ -93,35 +93,35 @@ unset($_SESSION['flash_message']);
 <section class="hero-light-stage border-b border-black/[0.06]">
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-16">
         <div class="max-w-3xl mb-10">
-            <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Corporate Profile &middot; GE Tradecom Pvt Ltd</span>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">The Discipline of Distribution &middot; GE Tradecom Pvt Ltd</span>
             <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#1d1d1f] mt-1 mb-3">
-                Genuine Apple hardware and specialist support across Assam.
+                Premium Apple distribution with disciplined execution.
             </h2>
             <p class="text-[15px] sm:text-[17px] text-[#6e6e73] leading-relaxed">
-                Official Apple distribution, supply chain solutions, and specialist support across Assam &mdash; connecting consumers, businesses, and enterprises with genuine Apple products.
+                GE Tradecom Pvt Ltd operates Apple distribution across Assam with a focus on execution discipline, structured inventory planning, and consistent channel standards &mdash; ensuring reliable availability and steady sell-through.
             </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
             <div class="reveal-card apple-card bg-white rounded-[26px] p-8 border border-black/[0.04]">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">01 / Product Distributor</span>
-                <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mt-2 mb-2">Verified Portfolio &amp; Specs</h3>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">01 / Market Positioning</span>
+                <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mt-2 mb-2">Disciplined Inventory &amp; Standards</h3>
                 <p class="text-[14px] text-[#6e6e73] leading-relaxed">
-                    Browse the Apple lineup across 6 categories, compare specifications side by side, and register for back-in-stock notifications.
+                    Structured inventory planning and control, brand-defined pricing alignment, and consistent execution across our Assam Apple portfolio.
                 </p>
             </div>
             <div class="reveal-card apple-card bg-white rounded-[26px] p-8 border border-black/[0.04]">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">02 / Channel Governance</span>
-                <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mt-2 mb-2">Official Distribution &amp; Supply Chain</h3>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">02 / Execution Role</span>
+                <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mt-2 mb-2">Supply Chain &amp; Stock Reliability</h3>
                 <p class="text-[14px] text-[#6e6e73] leading-relaxed">
-                    Genuine Apple hardware distribution, streamlined supply chain logistics, and trade-in/financing information across Assam.
+                    High-tier logistics, regulatory compliance, and streamlined processes that enhance supply chain efficiency and ensure timely delivery.
                 </p>
             </div>
             <div class="reveal-card apple-card bg-white rounded-[26px] p-8 border border-black/[0.04]">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">03 / Enterprise &amp; Supply Chain</span>
-                <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mt-2 mb-2">B2B &amp; Supply Chain Solutions</h3>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">03 / Partner Network</span>
+                <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mt-2 mb-2">Retail &amp; B2B Channel Support</h3>
                 <p class="text-[14px] text-[#6e6e73] leading-relaxed">
-                    Streamlined Apple product distribution, supply chain efficiency, and dedicated corporate consultations across Assam.
+                    Dedicated partner onboarding, bulk B2B stock allocation, and pre-sales product guidance for businesses and retail partners across Assam.
                 </p>
             </div>
         </div>
@@ -168,17 +168,17 @@ unset($_SESSION['flash_message']);
 <!-- Two-Up Apple Promo Grid (Assam Network + B2B & Supply Chain) -->
 <section class="max-w-[1200px] mx-auto px-4 sm:px-6 pt-12">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- Tile 1: About GE Tradecom & Moments -->
+        <!-- Tile 1: Recognition & Moments -->
         <div class="reveal-card apple-card rounded-[28px] bg-[#161617] text-white p-9 sm:p-11 flex flex-col justify-between min-h-[320px] relative overflow-hidden">
             <div class="absolute -right-12 -bottom-12 w-56 h-56 rounded-full bg-[#0071e3]/20 blur-3xl pointer-events-none"></div>
             <div class="relative z-10">
-                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#2997ff]">GE Tradecom Pvt Ltd</span>
-                <h3 class="font-display text-3xl font-semibold tracking-tight mt-2 mb-2">About Us &amp; Milestones</h3>
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#2997ff]">Recognition &amp; Milestones</span>
+                <h3 class="font-display text-3xl font-semibold tracking-tight mt-2 mb-2">Jigar 2026 &amp; Company Profile</h3>
                 <p class="text-[15px] text-[#a1a1a6] max-w-md leading-relaxed mb-5">
-                    Discover our journey as an Apple Authorised Distributor in Assam, leadership vision, and highlights from key partner meetings and events.
+                    Recognised as <strong class="text-white">$ Attach Champion</strong> at Jigar &mdash; Apple Partners Connect 2026. Explore our mission, Board of Directors, and 21 highlights from the field.
                 </p>
                 <div class="flex flex-wrap gap-2">
-                    <?php foreach (['Leadership', 'Partner Summits', 'Assam Footprint', 'Events'] as $tag): ?>
+                    <?php foreach (['$ Attach Champion', 'Apple Authorised', 'Global Network', '21 Field Moments'] as $tag): ?>
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.08] border border-white/10 text-[11px] text-[#f5f5f7]">
                         <span class="w-1.5 h-1.5 rounded-full bg-[#30d158]"></span>
                         <?= e($tag) ?>
@@ -188,27 +188,27 @@ unset($_SESSION['flash_message']);
             </div>
             <div class="relative z-10 pt-8 flex flex-wrap gap-3">
                 <a href="about.php" class="btn-tactile px-5 py-2.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[13px] font-medium transition">
-                    Explore About Us
+                    Explore Company Profile
                 </a>
                 <a href="about.php#moments" class="btn-tactile px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-[13px] font-medium transition">
-                    View Meeting Gallery
+                    View Jigar 2026 Gallery
                 </a>
             </div>
         </div>
 
-        <!-- Tile 2: B2B & Supply Chain -->
+        <!-- Tile 2: Become a Partner / B2B Purchasing -->
         <div class="reveal-card apple-card rounded-[28px] bg-[#f5f5f7] text-[#1d1d1f] p-9 sm:p-11 flex flex-col justify-between min-h-[320px] border border-black/[0.04] relative overflow-hidden">
             <div class="absolute -right-10 -bottom-10 w-52 h-52 rounded-full bg-[#0071e3]/10 blur-3xl pointer-events-none"></div>
             <div class="relative z-10">
-                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Enterprise &amp; Supply Chain</span>
-                <h3 class="font-display text-3xl font-semibold tracking-tight mt-2 mb-2">Business &amp; Distribution Solutions</h3>
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Authorized B2B &amp; Retail Channel</span>
+                <h3 class="font-display text-3xl font-semibold tracking-tight mt-2 mb-2">Looking to Retail or Procure Apple?</h3>
                 <p class="text-[15px] text-[#6e6e73] max-w-md leading-relaxed">
-                    Mac &amp; iPad fleet consultation, supply chain efficiency, and bulk distribution for Assam businesses.
+                    Partner with GE Tradecom for the right SKUs, structured inventory allocation, distributor pricing, and disciplined Assam supply chain support.
                 </p>
             </div>
             <div class="relative z-10 pt-8 flex flex-wrap gap-3">
                 <a href="business.php" class="btn-tactile px-5 py-2.5 rounded-full bg-[#1d1d1f] hover:bg-black text-white text-[13px] font-medium transition">
-                    Explore Business Solutions
+                    Become a Partner / B2B Enquiry
                 </a>
             </div>
         </div>

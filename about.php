@@ -324,6 +324,37 @@ $moments = [
             </div>
         </div>
     </div>
+    <!-- Execution Role (What We Own) -->
+    <div class="pt-4">
+        <div class="max-w-2xl mb-8">
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Execution Role</span>
+            <h2 class="font-display text-3xl font-semibold tracking-tight text-[#1d1d1f] mt-1">
+                What we own across the Apple channel.
+            </h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="reveal-card motion-card bg-white border border-black/[0.05] rounded-[24px] p-6">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3] mb-2">01</div>
+                <h3 class="font-display text-lg font-semibold text-[#1d1d1f] mb-1.5">Inventory Planning &amp; Control</h3>
+                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Structured SKU forecasting and stock hygiene for reliable product availability and steady sell-through.</p>
+            </div>
+            <div class="reveal-card motion-card bg-white border border-black/[0.05] rounded-[24px] p-6">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3] mb-2">02</div>
+                <h3 class="font-display text-lg font-semibold text-[#1d1d1f] mb-1.5">Brand &amp; Pricing Alignment</h3>
+                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Strict alignment with official Apple-defined pricing, merchandising, and regulatory compliance guidelines.</p>
+            </div>
+            <div class="reveal-card motion-card bg-white border border-black/[0.05] rounded-[24px] p-6">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3] mb-2">03</div>
+                <h3 class="font-display text-lg font-semibold text-[#1d1d1f] mb-1.5">Consistent Channel Execution</h3>
+                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Disciplined retail standards and partner alignment recognised with the Jigar 2026 &ldquo;$ Attach Champion&rdquo; award.</p>
+            </div>
+            <div class="reveal-card motion-card bg-white border border-black/[0.05] rounded-[24px] p-6">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3] mb-2">04</div>
+                <h3 class="font-display text-lg font-semibold text-[#1d1d1f] mb-1.5">Partner Network Management</h3>
+                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Dedicated B2B and retail partner support facilitating smooth, successful transactions across Assam.</p>
+            </div>
+        </div>
+    </div>
 </section>
 
 <!-- Animated Meetings, Events & Milestones Gallery -->
