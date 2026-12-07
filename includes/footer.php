@@ -8,7 +8,7 @@
             <img src="assets/images/getradecom-logo.png" alt="GE Tradecom Pvt. Ltd." class="h-9 w-auto object-contain">
             <p>
                 <strong class="font-semibold text-[#1d1d1f]">Distributor Corporate Governance Notice:</strong>
-                <?= e(SITE_NAME) ?> operates as an Apple Authorised Distributor in Assam focused on Apple product distribution, supply chain solutions, B2B consultation, and authorised service guidance. Trade-in evaluations, financing/EMI terms, and after-sales support are subject to official Apple &amp; partner programme terms.
+                <?= e(SITE_NAME) ?> operates as an Apple Authorised Distributor in Assam focused on Apple product distribution, supply chain solutions, B2B consultation, and channel partner support. Hardware repairs and AppleCare+ servicing are handled directly by Apple Support &amp; Apple Authorised Service Providers.
             </p>
         </div>
 
@@ -34,13 +34,14 @@
                 </ul>
             </div>
             <div>
-                <h4 class="font-semibold text-[#1d1d1f] mb-3 tracking-tight">Services &amp; Support</h4>
+                <h4 class="font-semibold text-[#1d1d1f] mb-3 tracking-tight">Distribution &amp; Support</h4>
                 <ul class="space-y-2">
+                    <li><a href="services.php" class="hover:text-[#1d1d1f] hover:underline transition">Distribution &amp; Supply Chain</a></li>
                     <li><a href="services.php#trade-in" class="hover:text-[#1d1d1f] hover:underline transition">Trade-In &amp; Upgrade Info</a></li>
                     <li><a href="services.php#financing" class="hover:text-[#1d1d1f] hover:underline transition">Financing &amp; EMI Info</a></li>
-                    <li><a href="services.php#service-centres" class="hover:text-[#1d1d1f] hover:underline transition">Service-Centre Discovery</a></li>
-                    <li><a href="services.php#faqs" class="hover:text-[#1d1d1f] hover:underline transition">FAQs &amp; Warranty Guidance</a></li>
-                    <li><a href="contact.php" class="hover:text-[#1d1d1f] hover:underline transition">Contact &amp; Escalation Desk</a></li>
+                    <li><a href="services.php#apple-care" class="hover:text-[#1d1d1f] hover:underline transition">Apple Support &amp; Warranty Info</a></li>
+                    <li><a href="services.php#faqs" class="hover:text-[#1d1d1f] hover:underline transition">FAQs &amp; Channel Terms</a></li>
+                    <li><a href="contact.php" class="hover:text-[#1d1d1f] hover:underline transition">Contact Us</a></li>
                     <li><button onclick="openEnquiryModal('specialist', 'Product Specialist')" class="hover:text-[#1d1d1f] hover:underline transition cursor-pointer text-left">Talk to a Product Specialist</button></li>
                 </ul>
             </div>
@@ -126,7 +127,7 @@
                     <li><a href="about.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">About GE Tradecom &amp; Moments &rarr;</a></li>
                     <li><a href="business.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Small Business Solutions &rarr;</a></li>
                     <li><a href="careers.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Careers at GE Tradecom &rarr;</a></li>
-                    <li><a href="services.php#service-centres" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Authorised Service Centres &rarr;</a></li>
+                    <li><a href="services.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Distribution &amp; Supply Chain &rarr;</a></li>
                 </ul>
             </div>
         </div>
@@ -228,7 +229,7 @@ const CURTAIN_DATA = {
         ],
         tertiaryTitle: 'Programmes & Support',
         tertiary: [
-            { label: 'Contact & Escalation Desk', href: 'contact.php' },
+            { label: 'Contact Us', href: 'contact.php' },
             { label: 'Talk to a Specialist', action: "openEnquiryModal('specialist', 'Mac Consultation')" }
         ]
     },
@@ -284,7 +285,7 @@ const CURTAIN_DATA = {
         secondaryTitle: 'Assam Channel',
         secondary: [
             { label: 'About GE Tradecom', href: 'about.php' },
-            { label: 'Authorised Service Centres', href: 'services.php#service-centres' }
+            { label: 'Distribution & Supply Chain', href: 'services.php' }
         ],
         tertiaryTitle: 'Concierge',
         tertiary: [
@@ -362,18 +363,18 @@ const CURTAIN_DATA = {
         ]
     },
     Services: {
-        primaryTitle: 'Services & Governance',
+        primaryTitle: 'Distribution & Supply Chain',
         primary: [
-            { label: 'Services Overview', href: 'services.php' },
+            { label: 'Distribution Services Overview', href: 'services.php' },
             { label: 'Trade-In & Upgrade Info', href: 'services.php#trade-in' },
             { label: 'Financing & EMI Info', href: 'services.php#financing' },
-            { label: 'Service-Centre Discovery', href: 'services.php#service-centres' }
+            { label: 'Apple Support & Warranty Info', href: 'services.php#apple-care' }
         ],
         secondaryTitle: 'Support & Policies',
         secondary: [
-            { label: 'Pickup & Delivery Info', href: 'services.php#pickup-delivery' },
-            { label: 'FAQs & Warranty Guidance', href: 'services.php#faqs' },
-            { label: 'Contact & Escalation', href: 'contact.php' }
+            { label: 'Fulfilment & Delivery Info', href: 'services.php#pickup-delivery' },
+            { label: 'FAQs & Channel Terms', href: 'services.php#faqs' },
+            { label: 'Contact Us', href: 'contact.php' }
         ],
         tertiaryTitle: 'Quick Requests',
         tertiary: [

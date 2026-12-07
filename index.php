@@ -71,7 +71,7 @@ unset($_SESSION['flash_message']);
         </h1>
 
         <p class="text-[17px] sm:text-[21px] text-[#a1a1a6] font-normal max-w-2xl mx-auto leading-relaxed mb-8">
-            Corporate portfolio &amp; distribution hub for GE Tradecom Pvt Ltd &mdash; connecting Assam customers, businesses, institutions, and service partners with the official Apple ecosystem.
+            Corporate portfolio &amp; distribution hub for GE Tradecom Pvt Ltd &mdash; connecting Assam consumers, businesses, and channel partners with the official Apple ecosystem.
         </p>
 
         <div class="flex flex-wrap justify-center items-center gap-3.5 mb-12">
@@ -98,7 +98,7 @@ unset($_SESSION['flash_message']);
                 Genuine Apple hardware and specialist support across Assam.
             </h2>
             <p class="text-[15px] sm:text-[17px] text-[#6e6e73] leading-relaxed">
-                Official Apple distribution, supply chain solutions, and specialist support across Assam &mdash; connecting consumers, businesses, and enterprises with genuine Apple products and authorised service.
+                Official Apple distribution, supply chain solutions, and specialist support across Assam &mdash; connecting consumers, businesses, and enterprises with genuine Apple products.
             </p>
         </div>
 
@@ -112,9 +112,9 @@ unset($_SESSION['flash_message']);
             </div>
             <div class="reveal-card apple-card bg-white rounded-[26px] p-8 border border-black/[0.04]">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">02 / Channel Governance</span>
-                <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mt-2 mb-2">Official Distribution &amp; Care</h3>
+                <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mt-2 mb-2">Official Distribution &amp; Supply Chain</h3>
                 <p class="text-[14px] text-[#6e6e73] leading-relaxed">
-                    Genuine Apple hardware distribution, trade-in guidance, financing info, and authorised service discovery across Assam.
+                    Genuine Apple hardware distribution, streamlined supply chain logistics, and trade-in/financing information across Assam.
                 </p>
             </div>
             <div class="reveal-card apple-card bg-white rounded-[26px] p-8 border border-black/[0.04]">
@@ -320,10 +320,10 @@ unset($_SESSION['flash_message']);
                 <p class="text-[13px] text-[#6e6e73] leading-relaxed">Understand partner-led exchange evaluation, device prep, and approved bank/NBFC financing.</p>
             </a>
 
-            <a href="services.php#service-centres" class="snap-start shrink-0 w-[290px] sm:w-[300px] apple-card bg-white rounded-[26px] p-7 block border border-black/[0.04]">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">Care &amp; Warranty</span>
-                <h3 class="font-display text-xl font-semibold mt-2 mb-2 text-[#1d1d1f]">Authorised Service Centres</h3>
-                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Verified service-centre locations, repair scope, hours, and escalation contacts.</p>
+            <a href="services.php#apple-care" class="snap-start shrink-0 w-[290px] sm:w-[300px] apple-card bg-white rounded-[26px] p-7 block border border-black/[0.04]">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">Warranty &amp; Support</span>
+                <h3 class="font-display text-xl font-semibold mt-2 mb-2 text-[#1d1d1f]">Apple Support India</h3>
+                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Hardware repairs and warranty care are handled directly by Apple Support and Apple Authorised Service Providers.</p>
             </a>
 
             <a href="business.php" class="snap-start shrink-0 w-[290px] sm:w-[300px] apple-card bg-white rounded-[26px] p-7 block border border-black/[0.04]">

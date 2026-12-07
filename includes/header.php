@@ -101,7 +101,7 @@ $current_cat = $_GET['category'] ?? '';
                 <div class="pt-3 mt-2 border-t border-black/[0.06] space-y-1 text-[15px] font-medium">
                     <a href="about.php" class="mobile-nav-item block py-1.5 text-[#0071e3]" style="transition-delay: 320ms;">About Us &amp; Moments &rarr;</a>
                     <a href="business.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 350ms;">Small Business Solutions</a>
-                    <a href="services.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 380ms;">Services, Trade-In &amp; Support</a>
+                    <a href="services.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 380ms;">Distribution, Trade-In &amp; Support</a>
                     <a href="careers.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 420ms;">Careers at GE Tradecom</a>
                     <a href="contact.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 500ms;">Contact Us</a>
                 </div>

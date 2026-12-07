@@ -1,6 +1,6 @@
 <?php
 require_once 'config/db.php';
-$page_title = 'Contact & Specialist Desk';
+$page_title = 'Contact Us';
 require_once 'includes/header.php';
 
 $flash = $_SESSION['flash_message'] ?? null;
@@ -16,7 +16,7 @@ unset($_SESSION['flash_message']);
 <section class="hero-light-stage border-b border-black/[0.06] py-14">
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
         <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">GE Tradecom Pvt Ltd &mdash; Assam</span>
-        <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-[#1d1d1f] mt-1">Contact &amp; Escalation Desk</h1>
+        <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-[#1d1d1f] mt-1">Contact Us</h1>
         <p class="text-[#6e6e73] text-[15px] sm:text-[17px] mt-2 max-w-2xl">
             We value your interest in GE Tradecom and are here to assist you with any product, distribution, corporate, or customer support inquiries.
         </p>
@@ -79,7 +79,7 @@ unset($_SESSION['flash_message']);
                             <option value="stock_notify">Back-in-Stock Notification</option>
                             <option value="business">Business / Institutional Enquiry</option>
                             <option value="trade_in">Trade-In / Upgrade Guidance</option>
-                            <option value="general">Support Escalation / General Query</option>
+                            <option value="general">General / Distribution Query</option>
                         </select>
                     </div>
                     <div>
