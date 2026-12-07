@@ -89,6 +89,18 @@ unset($_SESSION['flash_message']);
     </div>
 </section>
 
+<!-- iPhone Duo Showcase Video -->
+<section class="bg-white border-b border-black/[0.06] overflow-hidden">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-10 flex justify-center">
+        <video class="w-full max-w-[960px] h-auto block mx-auto"
+               autoplay muted loop playsinline preload="auto"
+               poster="assets/images/products/iphone-duo-star-white.png"
+               aria-label="iPhone Duo unfolding showcase animation">
+            <source src="assets/videos/iphone-duo-hero.mp4" type="video/mp4">
+        </video>
+    </div>
+</section>
+
 <!-- Two-Up Apple Promo Grid (Recognition + B2B & Distribution Channel) -->
 <section class="max-w-[1200px] mx-auto px-4 sm:px-6 py-12">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
