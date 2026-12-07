@@ -89,8 +89,58 @@ unset($_SESSION['flash_message']);
     </div>
 </section>
 
-<!-- Corporate Portfolio Identity ("Who We Are" Bento) -->
-<section class="hero-light-stage border-b border-black/[0.06]">
+<!-- Two-Up Apple Promo Grid (Recognition + B2B & Distribution Channel) -->
+<section class="max-w-[1200px] mx-auto px-4 sm:px-6 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Tile 1: Recognition & Moments -->
+        <div class="reveal-card apple-card rounded-[28px] bg-[#161617] text-white p-9 sm:p-11 flex flex-col justify-between min-h-[320px] relative overflow-hidden">
+            <div class="absolute -right-12 -bottom-12 w-56 h-56 rounded-full bg-[#0071e3]/20 blur-3xl pointer-events-none"></div>
+            <div class="relative z-10">
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#2997ff]">Recognition &amp; Milestones</span>
+                <h3 class="font-display text-3xl font-semibold tracking-tight mt-2 mb-2">Jigar 2026 &amp; Company Profile</h3>
+                <p class="text-[15px] text-[#a1a1a6] max-w-md leading-relaxed mb-5">
+                    Recognised as <strong class="text-white">$ Attach Champion</strong> at Jigar &mdash; Apple Partners Connect 2026. Explore our mission, Board of Directors, and 21 highlights from the field.
+                </p>
+                <div class="flex flex-wrap gap-2">
+                    <?php foreach (['$ Attach Champion', 'Apple Authorised', 'Global Network', '21 Field Moments'] as $tag): ?>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.08] border border-white/10 text-[11px] text-[#f5f5f7]">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#30d158]"></span>
+                        <?= e($tag) ?>
+                    </span>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+            <div class="relative z-10 pt-8 flex flex-wrap gap-3">
+                <a href="about.php" class="btn-tactile px-5 py-2.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[13px] font-medium transition">
+                    Explore Company Profile
+                </a>
+                <a href="about.php#moments" class="btn-tactile px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-[13px] font-medium transition">
+                    View Jigar 2026 Gallery
+                </a>
+            </div>
+        </div>
+
+        <!-- Tile 2: Become a Partner / B2B Purchasing -->
+        <div class="reveal-card apple-card rounded-[28px] bg-[#f5f5f7] text-[#1d1d1f] p-9 sm:p-11 flex flex-col justify-between min-h-[320px] border border-black/[0.04] relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 w-52 h-52 rounded-full bg-[#0071e3]/10 blur-3xl pointer-events-none"></div>
+            <div class="relative z-10">
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Authorized B2B &amp; Distribution Channel</span>
+                <h3 class="font-display text-3xl font-semibold tracking-tight mt-2 mb-2">B2B &amp; Channel Stock Allocation</h3>
+                <p class="text-[15px] text-[#6e6e73] max-w-md leading-relaxed">
+                    Partner with GE Tradecom for the right SKUs, structured inventory allocation, distributor pricing, and disciplined Assam supply chain support.
+                </p>
+            </div>
+            <div class="relative z-10 pt-8 flex flex-wrap gap-3">
+                <a href="business.php" class="btn-tactile px-5 py-2.5 rounded-full bg-[#1d1d1f] hover:bg-black text-white text-[13px] font-medium transition">
+                    B2B &amp; Partner Enquiry
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Corporate Portfolio Identity ("The Discipline of Distribution") -->
+<section class="hero-light-stage border-y border-black/[0.06]">
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-16">
         <div class="max-w-3xl mb-10">
             <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">The Discipline of Distribution &middot; GE Tradecom Pvt Ltd</span>
@@ -145,7 +195,7 @@ unset($_SESSION['flash_message']);
             <?php
             $categories = [
                 ['name' => 'iPhone', 'sub' => 'Titanium & Pro'],
-                ['name' => 'Mac', 'sub' => 'M4 Power'],
+                ['name' => 'Mac', 'sub' => 'Apple Silicon'],
                 ['name' => 'iPad', 'sub' => 'Touch & Pencil'],
                 ['name' => 'Watch', 'sub' => 'Health & Fitness'],
                 ['name' => 'AirPods', 'sub' => 'Spatial Audio'],
@@ -161,56 +211,6 @@ unset($_SESSION['flash_message']);
                 <div class="text-[11px] text-[#6e6e73] mt-0.5"><?= e($cat['sub']) ?></div>
             </a>
             <?php endforeach; ?>
-        </div>
-    </div>
-</section>
-
-<!-- Two-Up Apple Promo Grid (Assam Network + B2B & Supply Chain) -->
-<section class="max-w-[1200px] mx-auto px-4 sm:px-6 pt-12">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- Tile 1: Recognition & Moments -->
-        <div class="reveal-card apple-card rounded-[28px] bg-[#161617] text-white p-9 sm:p-11 flex flex-col justify-between min-h-[320px] relative overflow-hidden">
-            <div class="absolute -right-12 -bottom-12 w-56 h-56 rounded-full bg-[#0071e3]/20 blur-3xl pointer-events-none"></div>
-            <div class="relative z-10">
-                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#2997ff]">Recognition &amp; Milestones</span>
-                <h3 class="font-display text-3xl font-semibold tracking-tight mt-2 mb-2">Jigar 2026 &amp; Company Profile</h3>
-                <p class="text-[15px] text-[#a1a1a6] max-w-md leading-relaxed mb-5">
-                    Recognised as <strong class="text-white">$ Attach Champion</strong> at Jigar &mdash; Apple Partners Connect 2026. Explore our mission, Board of Directors, and 21 highlights from the field.
-                </p>
-                <div class="flex flex-wrap gap-2">
-                    <?php foreach (['$ Attach Champion', 'Apple Authorised', 'Global Network', '21 Field Moments'] as $tag): ?>
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.08] border border-white/10 text-[11px] text-[#f5f5f7]">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#30d158]"></span>
-                        <?= e($tag) ?>
-                    </span>
-                    <?php endforeach; ?>
-                </div>
-            </div>
-            <div class="relative z-10 pt-8 flex flex-wrap gap-3">
-                <a href="about.php" class="btn-tactile px-5 py-2.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[13px] font-medium transition">
-                    Explore Company Profile
-                </a>
-                <a href="about.php#moments" class="btn-tactile px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-[13px] font-medium transition">
-                    View Jigar 2026 Gallery
-                </a>
-            </div>
-        </div>
-
-        <!-- Tile 2: Become a Partner / B2B Purchasing -->
-        <div class="reveal-card apple-card rounded-[28px] bg-[#f5f5f7] text-[#1d1d1f] p-9 sm:p-11 flex flex-col justify-between min-h-[320px] border border-black/[0.04] relative overflow-hidden">
-            <div class="absolute -right-10 -bottom-10 w-52 h-52 rounded-full bg-[#0071e3]/10 blur-3xl pointer-events-none"></div>
-            <div class="relative z-10">
-                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Authorized B2B &amp; Distribution Channel</span>
-                <h3 class="font-display text-3xl font-semibold tracking-tight mt-2 mb-2">B2B &amp; Channel Stock Allocation</h3>
-                <p class="text-[15px] text-[#6e6e73] max-w-md leading-relaxed">
-                    Partner with GE Tradecom for the right SKUs, structured inventory allocation, distributor pricing, and disciplined Assam supply chain support.
-                </p>
-            </div>
-            <div class="relative z-10 pt-8 flex flex-wrap gap-3">
-                <a href="business.php" class="btn-tactile px-5 py-2.5 rounded-full bg-[#1d1d1f] hover:bg-black text-white text-[13px] font-medium transition">
-                    B2B &amp; Partner Enquiry
-                </a>
-            </div>
         </div>
     </div>
 </section>
