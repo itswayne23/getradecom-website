@@ -71,7 +71,7 @@ unset($_SESSION['flash_message']);
         </h1>
 
         <p class="text-[17px] sm:text-[21px] text-[#a1a1a6] font-normal max-w-2xl mx-auto leading-relaxed mb-8">
-            Premium Apple distribution with disciplined execution &mdash; structured inventory planning, supply chain efficiency, and reliable availability across Assam for retail partners, businesses, and consumers.
+            Premium Apple distribution with disciplined execution &mdash; structured inventory planning, supply chain efficiency, and reliable availability across Assam for channel partners, businesses, and enterprises.
         </p>
 
         <div class="flex flex-wrap justify-center items-center gap-3.5 mb-12">
@@ -98,7 +98,7 @@ unset($_SESSION['flash_message']);
                 Premium Apple distribution with disciplined execution.
             </h2>
             <p class="text-[15px] sm:text-[17px] text-[#6e6e73] leading-relaxed">
-                GE Tradecom Pvt Ltd operates Apple distribution across Assam with a focus on execution discipline, structured inventory planning, and consistent channel standards &mdash; ensuring reliable availability and steady sell-through.
+                GE Tradecom Pvt Ltd operates Apple distribution across Assam with a focus on execution discipline, structured inventory planning, and consistent channel standards &mdash; ensuring timely delivery, stock reliability, and regulatory compliance.
             </p>
         </div>
 
@@ -119,9 +119,9 @@ unset($_SESSION['flash_message']);
             </div>
             <div class="reveal-card apple-card bg-white rounded-[26px] p-8 border border-black/[0.04]">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">03 / Partner Network</span>
-                <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mt-2 mb-2">Retail &amp; B2B Channel Support</h3>
+                <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mt-2 mb-2">B2B &amp; Distribution Support</h3>
                 <p class="text-[14px] text-[#6e6e73] leading-relaxed">
-                    Dedicated partner onboarding, bulk B2B stock allocation, and pre-sales product guidance for businesses and retail partners across Assam.
+                    Dedicated channel partner onboarding, bulk B2B stock allocation, and pre-sales product guidance across Assam.
                 </p>
             </div>
         </div>
@@ -200,15 +200,15 @@ unset($_SESSION['flash_message']);
         <div class="reveal-card apple-card rounded-[28px] bg-[#f5f5f7] text-[#1d1d1f] p-9 sm:p-11 flex flex-col justify-between min-h-[320px] border border-black/[0.04] relative overflow-hidden">
             <div class="absolute -right-10 -bottom-10 w-52 h-52 rounded-full bg-[#0071e3]/10 blur-3xl pointer-events-none"></div>
             <div class="relative z-10">
-                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Authorized B2B &amp; Retail Channel</span>
-                <h3 class="font-display text-3xl font-semibold tracking-tight mt-2 mb-2">Looking to Retail or Procure Apple?</h3>
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Authorized B2B &amp; Distribution Channel</span>
+                <h3 class="font-display text-3xl font-semibold tracking-tight mt-2 mb-2">B2B &amp; Channel Stock Allocation</h3>
                 <p class="text-[15px] text-[#6e6e73] max-w-md leading-relaxed">
                     Partner with GE Tradecom for the right SKUs, structured inventory allocation, distributor pricing, and disciplined Assam supply chain support.
                 </p>
             </div>
             <div class="relative z-10 pt-8 flex flex-wrap gap-3">
                 <a href="business.php" class="btn-tactile px-5 py-2.5 rounded-full bg-[#1d1d1f] hover:bg-black text-white text-[13px] font-medium transition">
-                    Become a Partner / B2B Enquiry
+                    B2B &amp; Partner Enquiry
                 </a>
             </div>
         </div>
@@ -313,7 +313,7 @@ unset($_SESSION['flash_message']);
             <a href="services.php#financing" class="snap-start shrink-0 w-[290px] sm:w-[300px] apple-card bg-white rounded-[26px] p-7 block border border-black/[0.04]">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">Payment Options</span>
                 <h3 class="font-display text-xl font-semibold mt-2 mb-2 text-[#1d1d1f]">Financing &amp; EMI Info</h3>
-                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Approved bank, card, and NBFC instalment programmes available through participating outlets.</p>
+                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Approved bank, card, and NBFC instalment programmes available through approved finance partners.</p>
             </a>
 
             <a href="services.php#apple-care" class="snap-start shrink-0 w-[290px] sm:w-[300px] apple-card bg-white rounded-[26px] p-7 block border border-black/[0.04]">

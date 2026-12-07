@@ -23,7 +23,7 @@ unset($_SESSION['flash_message']);
             Partner with GE Tradecom for Apple Distribution.
         </h1>
         <p class="text-[#a1a1a6] text-[16px] sm:text-[18px] mt-5 max-w-2xl leading-relaxed">
-            Looking to retail Apple or procure enterprise fleets across Assam? Connect with GE Tradecom Pvt Ltd for the right SKUs, structured inventory allocation, distributor pricing, and disciplined supply chain execution.
+            Looking to procure Apple hardware for your enterprise or distribution channel across Assam? Connect with GE Tradecom Pvt Ltd for the right SKUs, structured inventory allocation, distributor pricing, and disciplined supply chain execution.
         </p>
     </div>
 </section>
@@ -65,7 +65,7 @@ unset($_SESSION['flash_message']);
 
     <!-- Bulk & Business Enquiry Form -->
     <div id="b2b-form" class="bg-[#fbfbfd] border border-[#d2d2d7]/80 rounded-[32px] p-8 sm:p-12 shadow-sm max-w-4xl mx-auto">
-        <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Authorized B2B &amp; Retail Purchasing</span>
+        <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Authorized B2B &amp; Distribution Purchasing</span>
         <h2 class="font-display text-3xl font-semibold tracking-tight text-[#1d1d1f] mt-1 mb-2">Request Stock Allocation or Bulk Enquiry</h2>
         <p class="text-[14px] text-[#6e6e73] mb-8">
             Provide your organisation details and requirements. Commercial quotations and fulfilment are coordinated through authorised channel partners subject to approval.

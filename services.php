@@ -55,7 +55,7 @@ unset($_SESSION['flash_message']);
             <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">Payment Options</span>
             <h2 class="font-display text-2xl font-semibold text-[#1d1d1f] mt-1.5 mb-3">Financing &amp; EMI Information</h2>
             <p class="text-[14px] text-[#424245] leading-relaxed mb-3">
-                Financing or instalment plans&mdash;where available&mdash;are provided exclusively through currently approved bank, card, NBFC, or finance partners at participating outlets.
+                Financing or instalment plans&mdash;where available&mdash;are provided exclusively through currently approved bank, card, NBFC, or finance partners.
             </p>
             <ul class="text-[13px] text-[#6e6e73] space-y-1.5 list-disc pl-5">
                 <li>Eligible tenures, processing charges, down payments, and approval rules depend on the issuing partner and active programme terms.</li>
@@ -76,7 +76,7 @@ unset($_SESSION['flash_message']);
             <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">Authorized B2B Purchasing</span>
             <h2 class="font-display text-xl font-semibold text-[#1d1d1f] mt-1.5 mb-2">Looking for Distributor Stock &amp; Allocation?</h2>
             <p class="text-[14px] text-[#6e6e73] leading-relaxed mb-5">
-                Connect with GE Tradecom Pvt Ltd to access distributor pricing, confirm Assam warehouse stock availability, and coordinate bulk B2B or retail channel orders with timely fulfilment.
+                Connect with GE Tradecom Pvt Ltd to access distributor pricing, confirm Assam warehouse stock availability, and coordinate bulk B2B or distribution channel orders with timely fulfilment.
             </p>
             <a href="business.php#b2b-form" class="text-[13px] font-medium text-[#0071e3] hover:underline apple-link-arrow">
                 <span>Submit B2B / Partner Stock Enquiry</span>

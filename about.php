@@ -71,7 +71,7 @@ $moments = [
         'category' => 'Partner Summit',
         'date'     => '9 September 2026',
         'location' => 'Hotel Mayfair Spring Valley Resort, Sonapur, Assam',
-        'caption'  => 'Warm exchanges and one-on-one conversations strengthening long-term retail and enterprise partnerships.',
+        'caption'  => 'Warm exchanges and one-on-one conversations strengthening long-term B2B and channel partnerships.',
         'image'    => 'assets/images/about/jigar-04-leadership-connect.jpg',
         'pos'      => 'object-top',
         'accent'   => 'from-[#18181b] via-[#3f1d2b] to-[#be185d]',
@@ -121,7 +121,7 @@ $moments = [
         'category' => 'Awards & Recognition',
         'date'     => '9 September 2026',
         'location' => 'Hotel Mayfair Spring Valley Resort, Sonapur, Assam',
-        'caption'  => 'Celebrating top-performing Apple partners for consistent customer trust and retail execution.',
+        'caption'  => 'Celebrating top-performing Apple partners for consistent customer trust and channel execution.',
         'image'    => 'assets/images/about/jigar-07-award-presentation-2.png',
         'pos'      => 'object-top',
         'accent'   => 'from-[#0a192f] via-[#112240] to-[#1d4ed8]',
@@ -336,7 +336,7 @@ $moments = [
             <div class="reveal-card motion-card bg-white border border-black/[0.05] rounded-[24px] p-6">
                 <div class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3] mb-2">01</div>
                 <h3 class="font-display text-lg font-semibold text-[#1d1d1f] mb-1.5">Inventory Planning &amp; Control</h3>
-                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Structured SKU forecasting and stock hygiene for reliable product availability and steady sell-through.</p>
+                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Structured SKU forecasting and stock hygiene for reliable product availability and timely fulfilment.</p>
             </div>
             <div class="reveal-card motion-card bg-white border border-black/[0.05] rounded-[24px] p-6">
                 <div class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3] mb-2">02</div>
@@ -346,12 +346,12 @@ $moments = [
             <div class="reveal-card motion-card bg-white border border-black/[0.05] rounded-[24px] p-6">
                 <div class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3] mb-2">03</div>
                 <h3 class="font-display text-lg font-semibold text-[#1d1d1f] mb-1.5">Consistent Channel Execution</h3>
-                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Disciplined retail standards and partner alignment recognised with the Jigar 2026 &ldquo;$ Attach Champion&rdquo; award.</p>
+                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Disciplined distribution standards and partner alignment recognised with the Jigar 2026 &ldquo;$ Attach Champion&rdquo; award.</p>
             </div>
             <div class="reveal-card motion-card bg-white border border-black/[0.05] rounded-[24px] p-6">
                 <div class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3] mb-2">04</div>
                 <h3 class="font-display text-lg font-semibold text-[#1d1d1f] mb-1.5">Partner Network Management</h3>
-                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Dedicated B2B and retail partner support facilitating smooth, successful transactions across Assam.</p>
+                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Dedicated B2B and channel partner support facilitating smooth, successful transactions across Assam.</p>
             </div>
         </div>
     </div>
