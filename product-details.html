@@ -6,7 +6,7 @@
     <title>iPhone Duo — Specifications &amp; Enquiry | GE Tradecom Pvt Ltd</title>
     <link rel="icon" type="image/png" href="assets/images/getradecom-logo.png">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="assets/css/custom.css?v=1796629394">
+    <link rel="stylesheet" href="assets/css/custom.css?v=1796629573">
 </head>
 <body class="bg-white text-[#1d1d1f] flex flex-col min-h-screen selection:bg-[#0071e3]/15 selection:text-[#0071e3]">
 
@@ -22,12 +22,12 @@
             </a>
         </div>
         <div class="flex items-center">
-            <a href="contact.html" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/15 text-[#f5f5f7] hover:text-white transition">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#30d158]"></span>
-                <span>Contact Us</span>
-                <span class="hidden sm:inline text-white/45">&middot;</span>
+            <a href="contact.html" class="group inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-white/[0.07] hover:bg-white/[0.13] border border-white/15 hover:border-[#2997ff]/50 text-[#f5f5f7] hover:text-white transition-all duration-200">
+                <svg class="w-3 h-3 text-[#2997ff] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                <span class="font-medium">Contact Us</span>
+                <span class="hidden sm:inline-block h-2.5 w-px bg-white/20" aria-hidden="true"></span>
                 <span class="hidden sm:inline text-[#a1a1a6]">Mon&ndash;Sat, 9 AM &ndash; 6 PM</span>
-                <svg class="w-3 h-3 text-[#2997ff]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                <svg class="w-3 h-3 text-[#2997ff] transition-transform duration-200 group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
             </a>
         </div>
     </div>
@@ -332,7 +332,7 @@ function getSelectedProductLabel() {
                 <h4 class="font-semibold text-[#1d1d1f] mb-3 tracking-tight">Launch &amp; Campaign Updates</h4>
                 <p class="mb-3 text-[11px] leading-relaxed">Opt in for new Apple launches and approved Assam campaigns.</p>
                 <form action="api/submit-enquiry.php" method="POST" class="space-y-2.5">
-                    <input type="hidden" name="csrf_token" value="ab39b1d505c5823b896e8ee4e2966ad7a19affb5e58b5b7b5b710f2c7bc4930c">                    <input type="hidden" name="action" value="subscribe">
+                    <input type="hidden" name="csrf_token" value="2e608441381cc93486de8f49b2a14ab983424a37d35d9aaacd0b2387f4db4a0f">                    <input type="hidden" name="action" value="subscribe">
                     <input type="email" name="email" required placeholder="name@example.com"
                            class="w-full px-3.5 py-2 rounded-xl border border-[#d2d2d7] bg-white text-[#1d1d1f] text-[12px] focus:outline-none focus:border-[#0071e3]">
                     <label class="flex items-start gap-2 text-[11px] leading-snug">
@@ -427,7 +427,7 @@ function getSelectedProductLabel() {
         <p id="modal-subtitle" class="text-[13px] text-[#6e6e73] mb-6">We will route your request directly to our Assam specialist team in Guwahati.</p>
 
         <form action="api/submit-enquiry.php" method="POST" class="space-y-4">
-            <input type="hidden" name="csrf_token" value="ab39b1d505c5823b896e8ee4e2966ad7a19affb5e58b5b7b5b710f2c7bc4930c">            <input type="hidden" name="action" value="enquiry">
+            <input type="hidden" name="csrf_token" value="2e608441381cc93486de8f49b2a14ab983424a37d35d9aaacd0b2387f4db4a0f">            <input type="hidden" name="action" value="enquiry">
             <input type="hidden" name="enquiry_type" id="modal-enquiry-type" value="specialist">
             <input type="hidden" name="product_interest" id="modal-product-interest" value="">
             <input type="hidden" name="workshop_id" id="modal-workshop-id" value="">
@@ -944,7 +944,7 @@ document.querySelectorAll('[data-tilt-stage]').forEach(stage => {
 });
 </script>
 
-<script src="assets/js/site-data.js?v=1796629397"></script>
-<script src="assets/js/gh-pages-runtime.js?v=1796629397"></script>
+<script src="assets/js/site-data.js?v=1796629575"></script>
+<script src="assets/js/gh-pages-runtime.js?v=1796629575"></script>
 </body>
 </html>
