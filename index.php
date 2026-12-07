@@ -71,7 +71,7 @@ unset($_SESSION['flash_message']);
         </h1>
 
         <p class="text-[17px] sm:text-[20px] text-[#a1a1a6] font-normal max-w-3xl mx-auto leading-relaxed mb-8">
-            Disciplined Apple distribution and supply chain execution for channel partners and enterprises across Assam.
+            Delivering genuine Apple technology across Assam with speed and precision.
         </p>
 
         <div class="flex flex-wrap justify-center items-center gap-3.5 mb-12">
