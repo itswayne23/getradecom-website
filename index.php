@@ -70,8 +70,8 @@ unset($_SESSION['flash_message']);
             Official Apple <span class="text-[#86868b] font-normal">Distributor for</span> <span class="ai-gradient-text">Assam</span>
         </h1>
 
-        <p class="text-[17px] sm:text-[21px] text-[#a1a1a6] font-normal max-w-2xl mx-auto leading-relaxed mb-8">
-            Premium Apple distribution with disciplined execution &mdash; structured inventory planning, supply chain efficiency, and reliable availability across Assam for channel partners, businesses, and enterprises.
+        <p class="text-[17px] sm:text-[20px] text-[#a1a1a6] font-normal max-w-3xl mx-auto leading-relaxed mb-8">
+            Disciplined Apple distribution and supply chain execution for channel partners and enterprises across Assam.
         </p>
 
         <div class="flex flex-wrap justify-center items-center gap-3.5 mb-12">
@@ -156,12 +156,9 @@ unset($_SESSION['flash_message']);
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-16">
         <div class="max-w-3xl mb-10">
             <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">The Discipline of Distribution &middot; GE Tradecom Pvt Ltd</span>
-            <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#1d1d1f] mt-1 mb-3">
+            <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#1d1d1f] mt-1">
                 Premium Apple distribution with disciplined execution.
             </h2>
-            <p class="text-[15px] sm:text-[17px] text-[#6e6e73] leading-relaxed">
-                GE Tradecom Pvt Ltd operates Apple distribution across Assam with a focus on execution discipline, structured inventory planning, and consistent channel standards &mdash; ensuring timely delivery, stock reliability, and regulatory compliance.
-            </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
