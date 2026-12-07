@@ -8,7 +8,7 @@
             <img src="assets/images/getradecom-logo.png" alt="GE Tradecom Pvt. Ltd." class="h-9 w-auto object-contain">
             <p>
                 <strong class="font-semibold text-[#1d1d1f]">Distributor Corporate Governance Notice:</strong>
-                <?= e(SITE_NAME) ?> operates as an Apple Authorised Distributor in Assam focused on Product Distributor services, B2B consultation, approved campaigns, and authorised service guidance. Trade-in evaluations, financing/EMI terms, and after-sales support are subject to official Apple &amp; partner programme terms.
+                <?= e(SITE_NAME) ?> operates as an Apple Authorised Distributor in Assam focused on Apple product distribution, supply chain solutions, B2B consultation, and authorised service guidance. Trade-in evaluations, financing/EMI terms, and after-sales support are subject to official Apple &amp; partner programme terms.
             </p>
         </div>
 
@@ -45,8 +45,8 @@
                 </ul>
             </div>
             <div>
-                <h4 class="font-semibold text-[#1d1d1f] mb-3 tracking-tight">Launch &amp; Campaign Updates</h4>
-                <p class="mb-3 text-[11px] leading-relaxed">Opt in for new Apple launches and approved Assam campaigns.</p>
+                <h4 class="font-semibold text-[#1d1d1f] mb-3 tracking-tight">Launch &amp; Product Updates</h4>
+                <p class="mb-3 text-[11px] leading-relaxed">Opt in for new Apple product launches and GE Tradecom updates.</p>
                 <form action="api/submit-enquiry.php" method="POST" class="space-y-2.5">
                     <?= csrf_field() ?>
                     <input type="hidden" name="action" value="subscribe">

@@ -23,7 +23,7 @@ unset($_SESSION['flash_message']);
             Apple Solutions for Businesses &amp; Institutions.
         </h1>
         <p class="text-[#a1a1a6] text-[16px] sm:text-[18px] mt-5 max-w-2xl leading-relaxed">
-            Connect with GE Tradecom Pvt Ltd for productivity, security, device management guidance, bulk enquiries, and authorised partner fulfilment across Assam SMEs, schools, clinics, and enterprises.
+            Connect with GE Tradecom Pvt Ltd for productivity, security, device management guidance, bulk enquiries, and authorised partner fulfilment across Assam SMEs, offices, clinics, and enterprises.
         </p>
     </div>
 </section>

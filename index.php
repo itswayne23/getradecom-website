@@ -98,7 +98,7 @@ unset($_SESSION['flash_message']);
                 Genuine Apple hardware and specialist support across Assam.
             </h2>
             <p class="text-[15px] sm:text-[17px] text-[#6e6e73] leading-relaxed">
-                Official Apple distribution, business fleet supply, and specialist support across Assam &mdash; connecting individuals, businesses, and schools with genuine Apple products and authorised service.
+                Official Apple distribution, supply chain solutions, and specialist support across Assam &mdash; connecting consumers, businesses, and enterprises with genuine Apple products and authorised service.
             </p>
         </div>
 
@@ -286,7 +286,7 @@ unset($_SESSION['flash_message']);
         <div class="flex items-end justify-between gap-4 mb-8">
             <div>
                 <h2 class="font-display text-3xl sm:text-[34px] font-semibold tracking-tight text-[#1d1d1f]">
-                    Channel ecosystem. <span class="text-[#6e6e73] font-normal">Services, campaigns &amp; enablement.</span>
+                    Channel ecosystem. <span class="text-[#6e6e73] font-normal">Services, careers &amp; distribution support.</span>
                 </h2>
             </div>
             <div class="hidden sm:flex items-center gap-2 shrink-0">
