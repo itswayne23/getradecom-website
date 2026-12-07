@@ -6,7 +6,7 @@
     <title>Corporate Portfolio — Apple Distribution &amp; Assam Channel Network | GE Tradecom Pvt Ltd</title>
     <link rel="icon" type="image/png" href="assets/images/getradecom-logo.png">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="assets/css/custom.css?v=1796130907">
+    <link rel="stylesheet" href="assets/css/custom.css?v=1796626864">
 </head>
 <body class="bg-white text-[#1d1d1f] flex flex-col min-h-screen selection:bg-[#0071e3]/15 selection:text-[#0071e3]">
 
@@ -185,26 +185,6 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
             </button>
         </div>
-
-        <!-- Corporate Footprint Bar -->
-        <div class="pt-8 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-6 text-left">
-            <div>
-                <div class="font-display text-2xl font-semibold text-white">Assam-Wide</div>
-                <div class="text-[12px] text-[#86868b] mt-0.5">Guwahati, Dibrugarh, Jorhat, Nagaon &amp; Silchar reach</div>
-            </div>
-            <div>
-                <div class="font-display text-2xl font-semibold text-white">Distributor-First</div>
-                <div class="text-[12px] text-[#86868b] mt-0.5">Official Apple Authorised Distributor channel governance</div>
-            </div>
-            <div>
-                <div class="font-display text-2xl font-semibold text-white">B2B &amp; Education</div>
-                <div class="text-[12px] text-[#86868b] mt-0.5">Enterprise fleet sizing, SMEs &amp; eligibility programmes</div>
-            </div>
-            <div>
-                <div class="font-display text-2xl font-semibold text-white">Care &amp; Support</div>
-                <div class="text-[12px] text-[#86868b] mt-0.5">Trade-in guidance, EMI info &amp; authorised service care</div>
-            </div>
-        </div>
     </div>
 </section>
 
@@ -243,31 +223,6 @@
                     Dedicated SME/institutional consultations and eligibility-led student and teacher guidance across Assam.
                 </p>
             </div>
-        </div>
-    </div>
-</section>
-
-<!-- Interactive 4 User Journeys Switcher (Adapted from iPlanet Reference Review) -->
-<section class="bg-white border-b border-black/[0.06]">
-    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-16">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-            <div>
-                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Channel Journeys</span>
-                <h2 class="font-display text-3xl sm:text-[34px] font-semibold tracking-tight text-[#1d1d1f] mt-1">
-                    Designed for every stakeholder.
-                </h2>
-            </div>
-
-            <!-- Segmented Journey Tabs -->
-            <div class="inline-flex flex-wrap gap-1.5 bg-[#f5f5f7] p-1.5 rounded-full border border-black/[0.05]">
-                <button type="button" onclick="selectJourney('customer', this)" class="journey-tab px-4 py-1.5 rounded-full text-[12px] font-medium bg-[#1d1d1f] text-white transition cursor-pointer">Customer</button>
-                <button type="button" onclick="selectJourney('business', this)" class="journey-tab px-4 py-1.5 rounded-full text-[12px] font-medium text-[#424245] hover:text-[#1d1d1f] transition cursor-pointer">Business Buyer</button>
-                <button type="button" onclick="selectJourney('education', this)" class="journey-tab px-4 py-1.5 rounded-full text-[12px] font-medium text-[#424245] hover:text-[#1d1d1f] transition cursor-pointer">Education</button>
-            </div>
-        </div>
-
-        <div id="journey-panel" class="bg-[#f5f5f7] border border-black/[0.04] rounded-[28px] p-8 sm:p-10 transition-opacity duration-300">
-            <!-- Populated cleanly via JS + initial Customer default -->
         </div>
     </div>
 </section>
@@ -782,72 +737,6 @@ function scrollValueRail(delta) {
     document.getElementById('value-rail')?.scrollBy({ left: delta, behavior: 'smooth' });
 }
 
-const JOURNEYS = {
-    customer: {
-        badge: 'Customer Journey',
-        title: 'From Discovery to Specialist Guidance',
-        steps: ['Browse Category Portfolio', 'Compare Specs & Finishes', 'Ask a Product Specialist', 'Request Stock Alert', 'Connect with GE Tradecom'],
-        ctaText: 'Explore & Compare Products',
-        ctaHref: 'products.html'
-    },
-    business: {
-        badge: 'Business & Institutional Journey',
-        title: 'Structured B2B Deployment Across Assam',
-        steps: ['Select Business Solution', 'Submit Fleet Requirements', 'Specialist Consultation', 'Demo / Proposal Review', 'Official Distribution Fulfilment'],
-        ctaText: 'Submit Business Enquiry',
-        ctaHref: 'business.html'
-    },
-    education: {
-        badge: 'Education Journey',
-        title: 'Student, Teacher & Campus Enablement',
-        steps: ['Review Eligible Models', 'Verify Student / Faculty ID', 'Connect with Education Desk', 'Confirm Programme Terms', 'Institutional or Individual Fulfilment'],
-        ctaText: 'Explore Education Programme',
-        ctaHref: 'education.html'
-    }
-};
-
-function selectJourney(key, btn) {
-    document.querySelectorAll('.journey-tab').forEach(el => {
-        el.classList.remove('bg-[#1d1d1f]', 'text-white');
-        el.classList.add('text-[#424245]');
-    });
-    if (btn) {
-        btn.classList.add('bg-[#1d1d1f]', 'text-white');
-        btn.classList.remove('text-[#424245]');
-    }
-
-    const panel = document.getElementById('journey-panel');
-    const data = JOURNEYS[key];
-    if (!panel || !data) return;
-
-    const stepsHtml = data.steps.map((s, i) => `
-        <div class="bg-white rounded-2xl p-4 border border-black/[0.04] flex flex-col justify-between">
-            <span class="text-[11px] font-semibold text-[#0071e3]">Step 0${i + 1}</span>
-            <div class="text-[14px] font-semibold text-[#1d1d1f] mt-2 leading-snug">${s}</div>
-        </div>
-    `).join('');
-
-    const ctaHtml = data.ctaAction
-        ? `<button type="button" onclick="${data.ctaAction}" class="btn-tactile px-6 py-2.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[13px] font-medium transition cursor-pointer">${data.ctaText}</button>`
-        : `<a href="${data.ctaHref}" class="btn-tactile inline-block px-6 py-2.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[13px] font-medium transition">${data.ctaText}</a>`;
-
-    panel.style.opacity = '0';
-    setTimeout(() => {
-        panel.innerHTML = `
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                <div>
-                    <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">${data.badge}</span>
-                    <h3 class="font-display text-2xl font-semibold text-[#1d1d1f] mt-1">${data.title}</h3>
-                </div>
-                ${ctaHtml}
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">${stepsHtml}</div>
-        `;
-        panel.style.opacity = '1';
-    }, 140);
-}
-
-selectJourney('customer', document.querySelector('.journey-tab'));
 </script>
 
 </main>
@@ -900,7 +789,7 @@ selectJourney('customer', document.querySelector('.journey-tab'));
                 <h4 class="font-semibold text-[#1d1d1f] mb-3 tracking-tight">Launch &amp; Campaign Updates</h4>
                 <p class="mb-3 text-[11px] leading-relaxed">Opt in for new Apple launches and approved Assam campaigns.</p>
                 <form action="api/submit-enquiry.php" method="POST" class="space-y-2.5">
-                    <input type="hidden" name="csrf_token" value="8330c03d0a13624c720ce66468e8bd7f7fda3d0e60c09fbaabf3beac25e3b5a0">                    <input type="hidden" name="action" value="subscribe">
+                    <input type="hidden" name="csrf_token" value="0a6767eec855222cac8d671e4239249b78cca6a75b6621e473b2bac5b7539d6d">                    <input type="hidden" name="action" value="subscribe">
                     <input type="email" name="email" required placeholder="name@example.com"
                            class="w-full px-3.5 py-2 rounded-xl border border-[#d2d2d7] bg-white text-[#1d1d1f] text-[12px] focus:outline-none focus:border-[#0071e3]">
                     <label class="flex items-start gap-2 text-[11px] leading-snug">
@@ -993,7 +882,7 @@ selectJourney('customer', document.querySelector('.journey-tab'));
         <p id="modal-subtitle" class="text-[13px] text-[#6e6e73] mb-6">We will route your request directly to our Assam specialist team in Guwahati.</p>
 
         <form action="api/submit-enquiry.php" method="POST" class="space-y-4">
-            <input type="hidden" name="csrf_token" value="8330c03d0a13624c720ce66468e8bd7f7fda3d0e60c09fbaabf3beac25e3b5a0">            <input type="hidden" name="action" value="enquiry">
+            <input type="hidden" name="csrf_token" value="0a6767eec855222cac8d671e4239249b78cca6a75b6621e473b2bac5b7539d6d">            <input type="hidden" name="action" value="enquiry">
             <input type="hidden" name="enquiry_type" id="modal-enquiry-type" value="specialist">
             <input type="hidden" name="product_interest" id="modal-product-interest" value="">
             <input type="hidden" name="workshop_id" id="modal-workshop-id" value="">
@@ -1513,7 +1402,7 @@ document.querySelectorAll('[data-tilt-stage]').forEach(stage => {
 });
 </script>
 
-<script src="assets/js/site-data.js?v=1796130909"></script>
-<script src="assets/js/gh-pages-runtime.js?v=1796130909"></script>
+<script src="assets/js/site-data.js?v=1796626865"></script>
+<script src="assets/js/gh-pages-runtime.js?v=1796626865"></script>
 </body>
 </html>
