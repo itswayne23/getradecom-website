@@ -254,14 +254,10 @@ unset($_SESSION['flash_message']);
                 <p class="text-[14px] text-[#6e6e73] mb-4 leading-snug"><?= e($p['tagline']) ?></p>
 
                 <?php if (!empty($p['colors'])): ?>
-                <div class="mb-4">
+                <div class="mb-6">
                     <?= render_color_swatches($p['colors'], true, $p['slug'], $homeVisualId) ?>
                 </div>
                 <?php endif; ?>
-
-                <p class="text-[12px] text-[#424245] bg-white/85 rounded-2xl p-3.5 mb-6 leading-relaxed border border-black/[0.04]">
-                    <?= e($p['key_specs']) ?>
-                </p>
             </div>
 
             <div class="flex items-center gap-2 pt-1">

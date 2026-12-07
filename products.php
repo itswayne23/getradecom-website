@@ -135,11 +135,6 @@ unset($_SESSION['flash_message']);
                     <p class="text-[14px] font-medium text-[#424245] mb-2.5"><?= e($p['tagline']) ?></p>
                     <p class="text-[13px] text-[#6e6e73] leading-relaxed mb-4"><?= e($p['description']) ?></p>
 
-                    <div class="bg-white/90 border border-black/[0.05] rounded-2xl p-4 mb-4">
-                        <div class="text-[10px] font-semibold uppercase tracking-wider text-[#86868b] mb-1">Key Specifications</div>
-                        <div class="text-[12px] text-[#1d1d1f] leading-relaxed"><?= e($p['key_specs']) ?></div>
-                    </div>
-
                     <?php if (!empty($p['colors'])): ?>
                     <div class="mb-6">
                         <div class="text-[10px] font-semibold uppercase tracking-wider text-[#86868b] mb-2">Finishes</div>
