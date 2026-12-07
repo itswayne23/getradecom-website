@@ -6,7 +6,7 @@
     <title>Small Business &amp; Corporate Solutions | GE Tradecom Pvt Ltd</title>
     <link rel="icon" type="image/png" href="assets/images/getradecom-logo.png">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="assets/css/custom.css?v=1796629907">
+    <link rel="stylesheet" href="assets/css/custom.css?v=1796630858">
 </head>
 <body class="bg-white text-[#1d1d1f] flex flex-col min-h-screen selection:bg-[#0071e3]/15 selection:text-[#0071e3]">
 
@@ -95,7 +95,7 @@
                 <div class="pt-3 mt-2 border-t border-black/[0.06] space-y-1 text-[15px] font-medium">
                     <a href="about.html" class="mobile-nav-item block py-1.5 text-[#0071e3]" style="transition-delay: 320ms;">About Us &amp; Moments &rarr;</a>
                     <a href="business.html" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 350ms;">Small Business Solutions</a>
-                    <a href="services.html" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 380ms;">Services, Trade-In &amp; Support</a>
+                    <a href="services.html" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 380ms;">Distribution, Trade-In &amp; Support</a>
                     <a href="careers.html" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 420ms;">Careers at GE Tradecom</a>
                     <a href="contact.html" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 500ms;">Contact Us</a>
                 </div>
@@ -181,7 +181,7 @@
         </p>
 
         <form action="api/submit-enquiry.php" method="POST" class="space-y-5">
-            <input type="hidden" name="csrf_token" value="b48136bf6fbe2039ab36647edc70c74a4a6746e7fe1e15f1ea7b736d915cf0c2">            <input type="hidden" name="action" value="enquiry">
+            <input type="hidden" name="csrf_token" value="6867d71ee637c52c0e030c625ecb0cc4072c785828452bf6082d58882bae3ec5">            <input type="hidden" name="action" value="enquiry">
             <input type="hidden" name="enquiry_type" value="business">
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -260,7 +260,7 @@
             <img src="assets/images/getradecom-logo.png" alt="GE Tradecom Pvt. Ltd." class="h-9 w-auto object-contain">
             <p>
                 <strong class="font-semibold text-[#1d1d1f]">Distributor Corporate Governance Notice:</strong>
-                GE Tradecom Pvt Ltd operates as an Apple Authorised Distributor in Assam focused on Apple product distribution, supply chain solutions, B2B consultation, and authorised service guidance. Trade-in evaluations, financing/EMI terms, and after-sales support are subject to official Apple &amp; partner programme terms.
+                GE Tradecom Pvt Ltd operates as an Apple Authorised Distributor in Assam focused on Apple product distribution, supply chain solutions, B2B consultation, and channel partner support. Hardware repairs and AppleCare+ servicing are handled directly by Apple Support &amp; Apple Authorised Service Providers.
             </p>
         </div>
 
@@ -286,13 +286,14 @@
                 </ul>
             </div>
             <div>
-                <h4 class="font-semibold text-[#1d1d1f] mb-3 tracking-tight">Services &amp; Support</h4>
+                <h4 class="font-semibold text-[#1d1d1f] mb-3 tracking-tight">Distribution &amp; Support</h4>
                 <ul class="space-y-2">
+                    <li><a href="services.html" class="hover:text-[#1d1d1f] hover:underline transition">Distribution &amp; Supply Chain</a></li>
                     <li><a href="services.html#trade-in" class="hover:text-[#1d1d1f] hover:underline transition">Trade-In &amp; Upgrade Info</a></li>
                     <li><a href="services.html#financing" class="hover:text-[#1d1d1f] hover:underline transition">Financing &amp; EMI Info</a></li>
-                    <li><a href="services.html#service-centres" class="hover:text-[#1d1d1f] hover:underline transition">Service-Centre Discovery</a></li>
-                    <li><a href="services.html#faqs" class="hover:text-[#1d1d1f] hover:underline transition">FAQs &amp; Warranty Guidance</a></li>
-                    <li><a href="contact.html" class="hover:text-[#1d1d1f] hover:underline transition">Contact &amp; Escalation Desk</a></li>
+                    <li><a href="services.html#apple-care" class="hover:text-[#1d1d1f] hover:underline transition">Apple Support &amp; Warranty Info</a></li>
+                    <li><a href="services.html#faqs" class="hover:text-[#1d1d1f] hover:underline transition">FAQs &amp; Channel Terms</a></li>
+                    <li><a href="contact.html" class="hover:text-[#1d1d1f] hover:underline transition">Contact Us</a></li>
                     <li><button onclick="openEnquiryModal('specialist', 'Product Specialist')" class="hover:text-[#1d1d1f] hover:underline transition cursor-pointer text-left">Talk to a Product Specialist</button></li>
                 </ul>
             </div>
@@ -300,7 +301,7 @@
                 <h4 class="font-semibold text-[#1d1d1f] mb-3 tracking-tight">Launch &amp; Product Updates</h4>
                 <p class="mb-3 text-[11px] leading-relaxed">Opt in for new Apple product launches and GE Tradecom updates.</p>
                 <form action="api/submit-enquiry.php" method="POST" class="space-y-2.5">
-                    <input type="hidden" name="csrf_token" value="b48136bf6fbe2039ab36647edc70c74a4a6746e7fe1e15f1ea7b736d915cf0c2">                    <input type="hidden" name="action" value="subscribe">
+                    <input type="hidden" name="csrf_token" value="6867d71ee637c52c0e030c625ecb0cc4072c785828452bf6082d58882bae3ec5">                    <input type="hidden" name="action" value="subscribe">
                     <input type="email" name="email" required placeholder="name@example.com"
                            class="w-full px-3.5 py-2 rounded-xl border border-[#d2d2d7] bg-white text-[#1d1d1f] text-[12px] focus:outline-none focus:border-[#0071e3]">
                     <label class="flex items-start gap-2 text-[11px] leading-snug">
@@ -377,7 +378,7 @@
                     <li><a href="about.html" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">About GE Tradecom &amp; Moments &rarr;</a></li>
                     <li><a href="business.html" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Small Business Solutions &rarr;</a></li>
                     <li><a href="careers.html" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Careers at GE Tradecom &rarr;</a></li>
-                    <li><a href="services.html#service-centres" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Authorised Service Centres &rarr;</a></li>
+                    <li><a href="services.html" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Distribution &amp; Supply Chain &rarr;</a></li>
                 </ul>
             </div>
         </div>
@@ -395,7 +396,7 @@
         <p id="modal-subtitle" class="text-[13px] text-[#6e6e73] mb-6">We will route your request directly to our Assam specialist team in Guwahati.</p>
 
         <form action="api/submit-enquiry.php" method="POST" class="space-y-4">
-            <input type="hidden" name="csrf_token" value="b48136bf6fbe2039ab36647edc70c74a4a6746e7fe1e15f1ea7b736d915cf0c2">            <input type="hidden" name="action" value="enquiry">
+            <input type="hidden" name="csrf_token" value="6867d71ee637c52c0e030c625ecb0cc4072c785828452bf6082d58882bae3ec5">            <input type="hidden" name="action" value="enquiry">
             <input type="hidden" name="enquiry_type" id="modal-enquiry-type" value="specialist">
             <input type="hidden" name="product_interest" id="modal-product-interest" value="">
             <input type="hidden" name="workshop_id" id="modal-workshop-id" value="">
@@ -478,7 +479,7 @@ const CURTAIN_DATA = {
         ],
         tertiaryTitle: 'Programmes & Support',
         tertiary: [
-            { label: 'Contact & Escalation Desk', href: 'contact.html' },
+            { label: 'Contact Us', href: 'contact.html' },
             { label: 'Talk to a Specialist', action: "openEnquiryModal('specialist', 'Mac Consultation')" }
         ]
     },
@@ -534,7 +535,7 @@ const CURTAIN_DATA = {
         secondaryTitle: 'Assam Channel',
         secondary: [
             { label: 'About GE Tradecom', href: 'about.html' },
-            { label: 'Authorised Service Centres', href: 'services.html#service-centres' }
+            { label: 'Distribution & Supply Chain', href: 'services.html' }
         ],
         tertiaryTitle: 'Concierge',
         tertiary: [
@@ -612,18 +613,18 @@ const CURTAIN_DATA = {
         ]
     },
     Services: {
-        primaryTitle: 'Services & Governance',
+        primaryTitle: 'Distribution & Supply Chain',
         primary: [
-            { label: 'Services Overview', href: 'services.html' },
+            { label: 'Distribution Services Overview', href: 'services.html' },
             { label: 'Trade-In & Upgrade Info', href: 'services.html#trade-in' },
             { label: 'Financing & EMI Info', href: 'services.html#financing' },
-            { label: 'Service-Centre Discovery', href: 'services.html#service-centres' }
+            { label: 'Apple Support & Warranty Info', href: 'services.html#apple-care' }
         ],
         secondaryTitle: 'Support & Policies',
         secondary: [
-            { label: 'Pickup & Delivery Info', href: 'services.html#pickup-delivery' },
-            { label: 'FAQs & Warranty Guidance', href: 'services.html#faqs' },
-            { label: 'Contact & Escalation', href: 'contact.html' }
+            { label: 'Fulfilment & Delivery Info', href: 'services.html#pickup-delivery' },
+            { label: 'FAQs & Channel Terms', href: 'services.html#faqs' },
+            { label: 'Contact Us', href: 'contact.html' }
         ],
         tertiaryTitle: 'Quick Requests',
         tertiary: [
@@ -912,7 +913,7 @@ document.querySelectorAll('[data-tilt-stage]').forEach(stage => {
 });
 </script>
 
-<script src="assets/js/site-data.js?v=1796629910"></script>
-<script src="assets/js/gh-pages-runtime.js?v=1796629910"></script>
+<script src="assets/js/site-data.js?v=1796630862"></script>
+<script src="assets/js/gh-pages-runtime.js?v=1796630862"></script>
 </body>
 </html>
