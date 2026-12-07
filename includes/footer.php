@@ -31,7 +31,6 @@
                     <li><a href="about.php#moments" class="hover:text-[#1d1d1f] hover:underline transition">Meetings &amp; Milestones</a></li>
                     <li><a href="business.php" class="hover:text-[#1d1d1f] hover:underline transition">Small Business Solutions</a></li>
                     <li><a href="careers.php" class="hover:text-[#1d1d1f] hover:underline transition">Careers at GE Tradecom</a></li>
-                    <li><a href="promotions.php" class="hover:text-[#1d1d1f] hover:underline transition">Approved Campaigns</a></li>
                 </ul>
             </div>
             <div>
@@ -126,7 +125,7 @@
                 <ul class="space-y-1.5 text-[#1d1d1f]">
                     <li><a href="about.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">About GE Tradecom &amp; Moments &rarr;</a></li>
                     <li><a href="business.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Small Business Solutions &rarr;</a></li>
-                    <li><a href="promotions.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Approved Campaigns &rarr;</a></li>
+                    <li><a href="careers.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Careers at GE Tradecom &rarr;</a></li>
                     <li><a href="services.php#service-centres" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Authorised Service Centres &rarr;</a></li>
                 </ul>
             </div>
@@ -266,8 +265,7 @@ const CURTAIN_DATA = {
         secondaryTitle: 'Assam Channel',
         secondary: [
             { label: 'About GE Tradecom', href: 'about.php' },
-            { label: 'Trade-In Evaluation Info', href: 'services.php#trade-in' },
-            { label: 'Approved Campaigns', href: 'promotions.php' }
+            { label: 'Trade-In Evaluation Info', href: 'services.php#trade-in' }
         ],
         tertiaryTitle: 'Concierge',
         tertiary: [
@@ -341,8 +339,7 @@ const CURTAIN_DATA = {
         ],
         secondaryTitle: 'Programmes',
         secondary: [
-            { label: 'Small Business Solutions', href: 'business.php' },
-            { label: 'Approved Campaigns', href: 'promotions.php' }
+            { label: 'Small Business Solutions', href: 'business.php' }
         ],
         tertiaryTitle: 'Connect',
         tertiary: [
@@ -352,8 +349,7 @@ const CURTAIN_DATA = {
     Business: {
         primaryTitle: 'Business Solutions',
         primary: [
-            { label: 'Small Business Solutions', href: 'business.php' },
-            { label: 'Approved Assam Campaigns', href: 'promotions.php' }
+            { label: 'Small Business Solutions', href: 'business.php' }
         ],
         secondaryTitle: 'Enterprise Services',
         secondary: [

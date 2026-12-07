@@ -29,7 +29,7 @@ $current_cat = $_GET['category'] ?? '';
         </div>
         <div class="flex items-center gap-4">
             <a href="business.php" class="hover:text-white transition">Small Business</a>
-            <a href="promotions.php" class="hidden sm:inline hover:text-white transition">Campaigns</a>
+            <a href="careers.php" class="hidden sm:inline hover:text-white transition">Careers</a>
             <a href="contact.php" class="hidden sm:inline hover:text-white transition">Contact</a>
         </div>
     </div>
@@ -99,7 +99,6 @@ $current_cat = $_GET['category'] ?? '';
                     <a href="business.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 350ms;">Small Business Solutions</a>
                     <a href="services.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 380ms;">Services, Trade-In &amp; Support</a>
                     <a href="careers.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 420ms;">Careers at GE Tradecom</a>
-                    <a href="promotions.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 470ms;">Approved Campaigns</a>
                     <a href="contact.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 500ms;">Contact Us</a>
                 </div>
                 <div class="pt-3 pb-2 mobile-nav-item" style="transition-delay: 530ms;">
