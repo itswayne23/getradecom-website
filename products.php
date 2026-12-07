@@ -132,29 +132,27 @@ unset($_SESSION['flash_message']);
                     </div>
 
                     <h2 class="font-display text-2xl font-semibold tracking-tight text-[#1d1d1f] mb-1"><?= e($p['name']) ?></h2>
-                    <p class="text-[14px] font-medium text-[#424245] mb-2.5"><?= e($p['tagline']) ?></p>
-                    <p class="text-[13px] text-[#6e6e73] leading-relaxed mb-4"><?= e($p['description']) ?></p>
+                    <p class="text-[14px] text-[#6e6e73] mb-4 leading-snug"><?= e($p['tagline']) ?></p>
 
                     <?php if (!empty($p['colors'])): ?>
                     <div class="mb-6">
-                        <div class="text-[10px] font-semibold uppercase tracking-wider text-[#86868b] mb-2">Finishes</div>
                         <?= render_color_swatches($p['colors'], true, $p['slug'], $visualId) ?>
                     </div>
                     <?php endif; ?>
                 </div>
 
-                <div class="flex items-center gap-2 pt-3 border-t border-black/[0.06]">
+                <div class="flex items-center gap-2 pt-1">
                     <button onclick="openEnquiryModal('product', '<?= e($p['name']) ?>')"
                             class="btn-tactile flex-1 py-2.5 px-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[12px] font-medium transition cursor-pointer">
                         Enquire
                     </button>
                     <button onclick="openEnquiryModal('stock_notify', '<?= e($p['name']) ?>')"
-                            class="btn-tactile py-2.5 px-3 rounded-full bg-white hover:bg-[#e8e8ed] text-[#1d1d1f] border border-[#d2d2d7] text-[12px] font-medium transition cursor-pointer">
-                        Notify Me
+                            class="btn-tactile py-2.5 px-3.5 rounded-full bg-white hover:bg-[#e8e8ed] text-[#1d1d1f] border border-[#d2d2d7] text-[12px] font-medium transition cursor-pointer" title="Notify when configuration is in stock">
+                        Notify
                     </button>
                     <a href="product-details.php?slug=<?= urlencode($p['slug']) ?>"
-                       class="btn-tactile py-2.5 px-3.5 rounded-full bg-white hover:bg-[#e8e8ed] text-[#1d1d1f] border border-[#d2d2d7] text-[12px] font-medium transition">
-                        Details
+                       class="btn-tactile py-2.5 px-4 rounded-full bg-white hover:bg-[#e8e8ed] text-[#1d1d1f] border border-[#d2d2d7] text-[12px] font-medium transition">
+                        Specs
                     </a>
                 </div>
             </article>
