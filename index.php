@@ -71,7 +71,7 @@ unset($_SESSION['flash_message']);
         </h1>
 
         <p class="text-[17px] sm:text-[20px] text-[#a1a1a6] font-normal max-w-3xl mx-auto leading-relaxed mb-8">
-            Delivering genuine Apple technology across Assam with speed and precision.
+            Bringing genuine Apple innovation closer to every corner of Assam.
         </p>
 
         <div class="flex flex-wrap justify-center items-center gap-3.5 mb-12">
