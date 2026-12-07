@@ -133,7 +133,7 @@ unset($_SESSION['flash_message']);
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-14">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
             <h2 class="font-display text-2xl sm:text-[32px] font-semibold tracking-tight text-[#1d1d1f]">
-                Portfolio. <span class="text-[#6e6e73] font-normal">Explore every Apple category.</span>
+                Product Portfolio. <span class="text-[#6e6e73] font-normal">Explore every Apple category.</span>
             </h2>
             <a href="products.php" class="text-[14px] font-medium text-[#0071e3] hover:underline apple-link-arrow shrink-0">
                 <span>Browse &amp; compare all models</span>
