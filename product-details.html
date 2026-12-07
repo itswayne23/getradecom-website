@@ -6,7 +6,7 @@
     <title>iPhone Duo — Specifications &amp; Enquiry | GE Tradecom Pvt Ltd</title>
     <link rel="icon" type="image/png" href="assets/images/getradecom-logo.png">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="assets/css/custom.css?v=1796628955">
+    <link rel="stylesheet" href="assets/css/custom.css?v=1796629230">
 </head>
 <body class="bg-white text-[#1d1d1f] flex flex-col min-h-screen selection:bg-[#0071e3]/15 selection:text-[#0071e3]">
 
@@ -23,7 +23,7 @@
         </div>
         <div class="flex items-center gap-4">
             <a href="business.html" class="hover:text-white transition">Small Business</a>
-            <a href="promotions.html" class="hidden sm:inline hover:text-white transition">Campaigns</a>
+            <a href="careers.html" class="hidden sm:inline hover:text-white transition">Careers</a>
             <a href="contact.html" class="hidden sm:inline hover:text-white transition">Contact</a>
         </div>
     </div>
@@ -93,7 +93,6 @@
                     <a href="business.html" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 350ms;">Small Business Solutions</a>
                     <a href="services.html" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 380ms;">Services, Trade-In &amp; Support</a>
                     <a href="careers.html" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 420ms;">Careers at GE Tradecom</a>
-                    <a href="promotions.html" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 470ms;">Approved Campaigns</a>
                     <a href="contact.html" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 500ms;">Contact Us</a>
                 </div>
                 <div class="pt-3 pb-2 mobile-nav-item" style="transition-delay: 530ms;">
@@ -312,7 +311,6 @@ function getSelectedProductLabel() {
                     <li><a href="about.html#moments" class="hover:text-[#1d1d1f] hover:underline transition">Meetings &amp; Milestones</a></li>
                     <li><a href="business.html" class="hover:text-[#1d1d1f] hover:underline transition">Small Business Solutions</a></li>
                     <li><a href="careers.html" class="hover:text-[#1d1d1f] hover:underline transition">Careers at GE Tradecom</a></li>
-                    <li><a href="promotions.html" class="hover:text-[#1d1d1f] hover:underline transition">Approved Campaigns</a></li>
                 </ul>
             </div>
             <div>
@@ -330,7 +328,7 @@ function getSelectedProductLabel() {
                 <h4 class="font-semibold text-[#1d1d1f] mb-3 tracking-tight">Launch &amp; Campaign Updates</h4>
                 <p class="mb-3 text-[11px] leading-relaxed">Opt in for new Apple launches and approved Assam campaigns.</p>
                 <form action="api/submit-enquiry.php" method="POST" class="space-y-2.5">
-                    <input type="hidden" name="csrf_token" value="05f4a5f82cfcce02d49dacff585319c34bc2baa08771e10efd3ebdbb5f01a93a">                    <input type="hidden" name="action" value="subscribe">
+                    <input type="hidden" name="csrf_token" value="e3ab07a92cdfb5be8b591565bd55a3f5795e818b979a6198a92ea2e2dcab6758">                    <input type="hidden" name="action" value="subscribe">
                     <input type="email" name="email" required placeholder="name@example.com"
                            class="w-full px-3.5 py-2 rounded-xl border border-[#d2d2d7] bg-white text-[#1d1d1f] text-[12px] focus:outline-none focus:border-[#0071e3]">
                     <label class="flex items-start gap-2 text-[11px] leading-snug">
@@ -406,7 +404,7 @@ function getSelectedProductLabel() {
                 <ul class="space-y-1.5 text-[#1d1d1f]">
                     <li><a href="about.html" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">About GE Tradecom &amp; Moments &rarr;</a></li>
                     <li><a href="business.html" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Small Business Solutions &rarr;</a></li>
-                    <li><a href="promotions.html" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Approved Campaigns &rarr;</a></li>
+                    <li><a href="careers.html" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Careers at GE Tradecom &rarr;</a></li>
                     <li><a href="services.html#service-centres" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Authorised Service Centres &rarr;</a></li>
                 </ul>
             </div>
@@ -425,7 +423,7 @@ function getSelectedProductLabel() {
         <p id="modal-subtitle" class="text-[13px] text-[#6e6e73] mb-6">We will route your request directly to our Assam specialist team in Guwahati.</p>
 
         <form action="api/submit-enquiry.php" method="POST" class="space-y-4">
-            <input type="hidden" name="csrf_token" value="05f4a5f82cfcce02d49dacff585319c34bc2baa08771e10efd3ebdbb5f01a93a">            <input type="hidden" name="action" value="enquiry">
+            <input type="hidden" name="csrf_token" value="e3ab07a92cdfb5be8b591565bd55a3f5795e818b979a6198a92ea2e2dcab6758">            <input type="hidden" name="action" value="enquiry">
             <input type="hidden" name="enquiry_type" id="modal-enquiry-type" value="specialist">
             <input type="hidden" name="product_interest" id="modal-product-interest" value="">
             <input type="hidden" name="workshop_id" id="modal-workshop-id" value="">
@@ -545,8 +543,7 @@ const CURTAIN_DATA = {
         secondaryTitle: 'Assam Channel',
         secondary: [
             { label: 'About GE Tradecom', href: 'about.html' },
-            { label: 'Trade-In Evaluation Info', href: 'services.html#trade-in' },
-            { label: 'Approved Campaigns', href: 'promotions.html' }
+            { label: 'Trade-In Evaluation Info', href: 'services.html#trade-in' }
         ],
         tertiaryTitle: 'Concierge',
         tertiary: [
@@ -620,8 +617,7 @@ const CURTAIN_DATA = {
         ],
         secondaryTitle: 'Programmes',
         secondary: [
-            { label: 'Small Business Solutions', href: 'business.html' },
-            { label: 'Approved Campaigns', href: 'promotions.html' }
+            { label: 'Small Business Solutions', href: 'business.html' }
         ],
         tertiaryTitle: 'Connect',
         tertiary: [
@@ -631,8 +627,7 @@ const CURTAIN_DATA = {
     Business: {
         primaryTitle: 'Business Solutions',
         primary: [
-            { label: 'Small Business Solutions', href: 'business.html' },
-            { label: 'Approved Assam Campaigns', href: 'promotions.html' }
+            { label: 'Small Business Solutions', href: 'business.html' }
         ],
         secondaryTitle: 'Enterprise Services',
         secondary: [
@@ -945,7 +940,7 @@ document.querySelectorAll('[data-tilt-stage]').forEach(stage => {
 });
 </script>
 
-<script src="assets/js/site-data.js?v=1796628958"></script>
-<script src="assets/js/gh-pages-runtime.js?v=1796628958"></script>
+<script src="assets/js/site-data.js?v=1796629232"></script>
+<script src="assets/js/gh-pages-runtime.js?v=1796629232"></script>
 </body>
 </html>
