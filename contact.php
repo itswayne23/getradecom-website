@@ -18,7 +18,7 @@ unset($_SESSION['flash_message']);
         <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">GE Tradecom Pvt Ltd &mdash; Assam</span>
         <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-[#1d1d1f] mt-1">Contact &amp; Escalation Desk</h1>
         <p class="text-[#6e6e73] text-[15px] sm:text-[17px] mt-2 max-w-2xl">
-            Reach out for product consultations, stock notifications, corporate enquiries, education programmes, or service escalation.
+            We value your interest in GE Tradecom and are here to assist you with any product, distribution, corporate, or customer support inquiries.
         </p>
     </div>
 </section>
@@ -28,14 +28,14 @@ unset($_SESSION['flash_message']);
         <!-- Contact Channels -->
         <div class="lg:col-span-5 space-y-6">
             <div class="reveal-card motion-card bg-[#f5f5f7] border border-black/[0.04] rounded-[28px] p-8">
-                <h2 class="font-display text-xl font-semibold text-[#1d1d1f] mb-4">Official Support &amp; Routing</h2>
+                <h2 class="font-display text-xl font-semibold text-[#1d1d1f] mb-4">Contact Information</h2>
                 <div class="space-y-3 text-[14px] text-[#424245]">
                     <p><strong class="text-[#1d1d1f]">Company:</strong> <?= e(SITE_NAME) ?></p>
-                    <p><strong class="text-[#1d1d1f]">Territory:</strong> <?= e(TERRITORY) ?></p>
+                    <p><strong class="text-[#1d1d1f]">Address:</strong> <?= e(OFFICIAL_ADDRESS) ?></p>
                     <p><strong class="text-[#1d1d1f]">Phone:</strong> <?= e(OFFICIAL_PHONE) ?></p>
-                    <p><strong class="text-[#1d1d1f]">Email:</strong> <?= e(OFFICIAL_EMAIL) ?></p>
+                    <p><strong class="text-[#1d1d1f]">Email:</strong> <a href="mailto:<?= e(OFFICIAL_EMAIL) ?>" class="text-[#0071e3] hover:underline"><?= e(OFFICIAL_EMAIL) ?></a></p>
                     <p><strong class="text-[#1d1d1f]">WhatsApp:</strong> +<?= e(OFFICIAL_WHATSAPP) ?></p>
-                    <p><strong class="text-[#1d1d1f]">Hours:</strong> 10:00 AM &ndash; 6:30 PM (Mon&ndash;Sat)</p>
+                    <p><strong class="text-[#1d1d1f]">Business Hours:</strong> <?= e(OFFICIAL_HOURS) ?> <span class="text-[#6e6e73]">(Closed Sundays &amp; Public Holidays)</span></p>
                 </div>
                 <div class="mt-6 pt-5 border-t border-black/[0.06] flex flex-wrap gap-3">
                     <a href="about.php" class="px-5 py-2.5 rounded-full bg-white hover:bg-[#e8e8ed] text-[#1d1d1f] border border-[#d2d2d7] text-[12px] font-medium transition">
@@ -50,10 +50,13 @@ unset($_SESSION['flash_message']);
             </div>
 
             <div class="reveal-card motion-card bg-[#161617] text-white rounded-[28px] p-8">
-                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#2997ff]">Channel Governance</span>
-                <h3 class="font-display text-lg font-semibold mt-1.5 mb-2">B2B, Campaigns &amp; Escalations</h3>
-                <p class="text-[13px] text-[#a1a1a6] leading-relaxed">
-                    Interested in enterprise deployments, approved campaign coordination, or service escalation? Choose your topic in the form and our Assam operations team will review and route it.
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#2997ff]">Customer Support</span>
+                <h3 class="font-display text-lg font-semibold mt-1.5 mb-2">Timely &amp; Effective Assistance</h3>
+                <p class="text-[13px] text-[#a1a1a6] leading-relaxed mb-3">
+                    For customer support, supply chain, and service-related inquiries, reach us at <strong class="text-white"><?= e(OFFICIAL_EMAIL) ?></strong> or <strong class="text-white"><?= e(OFFICIAL_PHONE) ?></strong>.
+                </p>
+                <p class="text-[12px] text-[#30d158] font-medium">
+                    We aim to respond to all inquiries within 24 hours.
                 </p>
             </div>
         </div>
@@ -76,7 +79,6 @@ unset($_SESSION['flash_message']);
                             <option value="stock_notify">Back-in-Stock Notification</option>
                             <option value="business">Business / Institutional Enquiry</option>
                             <option value="trade_in">Trade-In / Upgrade Guidance</option>
-                            <option value="education">Student / Teacher Verification</option>
                             <option value="general">Support Escalation / General Query</option>
                         </select>
                     </div>

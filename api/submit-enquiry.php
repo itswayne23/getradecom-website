@@ -41,8 +41,8 @@ if ($action === 'subscribe') {
     exit;
 }
 
-// Standard Enquiry / Specialist / Business / Trade-in / Workshop / Stock Notification / Dealer Onboarding / Education
-$allowed_types = ['product', 'specialist', 'business', 'trade_in', 'workshop', 'stock_notify', 'dealer_onboarding', 'education', 'general'];
+// Standard Enquiry / Specialist / Business / Trade-in / Workshop / Stock Notification / Dealer Onboarding
+$allowed_types = ['product', 'specialist', 'business', 'trade_in', 'workshop', 'stock_notify', 'dealer_onboarding', 'general'];
 $enquiry_type = in_array($_POST['enquiry_type'] ?? '', $allowed_types, true) ? $_POST['enquiry_type'] : 'general';
 
 $full_name = trim($_POST['full_name'] ?? '');

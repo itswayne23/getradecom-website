@@ -112,7 +112,7 @@ unset($_SESSION['flash_message']);
                     <label class="block text-[12px] font-semibold text-[#1d1d1f] mb-1.5">Primary Product Interest</label>
                     <select name="product_interest" class="w-full px-4 py-3 rounded-xl border border-[#d2d2d7] text-sm bg-white focus:outline-none focus:border-[#0071e3]">
                         <option value="Mac Fleet">Mac (MacBook Air / Pro / Desktop)</option>
-                        <option value="iPad Fleet">iPad for Teams / Field / Education</option>
+                        <option value="iPad Fleet">iPad for Teams &amp; Field Operations</option>
                         <option value="iPhone Mobility">iPhone for Business Mobility</option>
                         <option value="Mixed Hardware">Mixed Hardware &amp; Accessories</option>
                     </select>

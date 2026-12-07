@@ -118,10 +118,10 @@ unset($_SESSION['flash_message']);
                 </p>
             </div>
             <div class="reveal-card apple-card bg-white rounded-[26px] p-8 border border-black/[0.04]">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">03 / Enterprise &amp; Campus</span>
-                <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mt-2 mb-2">B2B &amp; Education Solutions</h3>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">03 / Enterprise &amp; Supply Chain</span>
+                <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mt-2 mb-2">B2B &amp; Supply Chain Solutions</h3>
                 <p class="text-[14px] text-[#6e6e73] leading-relaxed">
-                    Dedicated SME/institutional consultations and eligibility-led student and teacher guidance across Assam.
+                    Streamlined Apple product distribution, supply chain efficiency, and dedicated corporate consultations across Assam.
                 </p>
             </div>
         </div>
@@ -165,7 +165,7 @@ unset($_SESSION['flash_message']);
     </div>
 </section>
 
-<!-- Two-Up Apple Promo Grid (Assam Network + B2B/Education) -->
+<!-- Two-Up Apple Promo Grid (Assam Network + B2B & Supply Chain) -->
 <section class="max-w-[1200px] mx-auto px-4 sm:px-6 pt-12">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <!-- Tile 1: About GE Tradecom & Moments -->
@@ -196,19 +196,19 @@ unset($_SESSION['flash_message']);
             </div>
         </div>
 
-        <!-- Tile 2: B2B & Education -->
+        <!-- Tile 2: B2B & Supply Chain -->
         <div class="reveal-card apple-card rounded-[28px] bg-[#f5f5f7] text-[#1d1d1f] p-9 sm:p-11 flex flex-col justify-between min-h-[320px] border border-black/[0.04] relative overflow-hidden">
             <div class="absolute -right-10 -bottom-10 w-52 h-52 rounded-full bg-[#0071e3]/10 blur-3xl pointer-events-none"></div>
             <div class="relative z-10">
-                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Enterprise &amp; Campus</span>
-                <h3 class="font-display text-3xl font-semibold tracking-tight mt-2 mb-2">Business and Institutional Solution</h3>
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Enterprise &amp; Supply Chain</span>
+                <h3 class="font-display text-3xl font-semibold tracking-tight mt-2 mb-2">Business &amp; Distribution Solutions</h3>
                 <p class="text-[15px] text-[#6e6e73] max-w-md leading-relaxed">
-                    Mac &amp; iPad fleet consultation and bulk supply for Assam businesses and institutions.
+                    Mac &amp; iPad fleet consultation, supply chain efficiency, and bulk distribution for Assam businesses.
                 </p>
             </div>
             <div class="relative z-10 pt-8 flex flex-wrap gap-3">
                 <a href="business.php" class="btn-tactile px-5 py-2.5 rounded-full bg-[#1d1d1f] hover:bg-black text-white text-[13px] font-medium transition">
-                    Business &amp; Institutional
+                    Explore Business Solutions
                 </a>
             </div>
         </div>
@@ -314,10 +314,10 @@ unset($_SESSION['flash_message']);
                 <p class="text-[13px] text-[#6e6e73] leading-relaxed">View active Assam channel campaigns with transparent eligibility dates and terms.</p>
             </a>
 
-            <a href="education.php" class="snap-start shrink-0 w-[290px] sm:w-[300px] apple-card bg-white rounded-[26px] p-7 block border border-black/[0.04]">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">Campus &amp; Faculty</span>
-                <h3 class="font-display text-xl font-semibold mt-2 mb-2 text-[#1d1d1f]">Student &amp; Teacher Programme</h3>
-                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Eligibility-led verification workflow for students and educators across Assam institutions.</p>
+            <a href="careers.php" class="snap-start shrink-0 w-[290px] sm:w-[300px] apple-card bg-white rounded-[26px] p-7 block border border-black/[0.04]">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">Join Our Team</span>
+                <h3 class="font-display text-xl font-semibold mt-2 mb-2 text-[#1d1d1f]">Careers at GE Tradecom</h3>
+                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Explore openings across Sales, Supply Chain, Customer Support, IT, and Administration.</p>
             </a>
 
             <a href="services.php#trade-in" class="snap-start shrink-0 w-[290px] sm:w-[300px] apple-card bg-white rounded-[26px] p-7 block border border-black/[0.04]">

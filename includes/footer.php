@@ -27,9 +27,10 @@
             <div>
                 <h4 class="font-semibold text-[#1d1d1f] mb-3 tracking-tight">GE Tradecom &amp; Programmes</h4>
                 <ul class="space-y-2">
-                    <li><a href="about.php" class="hover:text-[#1d1d1f] hover:underline transition">About Us &amp; Story</a></li>
+                    <li><a href="about.php" class="hover:text-[#1d1d1f] hover:underline transition">About Us &amp; Company Profile</a></li>
                     <li><a href="about.php#moments" class="hover:text-[#1d1d1f] hover:underline transition">Meetings &amp; Milestones</a></li>
                     <li><a href="business.php" class="hover:text-[#1d1d1f] hover:underline transition">Small Business Solutions</a></li>
+                    <li><a href="careers.php" class="hover:text-[#1d1d1f] hover:underline transition">Careers at GE Tradecom</a></li>
                     <li><a href="promotions.php" class="hover:text-[#1d1d1f] hover:underline transition">Approved Campaigns</a></li>
                 </ul>
             </div>
@@ -63,6 +64,8 @@
                 <div class="mt-4 pt-3 border-t border-[#d2d2d7] text-[11px] space-y-1 text-[#424245]">
                     <div>Phone: <?= e(OFFICIAL_PHONE) ?></div>
                     <div>Email: <?= e(OFFICIAL_EMAIL) ?></div>
+                    <div>Hours: <?= e(OFFICIAL_HOURS) ?></div>
+                    <div><?= e(OFFICIAL_ADDRESS) ?></div>
                 </div>
             </div>
         </div>
@@ -333,6 +336,7 @@ const CURTAIN_DATA = {
             { label: 'Our Story & Mission', href: 'about.php' },
             { label: 'Meetings & Milestones', href: 'about.php#moments' },
             { label: 'Leadership & Values', href: 'about.php#values' },
+            { label: 'Careers at GE Tradecom', href: 'careers.php' },
             { label: 'Contact Us', href: 'contact.php' }
         ],
         secondaryTitle: 'Programmes',
@@ -540,7 +544,6 @@ function openEnquiryModal(type, productLabel, workshopId) {
     const labels = {
         stock_notify: ['Stock Notification', 'Stock Alert: ' + (productLabel || 'Apple Product'), 'Register your details to be notified when this model or configuration becomes available via verified Assam partners.'],
         dealer_onboarding: ['Partner Registration', 'Assam Dealer Partner Onboarding', 'Submit your business details for GE Tradecom verification and authorised channel onboarding across Assam.'],
-        education: ['Education Eligibility', 'Student & Teacher Verification', 'Submit institutional details for eligibility verification and partner-routed education guidance.'],
         trade_in: ['Upgrade Evaluation', 'Trade-In / Upgrade Guidance', 'Request partner-led exchange guidance. Final valuation depends on physical inspection and eligible model terms.']
     };
 

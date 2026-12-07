@@ -141,7 +141,7 @@ unset($_SESSION['flash_message']);
                     <span class="text-[#6e6e73] text-lg group-open:rotate-45 transition-transform">+</span>
                 </summary>
                 <p class="text-[14px] text-[#6e6e73] mt-2 leading-relaxed">
-                    This portal is GE Tradecom Pvt Ltd's corporate portfolio and Assam gateway for product discovery, specialist/business consultations, education programmes, and authorised service guidance.
+                    This portal is GE Tradecom Pvt Ltd's corporate portfolio and Assam gateway for product discovery, specialist/business consultations, supply chain enquiries, and authorised service guidance.
                 </p>
             </details>
 

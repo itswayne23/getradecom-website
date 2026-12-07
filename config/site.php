@@ -8,7 +8,9 @@ define('SITE_SHORT', 'getradeCom');
 define('SITE_TAGLINE', 'Authorised Apple Product Distribution & Channel Network — Assam');
 define('OFFICIAL_PHONE', '+91 60020 91639');
 define('OFFICIAL_WHATSAPP', '916002091639');        // Country code + number, no +
-define('OFFICIAL_EMAIL', 'reachus@getradecom.in');
+define('OFFICIAL_EMAIL', 'gaurav@getradecom.in');
+define('OFFICIAL_ADDRESS', '4th Floor, Bordoichilla (K), G.S. Road, Bhangaghar, Guwahati, Kamrup, Assam 781005, IN');
+define('OFFICIAL_HOURS', 'Monday - Saturday, 9:00 AM - 6:00 PM');
 define('TERRITORY', 'Assam, India');
 
 // CSRF Token Helper

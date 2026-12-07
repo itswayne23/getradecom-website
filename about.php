@@ -222,69 +222,105 @@ $moments = [
 <!-- Minimal About Hero -->
 <section class="hero-titanium-glow text-white overflow-hidden border-b border-white/10">
     <div class="max-w-[960px] mx-auto px-4 sm:px-6 pt-16 sm:pt-20 pb-14 sm:pb-16 text-center">
-        <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2997ff]">About Us</span>
+        <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2997ff]">Company Profile</span>
         <h1 class="font-display text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.06] mt-3 mb-4">
             GE Tradecom <span class="ai-gradient-text">Pvt Ltd.</span>
         </h1>
         <p class="text-[16px] sm:text-[19px] text-[#a1a1a6] max-w-xl mx-auto leading-relaxed">
-            Apple Authorised Distributor for Assam &mdash; based in Guwahati.
+            Your premier Apple Product Distributor &mdash; based in Guwahati, Assam.
         </p>
     </div>
 </section>
 
-<!-- Corporate Story & Mission Bento -->
-<section class="max-w-[1200px] mx-auto px-4 sm:px-6 py-16">
+<!-- Who We Are, Our Mission & Our Vision -->
+<section class="max-w-[1200px] mx-auto px-4 sm:px-6 py-16 space-y-6">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-7 reveal-card apple-card bg-[#f5f5f7] border border-black/[0.04] rounded-[30px] p-8 sm:p-11 flex flex-col justify-between">
             <div>
-                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Our Story</span>
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Who We Are</span>
                 <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#1d1d1f] mt-2 mb-4">
-                    Built on reliability, transparency, and Assam-first commitment.
+                    Excellence and reliability in Apple product distribution.
                 </h2>
                 <p class="text-[15px] text-[#424245] leading-relaxed mb-4">
-                    GE Tradecom Pvt Ltd was established with a clear purpose: to bring structured, dependable Apple product distribution and consultative expertise to Assam.
+                    Welcome to GE Tradecom, your premier Apple Product Distributor. We specialise in providing a comprehensive range of Apple products, ensuring that our clients receive the latest and most innovative technology available.
                 </p>
                 <p class="text-[15px] text-[#6e6e73] leading-relaxed">
-                    From helping growing SMEs deploy MacBook and iPad fleets to guiding students, educators, and everyday customers toward the right Apple technology, our team operates with clarity and official manufacturer standards at every step.
+                    Our team of experts is dedicated to maintaining our reputation for excellence and reliability in the tech distribution industry &mdash; bridging gaps in the market and facilitating smooth, successful transactions for businesses and consumers alike.
                 </p>
             </div>
             <div class="pt-8 mt-8 border-t border-black/[0.06] flex flex-wrap gap-3">
                 <a href="products.php" class="btn-tactile px-6 py-2.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[13px] font-medium transition">
                     Explore Product Portfolio
                 </a>
+                <a href="careers.php" class="btn-tactile px-6 py-2.5 rounded-full bg-white hover:bg-[#e8e8ed] text-[#1d1d1f] border border-[#d2d2d7] text-[13px] font-medium transition">
+                    Careers at GE Tradecom
+                </a>
                 <a href="contact.php" class="btn-tactile px-6 py-2.5 rounded-full bg-white hover:bg-[#e8e8ed] text-[#1d1d1f] border border-[#d2d2d7] text-[13px] font-medium transition">
-                    Contact Our Team
+                    Contact Us
                 </a>
             </div>
         </div>
 
         <div class="lg:col-span-5 reveal-card apple-card bg-[#161617] text-white rounded-[30px] p-8 sm:p-11 flex flex-col justify-between relative overflow-hidden">
             <div class="absolute -right-14 -bottom-14 w-56 h-56 rounded-full bg-[#2997ff]/20 blur-3xl pointer-events-none"></div>
-            <div class="relative z-10">
-                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#2997ff]">Our Mission</span>
-                <h3 class="font-display text-2xl sm:text-3xl font-semibold tracking-tight mt-2 mb-4">
-                    Seamless access to genuine Apple innovation.
-                </h3>
-                <ul class="space-y-3.5 text-[14px] text-[#a1a1a6]">
-                    <li class="flex items-start gap-2.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#2997ff] mt-2 shrink-0"></span>
-                        <span>Deliver authentic Apple hardware and accessories backed by official warranty across Assam.</span>
-                    </li>
-                    <li class="flex items-start gap-2.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#30d158] mt-2 shrink-0"></span>
-                        <span>Empower Assam enterprises and schools with tailored consultation and device lifecycle support.</span>
-                    </li>
-                    <li class="flex items-start gap-2.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#bf5af2] mt-2 shrink-0"></span>
-                        <span>Maintain transparent pricing guidance, eligibility clarity, and responsive specialist support.</span>
-                    </li>
-                </ul>
+            <div class="relative z-10 space-y-6">
+                <div>
+                    <span class="text-[11px] font-semibold uppercase tracking-widest text-[#2997ff]">Our Mission</span>
+                    <h3 class="font-display text-2xl font-semibold tracking-tight mt-1.5 mb-2">
+                        Empowering businesses &amp; consumers.
+                    </h3>
+                    <p class="text-[14px] text-[#a1a1a6] leading-relaxed">
+                        At GE Tradecom, our mission is to empower businesses and consumers by delivering superior Apple products that drive growth and enhance digital experiences, facilitating smooth and successful transactions for all our clients.
+                    </p>
+                </div>
+                <div class="pt-5 border-t border-white/10">
+                    <span class="text-[11px] font-semibold uppercase tracking-widest text-[#30d158]">Our Vision</span>
+                    <h3 class="font-display text-2xl font-semibold tracking-tight mt-1.5 mb-2">
+                        Foremost choice for Apple distribution.
+                    </h3>
+                    <p class="text-[14px] text-[#a1a1a6] leading-relaxed">
+                        Our vision is to become the foremost choice for Apple product distribution worldwide &mdash; leading the industry with innovative approaches, unparalleled customer service, and a steadfast commitment to quality and integrity.
+                    </p>
+                </div>
             </div>
             <div class="relative z-10 pt-8">
-                <button onclick="openEnquiryModal('specialist', 'Executive & Corporate Consultation')"
+                <button onclick="openEnquiryModal('specialist', 'Executive & Distribution Consultation')"
                         class="btn-tactile w-full py-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[13px] font-medium transition cursor-pointer">
-                    Schedule a Consultation
+                    Connect with Us
                 </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- What We Offer -->
+    <div class="pt-8">
+        <div class="max-w-2xl mb-8">
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">What We Offer</span>
+            <h2 class="font-display text-3xl font-semibold tracking-tight text-[#1d1d1f] mt-1">
+                Comprehensive Apple products and distribution services.
+            </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="reveal-card motion-card bg-[#f5f5f7] border border-black/[0.04] rounded-[26px] p-7">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3] mb-2">01 / Distribution</div>
+                <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mb-2">Product Distribution</h3>
+                <p class="text-[13px] text-[#6e6e73] leading-relaxed">
+                    Efficient handling and distribution of Apple products, ensuring timely delivery and full compliance with all regulations.
+                </p>
+            </div>
+            <div class="reveal-card motion-card bg-[#f5f5f7] border border-black/[0.04] rounded-[26px] p-7">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3] mb-2">02 / Logistics</div>
+                <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mb-2">Supply Chain Solutions</h3>
+                <p class="text-[13px] text-[#6e6e73] leading-relaxed">
+                    Streamlined processes to enhance supply chain efficiency, maintain stock reliability, and reduce operational costs.
+                </p>
+            </div>
+            <div class="reveal-card motion-card bg-[#f5f5f7] border border-black/[0.04] rounded-[26px] p-7">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3] mb-2">03 / After-Sales</div>
+                <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mb-2">Customer Support</h3>
+                <p class="text-[13px] text-[#6e6e73] leading-relaxed">
+                    Dedicated support to help our clients with product selection, technical issues, and authorised after-sales services.
+                </p>
             </div>
         </div>
     </div>
@@ -331,34 +367,81 @@ $moments = [
     </div>
 </section>
 
-<!-- Corporate Values & Governance -->
-<section id="values" class="max-w-[1200px] mx-auto px-4 sm:px-6 py-16">
-    <div class="max-w-2xl mb-10">
-        <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Core Principles</span>
-        <h2 class="font-display text-3xl font-semibold tracking-tight text-[#1d1d1f] mt-1">How GE Tradecom operates.</h2>
+<!-- Core Values, Why GE Tradecom & Leadership Commitment -->
+<section id="values" class="max-w-[1200px] mx-auto px-4 sm:px-6 py-16 space-y-12">
+    <div>
+        <div class="max-w-2xl mb-10">
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Core Values</span>
+            <h2 class="font-display text-3xl font-semibold tracking-tight text-[#1d1d1f] mt-1">How GE Tradecom operates.</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="reveal-card motion-card bg-[#f5f5f7] border border-black/[0.04] rounded-[26px] p-7">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3] mb-2">01 / Quality</div>
+                <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mb-2">Excellence</h3>
+                <p class="text-[13px] text-[#6e6e73] leading-relaxed">
+                    Striving for excellence in everything we do, from product quality and compliance to customer service.
+                </p>
+            </div>
+            <div class="reveal-card motion-card bg-[#f5f5f7] border border-black/[0.04] rounded-[26px] p-7">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3] mb-2">02 / Clients First</div>
+                <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mb-2">Customer Satisfaction</h3>
+                <p class="text-[13px] text-[#6e6e73] leading-relaxed">
+                    Putting our customers first and working diligently to meet their needs and exceed expectations.
+                </p>
+            </div>
+            <div class="reveal-card motion-card bg-[#f5f5f7] border border-black/[0.04] rounded-[26px] p-7">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3] mb-2">03 / Forward Thinking</div>
+                <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mb-2">Innovation</h3>
+                <p class="text-[13px] text-[#6e6e73] leading-relaxed">
+                    Continuously seeking innovative solutions to stay ahead in the dynamic tech distribution industry.
+                </p>
+            </div>
+        </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="reveal-card motion-card bg-[#f5f5f7] border border-black/[0.04] rounded-[26px] p-7">
-            <div class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3] mb-2">01 / Brand Integrity</div>
-            <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mb-2">Official Apple Standards</h3>
-            <p class="text-[13px] text-[#6e6e73] leading-relaxed">
-                Every product specification, campaign, and service recommendation follows official Apple India and distributor guidelines.
-            </p>
+    <!-- Why GE Tradecom + Leadership Commitment -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 reveal-card apple-card bg-[#f5f5f7] border border-black/[0.04] rounded-[30px] p-8 sm:p-10">
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Why GE Tradecom?</span>
+            <h3 class="font-display text-2xl sm:text-3xl font-semibold text-[#1d1d1f] mt-1 mb-6">Built for scale, reach, and trust.</h3>
+            <div class="space-y-4">
+                <div class="bg-white rounded-2xl p-5 border border-black/[0.04]">
+                    <h4 class="font-semibold text-[15px] text-[#1d1d1f] mb-1">Expertise</h4>
+                    <p class="text-[13px] text-[#6e6e73] leading-relaxed">Our extensive experience in Apple product distribution equips us with the knowledge and skills to manage all aspects efficiently.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-black/[0.04]">
+                    <h4 class="font-semibold text-[15px] text-[#1d1d1f] mb-1">Global Network</h4>
+                    <p class="text-[13px] text-[#6e6e73] leading-relaxed">With a vast network of partners and suppliers, we offer unparalleled reach and distribution capabilities.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-black/[0.04]">
+                    <h4 class="font-semibold text-[15px] text-[#1d1d1f] mb-1">Customer-Centric Focus</h4>
+                    <p class="text-[13px] text-[#6e6e73] leading-relaxed">We are dedicated to understanding and fulfilling the unique needs of each of our clients.</p>
+                </div>
+            </div>
         </div>
-        <div class="reveal-card motion-card bg-[#f5f5f7] border border-black/[0.04] rounded-[26px] p-7">
-            <div class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3] mb-2">02 / Consultative Approach</div>
-            <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mb-2">Right-Sized Solutions</h3>
-            <p class="text-[13px] text-[#6e6e73] leading-relaxed">
-                Whether sizing a 50-seat MacBook fleet or advising a student on iPad compatibility, our specialists focus on long-term fit.
-            </p>
-        </div>
-        <div class="reveal-card motion-card bg-[#f5f5f7] border border-black/[0.04] rounded-[26px] p-7">
-            <div class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3] mb-2">03 / Assam Commitment</div>
-            <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mb-2">Responsive Local Support</h3>
-            <p class="text-[13px] text-[#6e6e73] leading-relaxed">
-                Direct phone, email, and WhatsApp specialist access from our Guwahati desk with clear escalation paths.
-            </p>
+
+        <div class="lg:col-span-5 reveal-card apple-card bg-[#161617] text-white rounded-[30px] p-8 sm:p-10 flex flex-col justify-between">
+            <div>
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#2997ff]">Our Commitment</span>
+                <h3 class="font-display text-2xl font-semibold mt-1.5 mb-3">Leadership &amp; Governance</h3>
+                <p class="text-[14px] text-[#a1a1a6] leading-relaxed mb-6">
+                    We are committed to setting new benchmarks in the tech distribution industry through dedication to quality, integrity, and customer satisfaction &mdash; building long-lasting relationships by delivering the best possible Apple products and solutions.
+                </p>
+                <div class="pt-5 border-t border-white/10">
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-[#86868b] mb-3">Board of Directors</div>
+                    <div class="flex flex-wrap gap-2">
+                        <?php foreach (['Gaurav Jain', 'K.C. Jindal', 'Sanjive Narain'] as $director): ?>
+                        <span class="px-3.5 py-1.5 rounded-full bg-white/[0.08] border border-white/10 text-[13px] font-medium text-white">
+                            <?= e($director) ?>
+                        </span>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-6 mt-6 border-t border-white/10 text-[13px] text-[#a1a1a6]">
+                Whether you need efficient supply chain management or reliable Apple product distribution, we are here to assist you.
+            </div>
         </div>
     </div>
 </section>
