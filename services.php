@@ -18,7 +18,7 @@ unset($_SESSION['flash_message']);
         <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">What We Offer &middot; GE Tradecom Pvt Ltd</span>
         <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-[#1d1d1f] mt-1">Distribution &amp; Channel Services</h1>
         <p class="text-[#6e6e73] text-[15px] sm:text-[17px] mt-2 max-w-2xl">
-            Official Apple product distribution, streamlined supply chain solutions, partner-led trade-in &amp; financing information, and channel support across Assam.
+            Official Apple product distribution, streamlined supply chain solutions, approved financing information, and channel support across Assam.
         </p>
     </div>
 </section>
@@ -49,36 +49,22 @@ unset($_SESSION['flash_message']);
         </div>
     </div>
 
-    <!-- Trade-In & Financing -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div id="trade-in" class="reveal-card motion-card bg-[#f5f5f7] border border-black/[0.04] rounded-[30px] p-8 sm:p-9">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">Upgrade Journey</span>
-            <h2 class="font-display text-2xl font-semibold text-[#1d1d1f] mt-1.5 mb-3">Trade-In &amp; Upgrade Guidance</h2>
-            <p class="text-[14px] text-[#424245] leading-relaxed mb-4">
-                Where supported by participating verified Assam retail partners, device exchange evaluations depend on physical in-store inspection, working condition, and eligible model lists. Valuation and exchange bonuses are determined solely at partner evaluation.
-            </p>
-            <ul class="text-[13px] text-[#6e6e73] space-y-2 mb-7 list-disc pl-5">
-                <li>Back up your device data, transfer files, and sign out of Apple ID / Find My before evaluation.</li>
-                <li>Final exchange eligibility and valuation are subject to inspection and participating partner terms.</li>
-            </ul>
-            <button onclick="openEnquiryModal('trade_in', 'Trade-In / Upgrade Enquiry')"
-                    class="btn-tactile px-6 py-2.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[13px] font-medium transition cursor-pointer">
-                Request Trade-In Guidance
-            </button>
-        </div>
-
-        <div id="financing" class="reveal-card motion-card bg-[#f5f5f7] border border-black/[0.04] rounded-[30px] p-8 sm:p-9">
+    <!-- Financing & EMI Information -->
+    <div id="financing" class="reveal-card motion-card bg-[#f5f5f7] border border-black/[0.04] rounded-[30px] p-8 sm:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="max-w-2xl">
             <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">Payment Options</span>
             <h2 class="font-display text-2xl font-semibold text-[#1d1d1f] mt-1.5 mb-3">Financing &amp; EMI Information</h2>
-            <p class="text-[14px] text-[#424245] leading-relaxed mb-4">
+            <p class="text-[14px] text-[#424245] leading-relaxed mb-3">
                 Financing or instalment plans&mdash;where available&mdash;are provided exclusively through currently approved bank, card, NBFC, or finance partners at participating outlets.
             </p>
-            <ul class="text-[13px] text-[#6e6e73] space-y-2 mb-7 list-disc pl-5">
+            <ul class="text-[13px] text-[#6e6e73] space-y-1.5 list-disc pl-5">
                 <li>Eligible tenures, processing charges, down payments, and approval rules depend on the issuing partner and active programme terms.</li>
                 <li>Confirm active financing availability directly with our Assam desk or participating partner before purchase.</li>
             </ul>
+        </div>
+        <div class="shrink-0">
             <button onclick="openEnquiryModal('specialist', 'Financing & Payment Options Query')"
-                    class="btn-tactile px-6 py-2.5 rounded-full bg-[#1d1d1f] hover:bg-black text-white text-[13px] font-medium transition cursor-pointer">
+                    class="btn-tactile px-6 py-3 rounded-full bg-[#1d1d1f] hover:bg-black text-white text-[13px] font-medium transition cursor-pointer">
                 Ask About Approved Options
             </button>
         </div>

@@ -78,7 +78,6 @@ unset($_SESSION['flash_message']);
                             <option value="product">Product Availability / Specification</option>
                             <option value="stock_notify">Back-in-Stock Notification</option>
                             <option value="business">Business / Institutional Enquiry</option>
-                            <option value="trade_in">Trade-In / Upgrade Guidance</option>
                             <option value="general">General / Distribution Query</option>
                         </select>
                     </div>

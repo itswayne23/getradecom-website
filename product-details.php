@@ -135,7 +135,7 @@ $finishes = array_filter(array_map('trim', explode(',', $product['colors'] ?? ''
                 </div>
 
                 <p class="text-[11px] text-[#86868b] pt-2 border-t border-black/[0.06]">
-                    Stock, pickup/delivery, and trade-in availability vary by verified participating partner outlet in Assam.
+                    Stock availability and fulfilment timelines vary by model and district across Assam.
                 </p>
             </div>
         </div>

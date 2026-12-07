@@ -37,7 +37,6 @@
                 <h4 class="font-semibold text-[#1d1d1f] mb-3 tracking-tight">Distribution &amp; Support</h4>
                 <ul class="space-y-2">
                     <li><a href="services.php" class="hover:text-[#1d1d1f] hover:underline transition">Distribution &amp; Supply Chain</a></li>
-                    <li><a href="services.php#trade-in" class="hover:text-[#1d1d1f] hover:underline transition">Trade-In &amp; Upgrade Info</a></li>
                     <li><a href="services.php#financing" class="hover:text-[#1d1d1f] hover:underline transition">Financing &amp; EMI Info</a></li>
                     <li><a href="services.php#apple-care" class="hover:text-[#1d1d1f] hover:underline transition">Apple Support &amp; Warranty Info</a></li>
                     <li><a href="services.php#faqs" class="hover:text-[#1d1d1f] hover:underline transition">FAQs &amp; Channel Terms</a></li>
@@ -224,7 +223,7 @@ const CURTAIN_DATA = {
         secondaryTitle: 'Assam Channel',
         secondary: [
             { label: 'About GE Tradecom', href: 'about.php' },
-            { label: 'Trade-In & Upgrade Info', href: 'services.php#trade-in' },
+            { label: 'Distribution & Supply Chain', href: 'services.php' },
             { label: 'Financing & EMI Info', href: 'services.php#financing' }
         ],
         tertiaryTitle: 'Programmes & Support',
@@ -244,7 +243,7 @@ const CURTAIN_DATA = {
         secondaryTitle: 'Assam Channel',
         secondary: [
             { label: 'About GE Tradecom', href: 'about.php' },
-            { label: 'Trade-In Guidance', href: 'services.php#trade-in' },
+            { label: 'Distribution & Supply Chain', href: 'services.php' },
             { label: 'Partner Financing', href: 'services.php#financing' }
         ],
         tertiaryTitle: 'More from GE Tradecom',
@@ -266,7 +265,7 @@ const CURTAIN_DATA = {
         secondaryTitle: 'Assam Channel',
         secondary: [
             { label: 'About GE Tradecom', href: 'about.php' },
-            { label: 'Trade-In Evaluation Info', href: 'services.php#trade-in' }
+            { label: 'Distribution & Supply Chain', href: 'services.php' }
         ],
         tertiaryTitle: 'Concierge',
         tertiary: [
@@ -366,7 +365,6 @@ const CURTAIN_DATA = {
         primaryTitle: 'Distribution & Supply Chain',
         primary: [
             { label: 'Distribution Services Overview', href: 'services.php' },
-            { label: 'Trade-In & Upgrade Info', href: 'services.php#trade-in' },
             { label: 'Financing & EMI Info', href: 'services.php#financing' },
             { label: 'Apple Support & Warranty Info', href: 'services.php#apple-care' }
         ],
@@ -378,7 +376,7 @@ const CURTAIN_DATA = {
         ],
         tertiaryTitle: 'Quick Requests',
         tertiary: [
-            { label: 'Request Trade-In Guidance', action: "openEnquiryModal('trade_in', 'Trade-In / Upgrade Enquiry')" }
+            { label: 'Talk to a Specialist', action: "openEnquiryModal('specialist', 'Distribution & Product Consultation')" }
         ]
     }
 };
@@ -540,8 +538,7 @@ function openEnquiryModal(type, productLabel, workshopId) {
 
     const labels = {
         stock_notify: ['Stock Notification', 'Stock Alert: ' + (productLabel || 'Apple Product'), 'Register your details to be notified when this model or configuration becomes available via verified Assam partners.'],
-        dealer_onboarding: ['Partner Registration', 'Assam Dealer Partner Onboarding', 'Submit your business details for GE Tradecom verification and authorised channel onboarding across Assam.'],
-        trade_in: ['Upgrade Evaluation', 'Trade-In / Upgrade Guidance', 'Request partner-led exchange guidance. Final valuation depends on physical inspection and eligible model terms.']
+        dealer_onboarding: ['Partner Registration', 'Assam Dealer Partner Onboarding', 'Submit your business details for GE Tradecom verification and authorised channel onboarding across Assam.']
     };
 
     if (labels[type]) {
