@@ -6,7 +6,7 @@
     <title>Corporate Portfolio — Apple Distribution &amp; Assam Channel Network | GE Tradecom Pvt Ltd</title>
     <link rel="icon" type="image/png" href="assets/images/getradecom-logo.png">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="assets/css/custom.css?v=1796639710">
+    <link rel="stylesheet" href="assets/css/custom.css?v=1796640325">
 </head>
 <body class="bg-white text-[#1d1d1f] flex flex-col min-h-screen selection:bg-[#0071e3]/15 selection:text-[#0071e3]">
 
@@ -190,6 +190,18 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
             </button>
         </div>
+    </div>
+</section>
+
+<!-- iPhone Duo Showcase Video -->
+<section class="bg-white border-b border-black/[0.06] overflow-hidden">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-10 flex justify-center">
+        <video class="w-full max-w-[960px] h-auto block mx-auto"
+               autoplay muted loop playsinline preload="auto"
+               poster="assets/images/products/iphone-duo-star-white.png"
+               aria-label="iPhone Duo unfolding showcase animation">
+            <source src="assets/videos/iphone-duo-hero.mp4" type="video/mp4">
+        </video>
     </div>
 </section>
 
@@ -761,7 +773,7 @@ function scrollValueRail(delta) {
                 <h4 class="font-semibold text-[#1d1d1f] mb-3 tracking-tight">Launch &amp; Product Updates</h4>
                 <p class="mb-3 text-[11px] leading-relaxed">Opt in for new Apple product launches and GE Tradecom updates.</p>
                 <form action="api/submit-enquiry.php" method="POST" class="space-y-2.5">
-                    <input type="hidden" name="csrf_token" value="d95865221e4e6eea1f2570ee420d156149ed9631ada7f516a8d108e51bf80aed">                    <input type="hidden" name="action" value="subscribe">
+                    <input type="hidden" name="csrf_token" value="358ae847e4f4f0f7d09615e6a2b834243e4ca658699edb6169dd7e44b04cc39a">                    <input type="hidden" name="action" value="subscribe">
                     <input type="email" name="email" required placeholder="name@example.com"
                            class="w-full px-3.5 py-2 rounded-xl border border-[#d2d2d7] bg-white text-[#1d1d1f] text-[12px] focus:outline-none focus:border-[#0071e3]">
                     <label class="flex items-start gap-2 text-[11px] leading-snug">
@@ -856,7 +868,7 @@ function scrollValueRail(delta) {
         <p id="modal-subtitle" class="text-[13px] text-[#6e6e73] mb-6">We will route your request directly to our Assam specialist team in Guwahati.</p>
 
         <form action="api/submit-enquiry.php" method="POST" class="space-y-4">
-            <input type="hidden" name="csrf_token" value="d95865221e4e6eea1f2570ee420d156149ed9631ada7f516a8d108e51bf80aed">            <input type="hidden" name="action" value="enquiry">
+            <input type="hidden" name="csrf_token" value="358ae847e4f4f0f7d09615e6a2b834243e4ca658699edb6169dd7e44b04cc39a">            <input type="hidden" name="action" value="enquiry">
             <input type="hidden" name="enquiry_type" id="modal-enquiry-type" value="specialist">
             <input type="hidden" name="product_interest" id="modal-product-interest" value="">
             <input type="hidden" name="workshop_id" id="modal-workshop-id" value="">
@@ -1371,7 +1383,7 @@ document.querySelectorAll('[data-tilt-stage]').forEach(stage => {
 });
 </script>
 
-<script src="assets/js/site-data.js?v=1796639711"></script>
-<script src="assets/js/gh-pages-runtime.js?v=1796639711"></script>
+<script src="assets/js/site-data.js?v=1796640326"></script>
+<script src="assets/js/gh-pages-runtime.js?v=1796640326"></script>
 </body>
 </html>
