@@ -28,12 +28,12 @@ $current_cat = $_GET['category'] ?? '';
             </a>
         </div>
         <div class="flex items-center">
-            <a href="contact.php" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/15 text-[#f5f5f7] hover:text-white transition">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#30d158]"></span>
-                <span>Contact Us</span>
-                <span class="hidden sm:inline text-white/45">&middot;</span>
+            <a href="contact.php" class="group inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-white/[0.07] hover:bg-white/[0.13] border border-white/15 hover:border-[#2997ff]/50 text-[#f5f5f7] hover:text-white transition-all duration-200">
+                <svg class="w-3 h-3 text-[#2997ff] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                <span class="font-medium">Contact Us</span>
+                <span class="hidden sm:inline-block h-2.5 w-px bg-white/20" aria-hidden="true"></span>
                 <span class="hidden sm:inline text-[#a1a1a6]">Mon&ndash;Sat, 9 AM &ndash; 6 PM</span>
-                <svg class="w-3 h-3 text-[#2997ff]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                <svg class="w-3 h-3 text-[#2997ff] transition-transform duration-200 group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
             </a>
         </div>
     </div>
