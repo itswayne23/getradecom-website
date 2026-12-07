@@ -27,10 +27,14 @@ $current_cat = $_GET['category'] ?? '';
                 <span>About GE Tradecom</span>
             </a>
         </div>
-        <div class="flex items-center gap-4">
-            <a href="business.php" class="hover:text-white transition">Small Business</a>
-            <a href="careers.php" class="hidden sm:inline hover:text-white transition">Careers</a>
-            <a href="contact.php" class="hidden sm:inline hover:text-white transition">Contact</a>
+        <div class="flex items-center">
+            <a href="contact.php" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/15 text-[#f5f5f7] hover:text-white transition">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#30d158]"></span>
+                <span>Contact Us</span>
+                <span class="hidden sm:inline text-white/45">&middot;</span>
+                <span class="hidden sm:inline text-[#a1a1a6]">Mon&ndash;Sat, 9 AM &ndash; 6 PM</span>
+                <svg class="w-3 h-3 text-[#2997ff]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </a>
         </div>
     </div>
 </div>
