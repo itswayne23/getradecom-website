@@ -125,8 +125,11 @@ unset($_SESSION['flash_message']);
             <?php endforeach; ?>
         </div>
         <?php else: ?>
-        <div class="bg-white rounded-2xl p-6 border border-black/[0.05] text-[13px] text-[#6e6e73]">
-            Contact our Assam specialist desk via <a href="contact.php" class="text-[#0071e3] hover:underline">Contact &amp; Escalation</a> for verified authorised service-centre guidance in your district.
+        <div class="bg-white rounded-2xl p-6 border border-black/[0.05] text-[13px] text-[#424245] space-y-2">
+            <p class="font-semibold text-[#1d1d1f]">Direct Service &amp; Support Routing</p>
+            <p>
+                Contact our customer support desk via <a href="contact.php" class="text-[#0071e3] hover:underline">Contact Us</a>, email <a href="mailto:<?= e(OFFICIAL_EMAIL) ?>" class="text-[#0071e3] hover:underline"><?= e(OFFICIAL_EMAIL) ?></a>, or call <strong class="text-[#1d1d1f]"><?= e(OFFICIAL_PHONE) ?></strong> (<?= e(OFFICIAL_HOURS) ?>) for verified authorised service-centre guidance in your district.
+            </p>
         </div>
         <?php endif; ?>
     </div>
