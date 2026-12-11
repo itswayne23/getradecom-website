@@ -29,7 +29,9 @@
                 <ul class="space-y-2">
                     <li><a href="about.php" class="hover:text-[#1d1d1f] hover:underline transition">About Us &amp; Company Profile</a></li>
                     <li><a href="about.php#moments" class="hover:text-[#1d1d1f] hover:underline transition">Jigar 2026 Gallery</a></li>
+                    <?php if (false): // Hidden temporarily — change false to true to restore Achievements footer link ?>
                     <li><a href="achievements.php" class="hover:text-[#1d1d1f] hover:underline transition">Achievements</a></li>
+                    <?php endif; ?>
                     <li><a href="business.php" class="hover:text-[#1d1d1f] hover:underline transition">Partner with Us</a></li>
                     <li><a href="careers.php" class="hover:text-[#1d1d1f] hover:underline transition">Careers at GE Tradecom</a></li>
                 </ul>
@@ -193,7 +195,9 @@
                 <div class="text-[11px] font-semibold text-[#86868b] uppercase tracking-wider mb-2">Assam Channel Shortcuts</div>
                 <ul class="space-y-1.5 text-[#1d1d1f]">
                     <li><a href="about.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">About GE Tradecom &amp; Moments &rarr;</a></li>
+                    <?php if (false): // Hidden temporarily — change false to true to restore Achievements shortcut ?>
                     <li><a href="achievements.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Achievements &amp; Recognition &rarr;</a></li>
+                    <?php endif; ?>
                     <li><a href="business.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Partner with Us &rarr;</a></li>
                     <li><a href="careers.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Careers at GE Tradecom &rarr;</a></li>
                     <li><a href="services.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">GT Distribution &amp; Supply Chain &rarr;</a></li>
@@ -409,7 +413,7 @@ const CURTAIN_DATA = {
         ],
         secondaryTitle: 'GT Distribution',
         secondary: [
-            { label: 'Achievements', href: 'achievements.php' },
+            // Hidden temporarily: { label: 'Achievements', href: 'achievements.php' },
             { label: 'Partner with Us', href: 'business.php' },
             { label: 'GT Distribution & Supply Chain', href: 'services.php' }
         ],

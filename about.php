@@ -292,6 +292,7 @@ $moments = [
         </div>
     </div>
 
+    <?php if (false): // Hidden temporarily — change false to true to restore Organisation Hierarchy ?>
     <!-- Interactive Animated Organisation Hierarchy -->
     <div id="org-hierarchy" class="pt-10 pb-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
@@ -412,6 +413,7 @@ $moments = [
             </div>
         </div>
     </div>
+    <?php endif; ?>
 
     <!-- What We Offer -->
     <div class="pt-8">

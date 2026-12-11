@@ -59,7 +59,9 @@ $current_cat = $_GET['category'] ?? '';
                 <a href="products.php?category=TV+%26+Home" data-curtain="TVHome" class="nav-trigger relative z-10 px-2 xl:px-2.5 py-1.5 hover:text-[#1d1d1f] transition <?= $current_page === 'products.php' && $current_cat === 'TV & Home' ? 'text-[#0071e3] font-medium' : '' ?>">TV &amp; Home</a>
                 <span class="text-black/15 px-1 select-none">|</span>
                 <a href="about.php" data-curtain="About" class="nav-trigger relative z-10 px-2 xl:px-2.5 py-1.5 hover:text-[#1d1d1f] transition <?= $current_page === 'about.php' ? 'text-[#0071e3] font-medium' : '' ?>">About Us</a>
+                <?php if (false): // Hidden temporarily — change false to true to restore Achievements nav ?>
                 <a href="achievements.php" data-curtain="Achievements" class="nav-trigger relative z-10 px-2 xl:px-2.5 py-1.5 hover:text-[#1d1d1f] transition <?= $current_page === 'achievements.php' ? 'text-[#0071e3] font-medium' : '' ?>">Achievements</a>
+                <?php endif; ?>
                 <a href="services.php" data-curtain="Services" class="nav-trigger relative z-10 px-2 xl:px-2.5 py-1.5 hover:text-[#1d1d1f] transition <?= $current_page === 'services.php' ? 'text-[#0071e3] font-medium' : '' ?>">GT Distribution</a>
                 <a href="careers.php" class="nav-trigger relative z-10 px-2 xl:px-2.5 py-1.5 hover:text-[#1d1d1f] transition <?= $current_page === 'careers.php' ? 'text-[#0071e3] font-medium' : '' ?>">Careers</a>
             </nav>
@@ -96,7 +98,9 @@ $current_cat = $_GET['category'] ?? '';
                 <a href="products.php?category=TV+%26+Home" class="mobile-nav-item block py-1.5 text-[#424245]" style="transition-delay: 280ms;">TV &amp; Home</a>
                 <div class="pt-3 mt-2 border-t border-black/[0.06] space-y-1 text-[15px] font-medium">
                     <a href="about.php" class="mobile-nav-item block py-1.5 text-[#0071e3]" style="transition-delay: 320ms;">About Us &amp; Moments &rarr;</a>
+                    <?php if (false): // Hidden temporarily — change false to true to restore Achievements mobile link ?>
                     <a href="achievements.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 350ms;">Achievements</a>
+                    <?php endif; ?>
                     <a href="services.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 380ms;">GT Distribution &amp; Supply Chain</a>
                     <a href="careers.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 420ms;">Careers at GE Tradecom</a>
                     <a href="contact.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 500ms;">Contact Us</a>
