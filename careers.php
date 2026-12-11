@@ -1,19 +1,20 @@
 <?php
 require_once 'config/db.php';
 $page_title = 'Careers — Build Your Career with GE Tradecom';
+$page_description = 'Explore career opportunities at GE Tradecom Pvt. Ltd., an Apple Authorised General Trade (GT) Distributor in Assam. Roles across sales, supply chain, partner coordination and operations.';
 require_once 'includes/header.php';
 
 $departments = [
     [
         'num'   => '01',
         'title' => 'Sales and Marketing',
-        'desc'  => 'Join our sales and marketing team to help us reach new markets and expand our customer base across Assam and beyond.',
+        'desc'  => 'Join our sales and marketing team to help us reach new markets and expand our retail partner base across Assam.',
         'roles' => ['Sales Representatives', 'Marketing Specialists', 'Account Managers'],
     ],
     [
         'num'   => '02',
         'title' => 'Supply Chain and Logistics',
-        'desc'  => 'Be a part of our supply chain and logistics team, ensuring that our Apple products are delivered efficiently, compliantly, and on time.',
+        'desc'  => 'Be a part of our supply chain and logistics team, ensuring that our Apple products move efficiently and compliantly through the channel.',
         'roles' => ['Supply Chain Coordinators', 'Logistics Managers', 'Inventory Specialists'],
     ],
     [
@@ -45,7 +46,7 @@ $departments = [
             Build Your Career with <span class="ai-gradient-text">GE Tradecom.</span>
         </h1>
         <p class="text-[16px] sm:text-[19px] text-[#a1a1a6] max-w-2xl mx-auto leading-relaxed mb-8">
-            At GE Tradecom, we believe that our success is driven by the dedication and talent of our team. As a leading Apple Product Distributor, we are committed to providing a dynamic and rewarding work environment that fosters growth, innovation, and professional development.
+            At GE Tradecom, we believe that our success is driven by the dedication and talent of our team. As an Apple Authorised General Trade (GT) Distributor, we are committed to providing a dynamic and rewarding work environment that fosters growth, innovation, and professional development.
         </p>
         <div class="flex flex-wrap justify-center gap-3">
             <a href="#openings" class="btn-tactile px-6 py-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[14px] font-medium transition">
@@ -187,7 +188,7 @@ $departments = [
         <form action="api/submit-enquiry.php" method="POST" class="space-y-4">
             <?= csrf_field() ?>
             <input type="hidden" name="action" value="enquiry">
-            <input type="hidden" name="enquiry_type" value="general">
+            <input type="hidden" name="enquiry_type" value="career">
             <input type="hidden" name="district" value="Guwahati / Assam">
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -230,7 +231,7 @@ $departments = [
 
             <div>
                 <label class="block text-[12px] font-semibold text-[#1d1d1f] mb-1.5">Cover Letter &amp; Resume / Portfolio Link *</label>
-                <textarea name="notes" rows="4" required placeholder="Briefly share your relevant experience, cover note, and a Google Drive / LinkedIn resume link..."
+                <textarea name="message" rows="4" required placeholder="Briefly share your relevant experience, cover note, and a Google Drive / LinkedIn resume link..."
                           class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#d2d2d7] text-sm focus:outline-none focus:border-[#0071e3]"></textarea>
             </div>
 

@@ -15,6 +15,12 @@ if (!$product) {
 }
 
 $page_title = $product['name'] . ' — Specifications & Enquiry';
+$page_description = mb_substr(
+    $product['name'] . ' — ' . ($product['tagline'] ?: 'Apple product') .
+    ' available through GE Tradecom Pvt. Ltd., Apple Authorised General Trade (GT) Distributor for Assam.',
+    0,
+    158
+);
 require_once 'includes/header.php';
 
 $rel_stmt = $pdo->prepare("SELECT * FROM products WHERE category = :cat AND id != :id AND is_active = 1 LIMIT 3");

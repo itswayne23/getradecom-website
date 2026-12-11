@@ -1,6 +1,7 @@
 <?php
 require_once 'config/db.php';
 $page_title = 'Contact Us';
+$page_description = 'Contact GE Tradecom Pvt. Ltd. in Guwahati, Assam for retail trade, channel partner, product comparison and distribution network enquiries.';
 require_once 'includes/header.php';
 
 $flash = $_SESSION['flash_message'] ?? null;
@@ -43,7 +44,7 @@ unset($_SESSION['flash_message']);
                     <a href="about.php" class="px-5 py-2.5 rounded-full bg-white hover:bg-[#e8e8ed] text-[#1d1d1f] border border-[#d2d2d7] text-[12px] font-medium transition">
                         About GE Tradecom
                     </a>
-                    <a href="https://wa.me/<?= e(OFFICIAL_WHATSAPP) ?>?text=Hello%20GE%20Tradecom%20Assam%2C%20I%20would%20like%20to%20speak%20with%20a%20specialist." target="_blank" rel="noopener"
+                    <a href="https://wa.me/<?= e(OFFICIAL_WHATSAPP) ?>?text=Hello%20GE%20Tradecom%20Assam%2C%20I%20would%20like%20to%20speak%20with%20your%20team." target="_blank" rel="noopener"
                        class="px-5 py-2.5 rounded-full bg-[#1d1d1f] hover:bg-black text-white text-[12px] font-medium transition inline-flex items-center gap-1.5">
                         <span class="w-2 h-2 rounded-full bg-[#30d158]"></span>
                         Chat on WhatsApp
@@ -58,7 +59,7 @@ unset($_SESSION['flash_message']);
                     For retail trade, supply chain, and distribution network enquiries, reach us at <strong class="text-white"><?= e(OFFICIAL_EMAIL) ?></strong> or <strong class="text-white"><?= e(OFFICIAL_PHONE) ?></strong>.
                 </p>
                 <p class="text-[12px] text-[#30d158] font-medium">
-                    We aim to respond to all inquiries within 24 hours.
+                    We respond to enquiries during business hours (Mon&ndash;Sat, 9 AM&ndash;6 PM).
                 </p>
             </div>
         </div>

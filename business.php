@@ -1,6 +1,7 @@
 <?php
 require_once 'config/db.php';
 $page_title = 'Channel Partners — Apple General Trade Network';
+$page_description = 'Become an Apple General Trade channel partner with GE Tradecom Pvt. Ltd. in Assam — structured SKU planning, product allocation, retail network development and trade marketing support.';
 require_once 'includes/header.php';
 
 $flash = $_SESSION['flash_message'] ?? null;
@@ -68,7 +69,7 @@ unset($_SESSION['flash_message']);
         <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Authorised General Trade Onboarding</span>
         <h2 class="font-display text-3xl font-semibold tracking-tight text-[#1d1d1f] mt-1 mb-2">Become a Channel Partner</h2>
         <p class="text-[14px] text-[#6e6e73] mb-8">
-            Submit your retail partner or distribution network details below. Our Assam General Trade team will review and connect within 24 hours.
+            Submit your retail partner or distribution network details below. Our Assam General Trade team reviews enquiries during business hours (Mon&ndash;Sat, 9 AM&ndash;6 PM).
         </p>
 
         <form action="api/submit-enquiry.php" method="POST" class="space-y-5">

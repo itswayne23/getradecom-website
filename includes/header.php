@@ -10,6 +10,34 @@ $current_cat = $_GET['category'] ?? '';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= isset($page_title) ? e($page_title) . ' | ' . SITE_NAME : SITE_NAME . ' — ' . TERRITORY ?></title>
+<?php
+$meta_description = (isset($page_description) && trim((string)$page_description) !== '')
+    ? trim((string)$page_description)
+    : SITE_NAME . ' — ' . SITE_TAGLINE . '. Explore the Apple portfolio and connect with our Guwahati-based General Trade distribution team.';
+$meta_description = mb_substr($meta_description, 0, 158);
+$og_title = isset($page_title) ? $page_title : (SITE_NAME . ' — ' . TERRITORY);
+?>
+<meta name="description" content="<?= e($meta_description) ?>">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0071e3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="<?= e(SITE_NAME) ?>">
+<meta property="og:title" content="<?= e($og_title) ?>">
+<meta property="og:description" content="<?= e($meta_description) ?>">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="<?= e($og_title) ?>">
+<meta name="twitter:description" content="<?= e($meta_description) ?>">
+<script type="application/ld+json">
+<?= json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'Organization',
+    'name' => SITE_NAME,
+    'description' => SITE_TAGLINE,
+    'email' => OFFICIAL_EMAIL,
+    'telephone' => OFFICIAL_PHONE,
+    'areaServed' => TERRITORY,
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) ?>
+</script>
     <link rel="icon" type="image/png" href="assets/images/getradecom-logo.png">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="assets/css/custom.css?v=<?= @filemtime(__DIR__ . '/../assets/css/custom.css') ?: '2' ?>">
@@ -73,7 +101,7 @@ $current_cat = $_GET['category'] ?? '';
                     Partner with Us
                 </a>
                 <span class="hidden md:inline-block h-5 w-px bg-black/15 mx-1.5" aria-hidden="true"></span>
-                <img src="assets/images/apple-authorised-distributor.png" alt="Apple Authorised Distributor" class="hidden md:block h-7 w-auto object-contain shrink-0">
+                <img src="assets/images/apple-authorised-distributor.png" alt="Apple Authorised General Trade Distributor" class="hidden md:block h-7 w-auto object-contain shrink-0">
                 <button id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false"
                         class="lg:hidden p-2 rounded-full text-[#1d1d1f] hover:bg-black/[0.05] transition cursor-pointer">
                     <div id="apple-burger" class="apple-burger">
@@ -97,10 +125,8 @@ $current_cat = $_GET['category'] ?? '';
                 <a href="products.php?category=AirPods" class="mobile-nav-item block py-1.5 text-[#424245]" style="transition-delay: 240ms;">AirPods</a>
                 <a href="products.php?category=TV+%26+Home" class="mobile-nav-item block py-1.5 text-[#424245]" style="transition-delay: 280ms;">TV &amp; Home</a>
                 <div class="pt-3 mt-2 border-t border-black/[0.06] space-y-1 text-[15px] font-medium">
-                    <a href="about.php" class="mobile-nav-item block py-1.5 text-[#0071e3]" style="transition-delay: 320ms;">About Us &amp; Moments &rarr;</a>
-                    <?php if (false): // Hidden temporarily — change false to true to restore Achievements mobile link ?>
-                    <a href="achievements.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 350ms;">Achievements</a>
-                    <?php endif; ?>
+                    <a href="about.php" class="mobile-nav-item block py-1.5 text-[#0071e3]" style="transition-delay: 320ms;">About Us &rarr;</a>
+                    <a href="achievements.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 350ms;">Achievements &amp; Moments</a>
                     <a href="services.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 380ms;">GT Distribution &amp; Supply Chain</a>
                     <a href="careers.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 420ms;">Careers at GE Tradecom</a>
                     <a href="contact.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 500ms;">Contact Us</a>

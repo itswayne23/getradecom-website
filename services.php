@@ -1,6 +1,7 @@
 <?php
 require_once 'config/db.php';
 $page_title = 'General Trade Distribution & Capabilities';
+$page_description = 'Apple General Trade (GT) distribution capabilities from GE Tradecom Pvt. Ltd. — channel management, product allocation, retail network development, supply chain and trade marketing across Assam.';
 require_once 'includes/header.php';
 
 $flash = $_SESSION['flash_message'] ?? null;
@@ -99,7 +100,7 @@ unset($_SESSION['flash_message']);
             <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">Partner with GE Tradecom</span>
             <h2 class="font-display text-2xl font-semibold text-[#1d1d1f] mt-1.5 mb-2">Connect with our General Trade Distribution Desk</h2>
             <p class="text-[14px] text-[#6e6e73] leading-relaxed">
-                Whether you are looking to join Assam&rsquo;s Apple General Trade network, request product allocation, or explore consumer offers availability, our Guwahati team responds within 24 hours.
+                Whether you are looking to join Assam&rsquo;s Apple General Trade network, request product allocation, or explore consumer offers availability, our Guwahati team reviews enquiries during business hours (Mon&ndash;Sat, 9 AM&ndash;6 PM).
             </p>
         </div>
         <div class="flex flex-wrap gap-3 shrink-0">

@@ -1,7 +1,9 @@
 <?php
 require_once 'config/db.php';
 $page_title = 'Achievements & Recognition — GE Tradecom Pvt. Ltd.';
+$page_description = 'Recognition and moments from GE Tradecom Pvt. Ltd. — Apple Authorised General Trade (GT) Distributor for Assam, including the Jigar 2026 $ Attach Champion honour.';
 require_once 'includes/header.php';
+require_once __DIR__ . '/includes/jigar-moments.php';
 
 $awards = [
     [
@@ -162,8 +164,8 @@ $awards = [
             <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Jigar 2026 &middot; Sonapur, Assam</span>
             <h2 class="font-display text-3xl font-semibold tracking-tight text-[#1d1d1f] mt-1">Awards &amp; Recognition Moments</h2>
         </div>
-        <a href="about.php#moments" class="text-[13px] font-medium text-[#0071e3] hover:underline apple-link-arrow">
-            View all 21 Jigar 2026 moments
+        <a href="#moments" class="text-[13px] font-medium text-[#0071e3] hover:underline apple-link-arrow">
+            View all <?= count($moments) ?> Jigar 2026 moments
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
         </a>
     </div>
@@ -187,6 +189,47 @@ $awards = [
     </div>
 </section>
 
+<!-- Jigar 2026 Event Gallery — separate from the Company Profile -->
+<section id="moments" class="bg-[#fbfbfd] border-y border-black/[0.06] py-16 overflow-hidden">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 mb-10">
+        <div>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Jigar 2026 &middot; Event Gallery</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#1d1d1f] mt-1">
+                Moments from Jigar &mdash; Apple Partners Connect 2026
+            </h2>
+            <p class="text-[14px] text-[#6e6e73] mt-2 max-w-xl">
+                Highlights from our partner summit, awards, and team moments across Assam. Hover to pause or click any card to expand.
+            </p>
+        </div>
+    </div>
+
+    <!-- Dual-Row Smooth Marquee Showcase -->
+    <div id="moments-marquee-view" class="marquee-wrapper space-y-5">
+        <?php for ($row = 0; $row < 2; $row++):
+            $trackClass = $row === 0 ? 'marquee-track-left' : 'marquee-track-right';
+            $rowItems = $row === 0 ? array_slice($moments, 0, 11) : array_slice($moments, 11);
+            $loopItems = array_merge($rowItems, $rowItems);
+        ?>
+        <div class="<?= $trackClass ?> gap-5 px-3">
+            <?php foreach ($loopItems as $mIdx => $m):
+                $origIdx = array_search($m, $moments, true);
+            ?>
+            <button type="button" onclick="openMomentLightbox(<?= (int)$origIdx ?>)" aria-label="<?= e($m['title']) ?>"
+                    class="group relative w-[320px] sm:w-[370px] h-[230px] rounded-[26px] overflow-hidden shrink-0 border border-black/[0.06] shadow-sm hover:shadow-xl transition-all duration-500 cursor-pointer">
+                <?php if (!empty($m['image'])): ?>
+                    <img src="<?= e($m['image']) ?>" alt="<?= e($m['title']) ?>"
+                         class="absolute inset-0 w-full h-full object-cover <?= e($m['pos'] ?? 'object-center') ?> transition-transform duration-700 group-hover:scale-105">
+                <?php else: ?>
+                    <div class="absolute inset-0 bg-gradient-to-br <?= e($m['accent']) ?> transition-transform duration-700 group-hover:scale-105"></div>
+                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(255,255,255,0.16),transparent_55%)]"></div>
+                <?php endif; ?>
+            </button>
+            <?php endforeach; ?>
+        </div>
+        <?php endfor; ?>
+    </div>
+</section>
+
 <!-- Partner CTA -->
 <section class="max-w-[1200px] mx-auto px-4 sm:px-6 pt-6 pb-8">
     <div class="reveal-card ai-ring bg-[#161617] text-white rounded-[32px] p-10 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
@@ -207,5 +250,77 @@ $awards = [
         </div>
     </div>
 </section>
+
+<!-- Lightbox Modal for Jigar 2026 Moments Gallery -->
+<div id="moment-lightbox" class="apple-modal-overlay fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="apple-modal-panel bg-[#161617] text-white border border-white/15 rounded-[30px] max-w-3xl w-full overflow-hidden shadow-2xl relative">
+        <button onclick="closeMomentLightbox()" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition cursor-pointer" aria-label="Close">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+
+        <div id="lb-visual" class="h-64 sm:h-80 w-full relative flex items-center justify-center bg-gradient-to-br from-[#0a192f] to-[#1d4ed8]"></div>
+
+        <div class="p-7 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span id="lb-category" class="text-[11px] font-semibold uppercase tracking-wider text-[#2997ff]"></span>
+                <span id="lb-meta" class="text-[12px] text-[#a1a1a6]"></span>
+            </div>
+            <h3 id="lb-title" class="font-display text-2xl font-semibold mb-2"></h3>
+            <p id="lb-caption" class="text-[14px] text-[#a1a1a6] leading-relaxed mb-6"></p>
+
+            <div class="flex justify-between items-center pt-4 border-t border-white/10">
+                <button type="button" onclick="stepMomentLightbox(-1)" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-medium transition cursor-pointer">&larr; Previous</button>
+                <button type="button" onclick="stepMomentLightbox(1)" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-medium transition cursor-pointer">Next &rarr;</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const MOMENTS = <?= json_encode($moments, JSON_UNESCAPED_SLASHES) ?>;
+let currentMomentIdx = 0;
+
+function openMomentLightbox(idx) {
+    currentMomentIdx = (idx + MOMENTS.length) % MOMENTS.length;
+    const m = MOMENTS[currentMomentIdx];
+    if (!m) return;
+
+    const vis = document.getElementById('lb-visual');
+    if (m.image) {
+        vis.className = 'h-72 sm:h-96 w-full relative bg-black flex items-center justify-center';
+        vis.innerHTML = `<img src="${m.image}" alt="${m.title}" class="w-full h-full object-contain">`;
+    } else {
+        vis.className = `h-64 sm:h-80 w-full relative flex items-center justify-center bg-gradient-to-br ${m.accent}`;
+        vis.innerHTML = `<div class="text-center px-6"><div class="text-xs uppercase tracking-widest text-white/60 mb-2">Photo Slot Ready</div><div class="font-display text-xl text-white/90">${m.title}</div></div>`;
+    }
+
+    document.getElementById('lb-category').textContent = m.category;
+    document.getElementById('lb-meta').textContent = `${m.date} · ${m.location}`;
+    document.getElementById('lb-title').textContent = m.title;
+    document.getElementById('lb-caption').textContent = m.caption;
+
+    showSpringModal(document.getElementById('moment-lightbox'));
+}
+
+function stepMomentLightbox(delta) {
+    openMomentLightbox(currentMomentIdx + delta);
+}
+
+function closeMomentLightbox() {
+    hideSpringModal(document.getElementById('moment-lightbox'));
+}
+
+document.getElementById('moment-lightbox')?.addEventListener('click', (e) => {
+    if (e.target.id === 'moment-lightbox') closeMomentLightbox();
+});
+document.addEventListener('keydown', (e) => {
+    const lb = document.getElementById('moment-lightbox');
+    if (lb && !lb.classList.contains('hidden')) {
+        if (e.key === 'Escape') closeMomentLightbox();
+        if (e.key === 'ArrowRight') stepMomentLightbox(1);
+        if (e.key === 'ArrowLeft') stepMomentLightbox(-1);
+    }
+});
+</script>
 
 <?php require_once 'includes/footer.php'; ?>

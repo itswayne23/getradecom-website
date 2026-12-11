@@ -28,10 +28,8 @@
                 <h4 class="font-semibold text-[#1d1d1f] mb-3 tracking-tight">GE Tradecom</h4>
                 <ul class="space-y-2">
                     <li><a href="about.php" class="hover:text-[#1d1d1f] hover:underline transition">About Us &amp; Company Profile</a></li>
-                    <li><a href="about.php#moments" class="hover:text-[#1d1d1f] hover:underline transition">Jigar 2026 Gallery</a></li>
-                    <?php if (false): // Hidden temporarily — change false to true to restore Achievements footer link ?>
-                    <li><a href="achievements.php" class="hover:text-[#1d1d1f] hover:underline transition">Achievements</a></li>
-                    <?php endif; ?>
+                    <li><a href="achievements.php" class="hover:text-[#1d1d1f] hover:underline transition">Achievements &amp; Recognition</a></li>
+                    <li><a href="achievements.php#moments" class="hover:text-[#1d1d1f] hover:underline transition">Jigar 2026 Gallery</a></li>
                     <li><a href="business.php" class="hover:text-[#1d1d1f] hover:underline transition">Partner with Us</a></li>
                     <li><a href="careers.php" class="hover:text-[#1d1d1f] hover:underline transition">Careers at GE Tradecom</a></li>
                 </ul>
@@ -196,7 +194,7 @@
             <div>
                 <div class="text-[11px] font-semibold text-[#86868b] uppercase tracking-wider mb-2">Assam Channel Shortcuts</div>
                 <ul class="space-y-1.5 text-[#1d1d1f]">
-                    <li><a href="about.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">About GE Tradecom &amp; Moments &rarr;</a></li>
+                    <li><a href="about.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">About GE Tradecom &rarr;</a></li>
                     <?php if (false): // Hidden temporarily — change false to true to restore Achievements shortcut ?>
                     <li><a href="achievements.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Achievements &amp; Recognition &rarr;</a></li>
                     <?php endif; ?>
@@ -216,13 +214,13 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
         <span id="modal-badge" class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">GE Tradecom Concierge</span>
-        <h3 id="modal-title" class="font-display text-2xl font-semibold tracking-tight text-[#1d1d1f] mt-1 mb-1">Talk to a Product Specialist</h3>
-        <p id="modal-subtitle" class="text-[13px] text-[#6e6e73] mb-6">We will route your request directly to our Assam specialist team in Guwahati.</p>
+        <h3 id="modal-title" class="font-display text-2xl font-semibold tracking-tight text-[#1d1d1f] mt-1 mb-1">Trade Enquiry</h3>
+        <p id="modal-subtitle" class="text-[13px] text-[#6e6e73] mb-6">We will route your request directly to our Assam General Trade team in Guwahati.</p>
 
         <form action="api/submit-enquiry.php" method="POST" class="space-y-4">
             <?= csrf_field() ?>
             <input type="hidden" name="action" value="enquiry">
-            <input type="hidden" name="enquiry_type" id="modal-enquiry-type" value="specialist">
+            <input type="hidden" name="enquiry_type" id="modal-enquiry-type" value="retail_trade">
             <input type="hidden" name="product_interest" id="modal-product-interest" value="">
             <input type="hidden" name="workshop_id" id="modal-workshop-id" value="">
 
@@ -324,7 +322,7 @@ const CURTAIN_DATA = {
         ],
         tertiaryTitle: 'More from GE Tradecom',
         tertiary: [
-            { label: 'Jigar 2026 Gallery', href: 'about.php#moments' },
+            { label: 'Jigar 2026 Gallery', href: 'achievements.php#moments' },
             { label: 'Product & Offers Enquiry', action: "openEnquiryModal('product_offers', 'iPad Pro')" }
         ]
     },
@@ -345,7 +343,7 @@ const CURTAIN_DATA = {
         ],
         tertiaryTitle: 'Trade Enquiries',
         tertiary: [
-            { label: 'Jigar 2026 Gallery', href: 'about.php#moments' },
+            { label: 'Jigar 2026 Gallery', href: 'achievements.php#moments' },
             { label: 'Product & Offers Enquiry', action: "openEnquiryModal('product_offers', 'iPhone 18 Pro')" },
             { label: 'Retail Trade Enquiry', action: "openEnquiryModal('retail_trade', 'iPhone Retail Trade Enquiry')" }
         ]
@@ -408,7 +406,7 @@ const CURTAIN_DATA = {
         primaryTitle: 'About GE Tradecom',
         primary: [
             { label: 'Our Story & Mission', href: 'about.php' },
-            { label: 'Meetings & Milestones', href: 'about.php#moments' },
+            { label: 'Meetings & Milestones', href: 'achievements.php#moments' },
             { label: 'Leadership & Values', href: 'about.php#values' },
             { label: 'Careers at GE Tradecom', href: 'careers.php' },
             { label: 'Contact Us', href: 'contact.php' }
@@ -432,7 +430,7 @@ const CURTAIN_DATA = {
         ],
         secondaryTitle: 'Company & Network',
         secondary: [
-            { label: 'Jigar 2026 Full Gallery', href: 'about.php#moments' },
+            { label: 'Jigar 2026 Full Gallery', href: 'achievements.php#moments' },
             { label: 'About GE Tradecom', href: 'about.php' }
         ],
         tertiaryTitle: 'Channel Partnership',
@@ -636,7 +634,7 @@ function hideSpringModal(el) {
 function openEnquiryModal(type, productLabel, workshopId) {
     const badgeEl = document.getElementById('modal-badge');
     const subEl = document.getElementById('modal-subtitle');
-    document.getElementById('modal-enquiry-type').value = type || 'specialist';
+    document.getElementById('modal-enquiry-type').value = type || 'retail_trade';
     document.getElementById('modal-product-interest').value = productLabel || '';
     document.getElementById('modal-workshop-id').value = workshopId || '';
 
@@ -655,7 +653,7 @@ function openEnquiryModal(type, productLabel, workshopId) {
     } else {
         badgeEl.textContent = 'GE Tradecom Pvt. Ltd.';
         document.getElementById('modal-title').textContent = productLabel ? 'Retail Trade Enquiry: ' + productLabel : 'Retail Trade Enquiry';
-        subEl.textContent = 'Submit your enquiry and our Assam General Trade distribution team will respond within 24 hours.';
+        subEl.textContent = 'Submit your enquiry and our Assam General Trade team will review it during business hours (Mon–Sat, 9 AM–6 PM).';
     }
 
     showSpringModal(document.getElementById('enquiry-modal'));

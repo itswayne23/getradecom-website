@@ -38,10 +38,14 @@ CREATE TABLE dealers (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- 3. Enquiries Table (Product, Specialist, B2B, Trade-in, Workshop, Stock Notify, Dealer Onboarding, Education)
+-- 3. Enquiries Table (General Trade, Channel Partner, Product Offers, Distribution, Stock Notify, Career)
 CREATE TABLE enquiries (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    enquiry_type ENUM('product','specialist','business','trade_in','workshop','stock_notify','dealer_onboarding','education','general') NOT NULL,
+    enquiry_type ENUM(
+        'retail_trade','channel_partner','product_offers','distribution_network',
+        'stock_notify','career','general',
+        'product','specialist','business','trade_in','workshop','dealer_onboarding','education'
+    ) NOT NULL DEFAULT 'general',
     full_name VARCHAR(120) NOT NULL,
     phone VARCHAR(30) NOT NULL,
     email VARCHAR(120) NOT NULL,

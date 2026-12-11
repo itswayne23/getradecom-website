@@ -80,6 +80,14 @@ function rewrite_links(string $html): string
         $html
     );
 
+    // Visible notice on the static export so visitors know forms are inactive.
+    $notice = '<div class="static-preview-notice" role="status" style="background:#fff8e6;border-bottom:1px solid #f0d58c;color:#6b4d00;font-size:13px;line-height:1.5;padding:10px 16px;text-align:center">'
+        . 'This is a static preview. Online forms are disabled &mdash; please email '
+        . '<a href="mailto:hr@getradecom.in" style="color:#0071e3;text-decoration:underline">hr@getradecom.in</a> or '
+        . '<a href="https://wa.me/916002091639" style="color:#0071e3;text-decoration:underline">WhatsApp +91 60020 91639</a>.'
+        . '</div>';
+    $html = preg_replace('#<body([^>]*)>#', '<body$1>' . $notice, $html, 1);
+
     // product-details.php?slug=xxx -> product-xxx.html
     $html = preg_replace_callback(
         '#product-details\.php\?slug=([A-Za-z0-9._-]+)#',

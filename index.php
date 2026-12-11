@@ -1,6 +1,7 @@
 <?php
 require_once 'config/db.php';
 $page_title = 'Corporate Portfolio — Apple Distribution & Assam Channel Network';
+$page_description = 'GE Tradecom Pvt. Ltd. is an Apple Authorised General Trade (GT) Distributor for Assam — structured inventory allocation, retail network development, market execution and trade marketing.';
 require_once 'includes/header.php';
 
 // Fetch featured products from MySQL
@@ -98,7 +99,7 @@ unset($_SESSION['flash_message']);
 
     <div class="relative z-10 max-w-[1080px] mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-14 text-center">
         <h1 class="font-display text-4xl sm:text-6xl lg:text-[68px] font-semibold tracking-tight leading-[1.05] mb-4">
-            Official Apple <span class="text-[#86868b] font-normal">Distributor for</span> <span class="ai-gradient-text">Assam</span>
+            Apple Authorised <span class="text-[#86868b] font-normal">GT Distributor for</span> <span class="ai-gradient-text">Assam</span>
         </h1>
 
         <p class="text-[17px] sm:text-[20px] text-[#a1a1a6] font-normal max-w-3xl mx-auto leading-relaxed mb-8">
@@ -340,7 +341,7 @@ unset($_SESSION['flash_message']);
                 <p class="text-[13px] text-[#6e6e73] leading-relaxed">Retail visibility, product launches, promotional programmes and in-market activation.</p>
             </a>
 
-            <a href="about.php#moments" class="snap-start shrink-0 w-[290px] sm:w-[300px] apple-card bg-white rounded-[26px] p-7 block border border-black/[0.04]">
+            <a href="achievements.php#moments" class="snap-start shrink-0 w-[290px] sm:w-[300px] apple-card bg-white rounded-[26px] p-7 block border border-black/[0.04]">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">Event Gallery</span>
                 <h3 class="font-display text-xl font-semibold mt-2 mb-2 text-[#1d1d1f]">Jigar 2026 Highlights</h3>
                 <p class="text-[13px] text-[#6e6e73] leading-relaxed">Moments from Jigar &mdash; Apple Partners Connect 2026 in Sonapur, Assam.</p>

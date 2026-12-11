@@ -1,6 +1,7 @@
 <?php
 require_once 'config/db.php';
 $page_title = 'Product Portfolio & Compare';
+$page_description = 'Explore the Apple product portfolio distributed by GE Tradecom Pvt. Ltd. across Assam — iPhone, Mac, iPad, Apple Watch, AirPods and TV & Home.';
 require_once 'includes/header.php';
 
 $categories = ['All', 'iPhone', 'Mac', 'iPad', 'Watch', 'AirPods', 'TV & Home'];
@@ -86,7 +87,7 @@ unset($_SESSION['flash_message']);
     <?php if (empty($products)): ?>
         <div class="bg-[#f5f5f7] border border-black/[0.05] rounded-[30px] p-12 text-center">
             <h2 class="font-display text-2xl font-semibold text-[#1d1d1f] mb-2">No matching products found</h2>
-            <p class="text-[14px] text-[#6e6e73] mb-6">Try clearing your search filter or ask a GE Tradecom specialist for assistance.</p>
+            <p class="text-[14px] text-[#6e6e73] mb-6">Try clearing your search filter or contact the GE Tradecom team for assistance.</p>
             <a href="products.php" class="inline-block px-6 py-2.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-sm font-medium transition">Reset Filters</a>
         </div>
     <?php else: ?>
@@ -247,7 +248,7 @@ function openCompareModal() {
                 </div>
             </div>
             <div class="pt-5 flex gap-2">
-                <button onclick="closeCompareModal(); openEnquiryModal('product', '${p.name.replace(/'/g, "\\'")}')" class="flex-1 py-2 rounded-full bg-[#0071e3] text-white text-[12px] font-medium cursor-pointer">Enquire</button>
+                <button onclick="closeCompareModal(); openEnquiryModal('product_offers', '${p.name.replace(/'/g, "\\'")}')" class="flex-1 py-2 rounded-full bg-[#0071e3] text-white text-[12px] font-medium cursor-pointer">Enquire</button>
                 <a href="product-details.php?slug=${encodeURIComponent(p.slug)}" class="py-2 px-4 rounded-full bg-white border border-[#d2d2d7] text-[#1d1d1f] text-[12px] font-medium">Specs</a>
             </div>
         </div>

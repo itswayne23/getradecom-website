@@ -15,11 +15,15 @@ if (!hash_equals($_SESSION['csrf_token'] ?? '', $token)) {
     exit;
 }
 
-$redirect_back = $_SERVER['HTTP_REFERER'] ?? '../index.php';
-// Prevent open-redirect outside local host
-if (!str_starts_with($redirect_back, 'http://localhost') && !str_starts_with($redirect_back, 'http://127.0.0.1') && !str_starts_with($redirect_back, '../')) {
-    $redirect_back = '../index.php';
-}
+// Return to the originating page only when it belongs to this site (open-redirect guard).
+$fallback = '../index.php';
+$referer  = $_SERVER['HTTP_REFERER'] ?? '';
+$refParts = parse_url($referer);
+$currentHost = $_SERVER['HTTP_HOST'] ?? '';
+$sameHost = !empty($refParts['host']) && $currentHost !== ''
+    && strcasecmp($refParts['host'], $currentHost) === 0;
+$isRelative = str_starts_with($referer, '../') || str_starts_with($referer, '/');
+$redirect_back = ($sameHost || $isRelative) ? $referer : $fallback;
 
 $action = $_POST['action'] ?? 'enquiry';
 
@@ -41,9 +45,26 @@ if ($action === 'subscribe') {
     exit;
 }
 
-// Standard General Trade Enquiry / Channel Partner / Product Offers / Distribution Network / Stock Notification
-$allowed_types = ['retail_trade', 'channel_partner', 'product_offers', 'distribution_network', 'stock_notify', 'general'];
-$enquiry_type = in_array($_POST['enquiry_type'] ?? '', $allowed_types, true) ? $_POST['enquiry_type'] : 'general';
+// Standard General Trade / Channel Partner / Product Offers / Distribution / Stock Notify / Career
+$allowed_types = ['retail_trade', 'channel_partner', 'product_offers', 'distribution_network', 'stock_notify', 'career', 'general'];
+// Older pages and bookmarks may still post the previous enquiry types.
+$legacy_types = [
+    'product'           => 'product_offers',
+    'specialist'        => 'retail_trade',
+    'business'          => 'channel_partner',
+    'trade_in'          => 'retail_trade',
+    'dealer_onboarding' => 'channel_partner',
+    'education'         => 'retail_trade',
+    'workshop'          => 'retail_trade',
+];
+$posted_type = trim($_POST['enquiry_type'] ?? '');
+if (in_array($posted_type, $allowed_types, true)) {
+    $enquiry_type = $posted_type;
+} elseif (isset($legacy_types[$posted_type])) {
+    $enquiry_type = $legacy_types[$posted_type];
+} else {
+    $enquiry_type = 'general';
+}
 
 $full_name = trim($_POST['full_name'] ?? '');
 $phone = trim($_POST['phone'] ?? '');
@@ -84,25 +105,25 @@ try {
 } catch (PDOException $e) {
     // Graceful fallback if an un-migrated DB lacks newer ENUM values
     $taggedInterest = '[' . $enquiry_type . '] ' . ($product_interest ?? '');
-    $stmt->execute([
-        ':enquiry_type' => 'general',
-        ':full_name' => $full_name,
-        ':phone' => $phone,
-        ':email' => $email,
-        ':company_name' => $company_name,
-        ':district' => $district,
-        ':product_interest' => trim($taggedInterest),
-        ':quantity' => $quantity,
-        ':message' => $message,
-        ':consent_given' => $consent_given,
-    ]);
-}
-
-// If registering for a specific workshop, increment booked seats safely
-if ($enquiry_type === 'workshop' && !empty($_POST['workshop_id'])) {
-    $ws_id = (int)$_POST['workshop_id'];
-    $upd = $pdo->prepare("UPDATE workshops SET seats_booked = LEAST(seats_total, seats_booked + 1) WHERE id = :id AND seats_booked < seats_total");
-    $upd->execute([':id' => $ws_id]);
+    try {
+        $stmt->execute([
+            ':enquiry_type' => 'general',
+            ':full_name' => $full_name,
+            ':phone' => $phone,
+            ':email' => $email,
+            ':company_name' => $company_name,
+            ':district' => $district,
+            ':product_interest' => trim($taggedInterest),
+            ':quantity' => $quantity,
+            ':message' => $message,
+            ':consent_given' => $consent_given,
+        ]);
+    } catch (PDOException $fallbackError) {
+        error_log('Enquiry insert failed: ' . $fallbackError->getMessage());
+        $_SESSION['flash_message'] = 'We could not record your request right now. Please email ' . OFFICIAL_EMAIL . ' or call ' . OFFICIAL_PHONE . '.';
+        header('Location: ' . $redirect_back);
+        exit;
+    }
 }
 
 $_SESSION['flash_message'] = 'Thank you, ' . $full_name . '! Your request has been recorded and routed for GE Tradecom Assam follow-up.';

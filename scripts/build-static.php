@@ -133,5 +133,59 @@ foreach (glob($docs . '/products*.html') as $file) {
     file_put_contents($file, $html);
 }
 
+// Sitemap, robots and a GitHub Pages 404 page.
+$baseUrl = 'https://itswayne23.github.io/getradecom-website/';
+$sitemapEntries = '';
+foreach ($routes as $route) {
+    $outName = $route[1];
+    if ($outName === '404.html') {
+        continue;
+    }
+    $url = $baseUrl . ($outName === 'index.html' ? '' : $outName);
+    $sitemapEntries .= "    <url><loc>" . htmlspecialchars($url, ENT_XML1) . "</loc></url>\n";
+}
+file_put_contents(
+    $docs . '/sitemap.xml',
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+    . "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n"
+    . $sitemapEntries
+    . "</urlset>\n"
+);
+file_put_contents(
+    $docs . '/robots.txt',
+    "User-agent: *\nAllow: /\n\nSitemap: {$baseUrl}sitemap.xml\n"
+);
+
+$notFound = <<<'HTML'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page not found | GE Tradecom Pvt. Ltd.</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/images/getradecom-logo.png">
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f5f5f7;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:center;padding:24px}
+  .card{max-width:560px}
+  h1{font-size:40px;line-height:1.1;letter-spacing:-0.02em;margin:0 0 12px}
+  p{color:#6e6e73;font-size:16px;line-height:1.6;margin:0 0 26px}
+  a{display:inline-block;padding:12px 24px;border-radius:999px;background:#0071e3;color:#fff;text-decoration:none;font-size:14px;font-weight:500}
+  a:hover{background:#0077ed}
+  img{height:36px;width:auto;margin-bottom:22px}
+</style>
+</head>
+<body>
+<div class="card">
+  <img src="assets/images/getradecom-logo.png" alt="GE Tradecom Pvt. Ltd.">
+  <h1>Page not found.</h1>
+  <p>The page you were looking for is not part of the GE Tradecom portfolio. Explore our Apple product range or contact our Assam General Trade team.</p>
+  <a href="./">Return to portfolio</a>
+</div>
+</body>
+</html>
+HTML;
+file_put_contents($docs . '/404.html', $notFound);
+
 echo "\nDone. " . count($routes) . " routes, {$failed} failed. Output: docs/\n";
 exit($failed === 0 ? 0 : 1);
