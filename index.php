@@ -90,7 +90,7 @@ unset($_SESSION['flash_message']);
 </section>
 
 <!-- iPhone Duo Showcase Video -->
-<section class="bg-white border-b border-black/[0.06] overflow-hidden">
+<section id="iphone-duo-showcase" class="bg-white border-b border-black/[0.06] overflow-hidden">
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-10 flex justify-center">
         <video class="w-full max-w-[960px] h-auto block mx-auto"
                autoplay muted loop playsinline preload="auto"
