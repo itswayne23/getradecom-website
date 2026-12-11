@@ -6,7 +6,7 @@
     <title>About Us — GE Tradecom Pvt. Ltd. | GE Tradecom Pvt. Ltd.</title>
     <link rel="icon" type="image/png" href="assets/images/getradecom-logo.png">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="assets/css/custom.css?v=1796977436">
+    <link rel="stylesheet" href="assets/css/custom.css?v=1796977890">
 </head>
 <body class="bg-white text-[#1d1d1f] flex flex-col min-h-screen selection:bg-[#0071e3]/15 selection:text-[#0071e3]">
 
@@ -53,8 +53,7 @@
                 <a href="products.html?category=TV+%26+Home" data-curtain="TVHome" class="nav-trigger relative z-10 px-2 xl:px-2.5 py-1.5 hover:text-[#1d1d1f] transition ">TV &amp; Home</a>
                 <span class="text-black/15 px-1 select-none">|</span>
                 <a href="about.html" data-curtain="About" class="nav-trigger relative z-10 px-2 xl:px-2.5 py-1.5 hover:text-[#1d1d1f] transition text-[#0071e3] font-medium">About Us</a>
-                <a href="achievements.html" data-curtain="Achievements" class="nav-trigger relative z-10 px-2 xl:px-2.5 py-1.5 hover:text-[#1d1d1f] transition ">Achievements</a>
-                <a href="services.html" data-curtain="Services" class="nav-trigger relative z-10 px-2 xl:px-2.5 py-1.5 hover:text-[#1d1d1f] transition ">GT Distribution</a>
+                                <a href="services.html" data-curtain="Services" class="nav-trigger relative z-10 px-2 xl:px-2.5 py-1.5 hover:text-[#1d1d1f] transition ">GT Distribution</a>
                 <a href="careers.html" class="nav-trigger relative z-10 px-2 xl:px-2.5 py-1.5 hover:text-[#1d1d1f] transition ">Careers</a>
             </nav>
 
@@ -90,8 +89,7 @@
                 <a href="products.html?category=TV+%26+Home" class="mobile-nav-item block py-1.5 text-[#424245]" style="transition-delay: 280ms;">TV &amp; Home</a>
                 <div class="pt-3 mt-2 border-t border-black/[0.06] space-y-1 text-[15px] font-medium">
                     <a href="about.html" class="mobile-nav-item block py-1.5 text-[#0071e3]" style="transition-delay: 320ms;">About Us &amp; Moments &rarr;</a>
-                    <a href="achievements.html" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 350ms;">Achievements</a>
-                    <a href="services.html" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 380ms;">GT Distribution &amp; Supply Chain</a>
+                                        <a href="services.html" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 380ms;">GT Distribution &amp; Supply Chain</a>
                     <a href="careers.html" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 420ms;">Careers at GE Tradecom</a>
                     <a href="contact.html" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 500ms;">Contact Us</a>
                 </div>
@@ -190,185 +188,7 @@
         </div>
     </div>
 
-    <!-- Interactive Animated Organisation Hierarchy -->
-    <div id="org-hierarchy" class="pt-10 pb-4">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div class="max-w-2xl">
-                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Organisation Structure</span>
-                <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#1d1d1f] mt-1">
-                    Leadership &amp; Channel Hierarchy
-                </h2>
-                <p class="text-[14px] text-[#6e6e73] mt-2">
-                    Explore how our Board of Directors guides Assam&rsquo;s General Trade divisions and field teams. Select any director or division to inspect reporting lines and team roles.
-                </p>
-            </div>
-            <span class="inline-flex items-center gap-2 self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-[#f5f5f7] border border-black/[0.06] text-[11px] font-medium text-[#6e6e73]">
-                <span class="w-2 h-2 rounded-full bg-[#0071e3] animate-pulse"></span> Interactive Org Tree
-            </span>
-        </div>
-
-        <div class="bg-[#fbfbfd] border border-black/[0.06] rounded-[32px] p-5 sm:p-8 lg:p-10 shadow-sm overflow-hidden">
-            <!-- Tier 1: Corporate Root -->
-            <div class="flex flex-col items-center">
-                <button type="button" onclick="selectOrgNode('corporate')" data-org-id="corporate"
-                        class="org-node is-active group relative bg-[#161617] text-white rounded-[22px] px-6 py-4 border border-white/15 shadow-lg text-center max-w-sm w-full sm:w-auto cursor-pointer">
-                    <div class="flex items-center justify-center gap-3">
-                        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#0071e3] to-[#2997ff] flex items-center justify-center text-white font-display font-semibold text-sm shadow-inner shrink-0">
-                            GE
-                        </div>
-                        <div class="text-left">
-                            <div class="text-[10px] font-semibold uppercase tracking-widest text-[#2997ff]">Tier 01 &middot; Corporate Governance</div>
-                            <div class="font-display text-[16px] font-semibold leading-tight">GE Tradecom Pvt. Ltd.</div>
-                            <div class="text-[11px] text-[#a1a1a6]">Apple Authorised GT Distributor &middot; Assam</div>
-                        </div>
-                    </div>
-                </button>
-
-                <!-- Desktop SVG Connector: Tier 1 -> Tier 2 -->
-                <div class="hidden lg:block w-full max-w-[760px] h-12 pointer-events-none" aria-hidden="true">
-                    <svg class="w-full h-full" viewBox="0 0 760 48" fill="none" preserveAspectRatio="none">
-                        <path class="org-connector-path" d="M380 0 V22 H126 V48" stroke="#0071e3" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
-                        <path class="org-connector-path" d="M380 0 V48" stroke="#0071e3" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
-                        <path class="org-connector-path" d="M380 0 V22 H634 V48" stroke="#0071e3" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
-                    </svg>
-                </div>
-                <div class="lg:hidden w-0.5 h-6 bg-gradient-to-b from-[#0071e3] to-[#0071e3]/20 my-1" aria-hidden="true"></div>
-            </div>
-
-            <!-- Tier 2: Board of Directors -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-[860px] mx-auto">
-                                <button type="button" onclick="selectOrgNode('dir-gaurav')" data-org-id="dir-gaurav"
-                        class="org-node reveal-card bg-white border border-black/[0.07] rounded-[22px] p-4 sm:p-5 text-left shadow-xs cursor-pointer flex items-center gap-3.5">
-                    <div class="w-11 h-11 rounded-2xl bg-[#1d1d1f] text-white font-display font-semibold text-sm flex items-center justify-center shrink-0">
-                        GJ                    </div>
-                    <div class="min-w-0">
-                        <span class="text-[10px] font-semibold uppercase tracking-widest text-[#0071e3] block">Board of Directors</span>
-                        <div class="font-display text-[16px] font-semibold text-[#1d1d1f] truncate">Gaurav Jain</div>
-                        <div class="text-[12px] text-[#6e6e73] truncate">Director</div>
-                    </div>
-                </button>
-                                <button type="button" onclick="selectOrgNode('dir-kc')" data-org-id="dir-kc"
-                        class="org-node reveal-card bg-white border border-black/[0.07] rounded-[22px] p-4 sm:p-5 text-left shadow-xs cursor-pointer flex items-center gap-3.5">
-                    <div class="w-11 h-11 rounded-2xl bg-[#1d1d1f] text-white font-display font-semibold text-sm flex items-center justify-center shrink-0">
-                        KJ                    </div>
-                    <div class="min-w-0">
-                        <span class="text-[10px] font-semibold uppercase tracking-widest text-[#0071e3] block">Board of Directors</span>
-                        <div class="font-display text-[16px] font-semibold text-[#1d1d1f] truncate">K.C. Jindal</div>
-                        <div class="text-[12px] text-[#6e6e73] truncate">Director</div>
-                    </div>
-                </button>
-                                <button type="button" onclick="selectOrgNode('dir-sanjive')" data-org-id="dir-sanjive"
-                        class="org-node reveal-card bg-white border border-black/[0.07] rounded-[22px] p-4 sm:p-5 text-left shadow-xs cursor-pointer flex items-center gap-3.5">
-                    <div class="w-11 h-11 rounded-2xl bg-[#1d1d1f] text-white font-display font-semibold text-sm flex items-center justify-center shrink-0">
-                        SN                    </div>
-                    <div class="min-w-0">
-                        <span class="text-[10px] font-semibold uppercase tracking-widest text-[#0071e3] block">Board of Directors</span>
-                        <div class="font-display text-[16px] font-semibold text-[#1d1d1f] truncate">Sanjive Narain</div>
-                        <div class="text-[12px] text-[#6e6e73] truncate">Director</div>
-                    </div>
-                </button>
-                            </div>
-
-            <!-- Desktop SVG Connector: Tier 2 -> Tier 3 -->
-            <div class="hidden lg:block w-full max-w-[1040px] mx-auto h-14 pointer-events-none" aria-hidden="true">
-                <svg class="w-full h-full" viewBox="0 0 1040 56" fill="none" preserveAspectRatio="none">
-                    <path class="org-connector-path" d="M520 0 V24 H104 V56" stroke="#0071e3" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round"/>
-                    <path class="org-connector-path" d="M520 0 V24 H312 V56" stroke="#0071e3" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
-                    <path class="org-connector-path" d="M520 0 V56" stroke="#0071e3" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round"/>
-                    <path class="org-connector-path" d="M520 0 V24 H728 V56" stroke="#0071e3" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
-                    <path class="org-connector-path" d="M520 0 V24 H936 V56" stroke="#0071e3" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round"/>
-                </svg>
-            </div>
-            <div class="lg:hidden flex justify-center my-2" aria-hidden="true">
-                <div class="w-0.5 h-6 bg-gradient-to-b from-[#0071e3]/40 to-[#0071e3]/15"></div>
-            </div>
-
-            <!-- Tier 3: Functional Divisions & Placeholder Department Leads -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-                                <button type="button" onclick="selectOrgNode('div-supply')" data-org-id="div-supply"
-                        class="org-node reveal-card bg-white border border-black/[0.07] rounded-[22px] p-4 text-left shadow-xs cursor-pointer flex flex-col justify-between h-full">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-2.5">
-                            <span class="text-[10px] font-semibold uppercase tracking-wider text-[#0071e3]">01 / Supply Chain</span>
-                            <span class="w-7 h-7 rounded-full bg-[#f5f5f7] border border-black/[0.06] text-[10px] font-semibold text-[#1d1d1f] flex items-center justify-center shrink-0">
-                                SC                            </span>
-                        </div>
-                        <div class="font-display text-[15px] font-semibold text-[#1d1d1f] leading-snug mb-1.5">GT Distribution &amp; Supply Chain</div>
-                    </div>
-                    <div class="pt-2.5 mt-2 border-t border-black/[0.05] text-[11px] text-[#6e6e73] flex items-center justify-between gap-1">
-                        <span class="truncate">Division Head (Placeholder)</span>
-                        <span class="text-[#0071e3] font-semibold shrink-0">&rarr;</span>
-                    </div>
-                </button>
-                                <button type="button" onclick="selectOrgNode('div-sales')" data-org-id="div-sales"
-                        class="org-node reveal-card bg-white border border-black/[0.07] rounded-[22px] p-4 text-left shadow-xs cursor-pointer flex flex-col justify-between h-full">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-2.5">
-                            <span class="text-[10px] font-semibold uppercase tracking-wider text-[#0071e3]">02 / Execution</span>
-                            <span class="w-7 h-7 rounded-full bg-[#f5f5f7] border border-black/[0.06] text-[10px] font-semibold text-[#1d1d1f] flex items-center justify-center shrink-0">
-                                SM                            </span>
-                        </div>
-                        <div class="font-display text-[15px] font-semibold text-[#1d1d1f] leading-snug mb-1.5">Sales &amp; Market Execution</div>
-                    </div>
-                    <div class="pt-2.5 mt-2 border-t border-black/[0.05] text-[11px] text-[#6e6e73] flex items-center justify-between gap-1">
-                        <span class="truncate">Regional Sales Lead (Placeholder)</span>
-                        <span class="text-[#0071e3] font-semibold shrink-0">&rarr;</span>
-                    </div>
-                </button>
-                                <button type="button" onclick="selectOrgNode('div-retail')" data-org-id="div-retail"
-                        class="org-node reveal-card bg-white border border-black/[0.07] rounded-[22px] p-4 text-left shadow-xs cursor-pointer flex flex-col justify-between h-full">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-2.5">
-                            <span class="text-[10px] font-semibold uppercase tracking-wider text-[#0071e3]">03 / Network</span>
-                            <span class="w-7 h-7 rounded-full bg-[#f5f5f7] border border-black/[0.06] text-[10px] font-semibold text-[#1d1d1f] flex items-center justify-center shrink-0">
-                                RN                            </span>
-                        </div>
-                        <div class="font-display text-[15px] font-semibold text-[#1d1d1f] leading-snug mb-1.5">Retail Network &amp; Partners</div>
-                    </div>
-                    <div class="pt-2.5 mt-2 border-t border-black/[0.05] text-[11px] text-[#6e6e73] flex items-center justify-between gap-1">
-                        <span class="truncate">Channel Partner Lead (Placeholder)</span>
-                        <span class="text-[#0071e3] font-semibold shrink-0">&rarr;</span>
-                    </div>
-                </button>
-                                <button type="button" onclick="selectOrgNode('div-marketing')" data-org-id="div-marketing"
-                        class="org-node reveal-card bg-white border border-black/[0.07] rounded-[22px] p-4 text-left shadow-xs cursor-pointer flex flex-col justify-between h-full">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-2.5">
-                            <span class="text-[10px] font-semibold uppercase tracking-wider text-[#0071e3]">04 / Activation</span>
-                            <span class="w-7 h-7 rounded-full bg-[#f5f5f7] border border-black/[0.06] text-[10px] font-semibold text-[#1d1d1f] flex items-center justify-center shrink-0">
-                                TM                            </span>
-                        </div>
-                        <div class="font-display text-[15px] font-semibold text-[#1d1d1f] leading-snug mb-1.5">Trade Marketing &amp; Launches</div>
-                    </div>
-                    <div class="pt-2.5 mt-2 border-t border-black/[0.05] text-[11px] text-[#6e6e73] flex items-center justify-between gap-1">
-                        <span class="truncate">Trade Marketing Lead (Placeholder)</span>
-                        <span class="text-[#0071e3] font-semibold shrink-0">&rarr;</span>
-                    </div>
-                </button>
-                                <button type="button" onclick="selectOrgNode('div-ops')" data-org-id="div-ops"
-                        class="org-node reveal-card bg-white border border-black/[0.07] rounded-[22px] p-4 text-left shadow-xs cursor-pointer flex flex-col justify-between h-full">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-2.5">
-                            <span class="text-[10px] font-semibold uppercase tracking-wider text-[#0071e3]">05 / Support</span>
-                            <span class="w-7 h-7 rounded-full bg-[#f5f5f7] border border-black/[0.06] text-[10px] font-semibold text-[#1d1d1f] flex items-center justify-center shrink-0">
-                                FA                            </span>
-                        </div>
-                        <div class="font-display text-[15px] font-semibold text-[#1d1d1f] leading-snug mb-1.5">IT, Finance &amp; Admin</div>
-                    </div>
-                    <div class="pt-2.5 mt-2 border-t border-black/[0.05] text-[11px] text-[#6e6e73] flex items-center justify-between gap-1">
-                        <span class="truncate">Operations Lead (Placeholder)</span>
-                        <span class="text-[#0071e3] font-semibold shrink-0">&rarr;</span>
-                    </div>
-                </button>
-                            </div>
-
-            <!-- Interactive Division & Team Roster Inspector -->
-            <div id="org-inspector" class="mt-7 bg-white border border-black/[0.08] rounded-[26px] p-6 sm:p-8 shadow-sm">
-                <!-- Populated dynamically by selectOrgNode() -->
-            </div>
-        </div>
-    </div>
-
+    
     <!-- What We Offer -->
     <div class="pt-8">
         <div class="max-w-2xl mb-8">
@@ -1022,8 +842,7 @@ function selectOrgNode(nodeId) {
                 <ul class="space-y-2">
                     <li><a href="about.html" class="hover:text-[#1d1d1f] hover:underline transition">About Us &amp; Company Profile</a></li>
                     <li><a href="about.html#moments" class="hover:text-[#1d1d1f] hover:underline transition">Jigar 2026 Gallery</a></li>
-                    <li><a href="achievements.html" class="hover:text-[#1d1d1f] hover:underline transition">Achievements</a></li>
-                    <li><a href="business.html" class="hover:text-[#1d1d1f] hover:underline transition">Partner with Us</a></li>
+                                        <li><a href="business.html" class="hover:text-[#1d1d1f] hover:underline transition">Partner with Us</a></li>
                     <li><a href="careers.html" class="hover:text-[#1d1d1f] hover:underline transition">Careers at GE Tradecom</a></li>
                 </ul>
             </div>
@@ -1042,7 +861,7 @@ function selectOrgNode(nodeId) {
                 <h4 class="font-semibold text-[#1d1d1f] mb-3 tracking-tight">Launch &amp; Product Updates</h4>
                 <p class="mb-3 text-[11px] leading-relaxed">Opt in for new Apple product launches and GE Tradecom updates.</p>
                 <form action="api/submit-enquiry.php" method="POST" class="space-y-2.5">
-                    <input type="hidden" name="csrf_token" value="a8264e6a74a4fd27330137a8b0890e8e3307a8ad2e41fe5785efb3d6a797b801">                    <input type="hidden" name="action" value="subscribe">
+                    <input type="hidden" name="csrf_token" value="61c10efffab1423bc2c8b04d6410b407ba022dfc45555a6d1d8132a4dacfc0fa">                    <input type="hidden" name="action" value="subscribe">
                     <input type="email" name="email" required placeholder="name@example.com"
                            class="w-full px-3.5 py-2 rounded-xl border border-[#d2d2d7] bg-white text-[#1d1d1f] text-[12px] focus:outline-none focus:border-[#0071e3]">
                     <label class="flex items-start gap-2 text-[11px] leading-snug">
@@ -1185,8 +1004,7 @@ function selectOrgNode(nodeId) {
                 <div class="text-[11px] font-semibold text-[#86868b] uppercase tracking-wider mb-2">Assam Channel Shortcuts</div>
                 <ul class="space-y-1.5 text-[#1d1d1f]">
                     <li><a href="about.html" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">About GE Tradecom &amp; Moments &rarr;</a></li>
-                    <li><a href="achievements.html" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Achievements &amp; Recognition &rarr;</a></li>
-                    <li><a href="business.html" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Partner with Us &rarr;</a></li>
+                                        <li><a href="business.html" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Partner with Us &rarr;</a></li>
                     <li><a href="careers.html" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Careers at GE Tradecom &rarr;</a></li>
                     <li><a href="services.html" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">GT Distribution &amp; Supply Chain &rarr;</a></li>
                 </ul>
@@ -1206,7 +1024,7 @@ function selectOrgNode(nodeId) {
         <p id="modal-subtitle" class="text-[13px] text-[#6e6e73] mb-6">We will route your request directly to our Assam specialist team in Guwahati.</p>
 
         <form action="api/submit-enquiry.php" method="POST" class="space-y-4">
-            <input type="hidden" name="csrf_token" value="a8264e6a74a4fd27330137a8b0890e8e3307a8ad2e41fe5785efb3d6a797b801">            <input type="hidden" name="action" value="enquiry">
+            <input type="hidden" name="csrf_token" value="61c10efffab1423bc2c8b04d6410b407ba022dfc45555a6d1d8132a4dacfc0fa">            <input type="hidden" name="action" value="enquiry">
             <input type="hidden" name="enquiry_type" id="modal-enquiry-type" value="specialist">
             <input type="hidden" name="product_interest" id="modal-product-interest" value="">
             <input type="hidden" name="workshop_id" id="modal-workshop-id" value="">
@@ -1400,7 +1218,7 @@ const CURTAIN_DATA = {
         ],
         secondaryTitle: 'GT Distribution',
         secondary: [
-            { label: 'Achievements', href: 'achievements.html' },
+            // Hidden temporarily: { label: 'Achievements', href: 'achievements.html' },
             { label: 'Partner with Us', href: 'business.html' },
             { label: 'GT Distribution & Supply Chain', href: 'services.html' }
         ],
@@ -1729,7 +1547,7 @@ document.querySelectorAll('[data-tilt-stage]').forEach(stage => {
 });
 </script>
 
-<script src="assets/js/site-data.js?v=1796977439"></script>
-<script src="assets/js/gh-pages-runtime.js?v=1796977439"></script>
+<script src="assets/js/site-data.js?v=1796977894"></script>
+<script src="assets/js/gh-pages-runtime.js?v=1796977894"></script>
 </body>
 </html>
