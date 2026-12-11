@@ -63,7 +63,7 @@ $current_cat = $_GET['category'] ?? '';
                 <a href="achievements.php" data-curtain="Achievements" class="nav-trigger relative z-10 px-2 xl:px-2.5 py-1.5 hover:text-[#1d1d1f] transition <?= $current_page === 'achievements.php' ? 'text-[#0071e3] font-medium' : '' ?>">Achievements</a>
                 <?php endif; ?>
                 <a href="services.php" data-curtain="Services" class="nav-trigger relative z-10 px-2 xl:px-2.5 py-1.5 hover:text-[#1d1d1f] transition <?= $current_page === 'services.php' ? 'text-[#0071e3] font-medium' : '' ?>">GT Distribution</a>
-                <a href="careers.php" class="nav-trigger relative z-10 px-2 xl:px-2.5 py-1.5 hover:text-[#1d1d1f] transition <?= $current_page === 'careers.php' ? 'text-[#0071e3] font-medium' : '' ?>">Careers</a>
+                <a href="careers.php" data-curtain="Careers" class="nav-trigger relative z-10 px-2 xl:px-2.5 py-1.5 hover:text-[#1d1d1f] transition <?= $current_page === 'careers.php' ? 'text-[#0071e3] font-medium' : '' ?>">Careers</a>
             </nav>
 
             <!-- Action Controls & Official Apple Authorised Dealer Lockup (Right) -->

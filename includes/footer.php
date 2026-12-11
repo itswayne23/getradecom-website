@@ -67,7 +67,9 @@
                     <div>Phone: <a href="tel:<?= e(preg_replace('/\s+/', '', OFFICIAL_PHONE)) ?>" class="hover:text-[#1d1d1f] hover:underline"><?= e(OFFICIAL_PHONE) ?></a></div>
                     <div>Email: <a href="mailto:<?= e(OFFICIAL_EMAIL) ?>" class="hover:text-[#1d1d1f] hover:underline"><?= e(OFFICIAL_EMAIL) ?></a></div>
                     <div>Hours: <?= e(OFFICIAL_HOURS) ?></div>
+                    <?php if (SHOW_OFFICIAL_ADDRESS): ?>
                     <div><?= e(OFFICIAL_ADDRESS) ?></div>
+                    <?php endif; ?>
                 </div>
                 <div class="mt-3 pt-3 border-t border-[#d2d2d7]/70 flex items-center gap-2.5" aria-label="Footer Social Media Links">
                     <span class="text-[11px] font-medium text-[#1d1d1f]">Follow Us:</span>
@@ -456,6 +458,29 @@ const CURTAIN_DATA = {
         tertiaryTitle: 'Trade Enquiries',
         tertiary: [
             { label: 'Retail Trade Enquiry', action: "openEnquiryModal('retail_trade', 'Retail Trade Enquiry')" }
+        ]
+    },
+    Careers: {
+        primaryTitle: 'Careers at GE Tradecom',
+        primary: [
+            { label: 'Explore Careers', href: 'careers.php' },
+            { label: 'Current Openings', href: 'careers.php#openings' },
+            { label: 'How to Apply', href: 'careers.php' },
+            { label: 'Life at GE Tradecom', href: 'careers.php' }
+        ],
+        secondaryTitle: 'Departments',
+        secondary: [
+            { label: 'Sales & Marketing', href: 'careers.php#openings' },
+            { label: 'Supply Chain & Logistics', href: 'careers.php#openings' },
+            { label: 'Channel Partner Coordination', href: 'careers.php#openings' },
+            { label: 'IT & Technical Services', href: 'careers.php#openings' },
+            { label: 'Administrative & Finance', href: 'careers.php#openings' }
+        ],
+        tertiaryTitle: 'More from GE Tradecom',
+        tertiary: [
+            { label: 'About GE Tradecom', href: 'about.php' },
+            { label: 'Partner with Us', href: 'business.php' },
+            { label: 'Contact Us', href: 'contact.php' }
         ]
     }
 };

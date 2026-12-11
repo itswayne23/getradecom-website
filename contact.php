@@ -31,7 +31,9 @@ unset($_SESSION['flash_message']);
                 <h2 class="font-display text-xl font-semibold text-[#1d1d1f] mb-4">Contact Information</h2>
                 <div class="space-y-3 text-[14px] text-[#424245]">
                     <p><strong class="text-[#1d1d1f]">Company:</strong> <?= e(SITE_NAME) ?></p>
+                    <?php if (SHOW_OFFICIAL_ADDRESS): ?>
                     <p><strong class="text-[#1d1d1f]">Address:</strong> <?= e(OFFICIAL_ADDRESS) ?></p>
+                    <?php endif; ?>
                     <p><strong class="text-[#1d1d1f]">Phone:</strong> <?= e(OFFICIAL_PHONE) ?></p>
                     <p><strong class="text-[#1d1d1f]">Email:</strong> <a href="mailto:<?= e(OFFICIAL_EMAIL) ?>" class="text-[#0071e3] hover:underline"><?= e(OFFICIAL_EMAIL) ?></a></p>
                     <p><strong class="text-[#1d1d1f]">WhatsApp:</strong> +<?= e(OFFICIAL_WHATSAPP) ?></p>
