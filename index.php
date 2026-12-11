@@ -373,28 +373,16 @@ unset($_SESSION['flash_message']);
 <script>
 (function() {
     const rail = document.getElementById('value-rail');
-    if (!rail) return;
+    if (!rail || rail.children.length < 2) return;
 
-    const originals = Array.from(rail.children);
-    if (originals.length === 0) return;
-
-    // Duplicate cards once for seamless endless looping
-    originals.forEach((card) => {
-        const clone = card.cloneNode(true);
-        clone.setAttribute('aria-hidden', 'true');
-        clone.setAttribute('tabindex', '-1');
-        rail.appendChild(clone);
-    });
-
-    function getLoopWidth() {
-        const firstClone = rail.children[originals.length];
-        if (!firstClone) return rail.scrollWidth / 2;
-        return firstClone.offsetLeft - rail.children[0].offsetLeft;
+    function getStepWidth() {
+        return rail.children[1].offsetLeft - rail.children[0].offsetLeft;
     }
 
     let isPaused = false;
     let pauseTimer = null;
     let lastTs = null;
+    let scrollPos = rail.scrollLeft;
     const speedPxPerSec = 42;
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -402,28 +390,44 @@ unset($_SESSION['flash_message']);
         isPaused = true;
         clearTimeout(pauseTimer);
         pauseTimer = setTimeout(() => {
+            scrollPos = rail.scrollLeft;
             isPaused = false;
             lastTs = null;
         }, ms);
     }
 
-    window.scrollValueRail = function(delta) {
-        const loopWidth = getLoopWidth();
-        if (loopWidth > 0) {
-            if (delta < 0 && rail.scrollLeft + delta < 0) {
-                rail.scrollLeft += loopWidth;
-            } else if (delta > 0 && rail.scrollLeft + delta >= loopWidth) {
-                rail.scrollLeft -= loopWidth;
-            }
+    function recycleForward() {
+        const step = getStepWidth();
+        if (step <= 0) return;
+        while (scrollPos >= step) {
+            rail.appendChild(rail.firstElementChild);
+            scrollPos -= step;
+            rail.scrollLeft = scrollPos;
         }
+    }
+
+    window.scrollValueRail = function(delta) {
+        const step = getStepWidth();
+        if (step <= 0) return;
+        const amount = delta > 0 ? step : -step;
+
+        if (amount < 0 && rail.scrollLeft < step) {
+            rail.prepend(rail.lastElementChild);
+            rail.scrollLeft += step;
+        } else if (amount > 0 && rail.scrollLeft + rail.clientWidth + step > rail.scrollWidth) {
+            rail.appendChild(rail.firstElementChild);
+            rail.scrollLeft -= step;
+        }
+
+        scrollPos = rail.scrollLeft;
         pauseTemporarily(1600);
-        rail.scrollBy({ left: delta, behavior: 'smooth' });
+        rail.scrollBy({ left: amount, behavior: 'smooth' });
     };
 
     rail.addEventListener('mouseenter', () => { isPaused = true; });
-    rail.addEventListener('mouseleave', () => { isPaused = false; lastTs = null; });
+    rail.addEventListener('mouseleave', () => { scrollPos = rail.scrollLeft; isPaused = false; lastTs = null; });
     rail.addEventListener('focusin', () => { isPaused = true; });
-    rail.addEventListener('focusout', () => { isPaused = false; lastTs = null; });
+    rail.addEventListener('focusout', () => { scrollPos = rail.scrollLeft; isPaused = false; lastTs = null; });
     rail.addEventListener('pointerdown', () => pauseTemporarily(2000), { passive: true });
     rail.addEventListener('touchstart', () => pauseTemporarily(2000), { passive: true });
 
@@ -431,13 +435,9 @@ unset($_SESSION['flash_message']);
         function tick(ts) {
             if (lastTs !== null && !isPaused) {
                 const dt = Math.min(ts - lastTs, 64) / 1000;
-                const loopWidth = getLoopWidth();
-                if (loopWidth > 0) {
-                    rail.scrollLeft += speedPxPerSec * dt;
-                    if (rail.scrollLeft >= loopWidth) {
-                        rail.scrollLeft -= loopWidth;
-                    }
-                }
+                scrollPos += speedPxPerSec * dt;
+                rail.scrollLeft = scrollPos;
+                recycleForward();
             }
             lastTs = ts;
             requestAnimationFrame(tick);
