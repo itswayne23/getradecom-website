@@ -43,20 +43,27 @@ unset($_SESSION['flash_message']);
                 <stop offset="45%" stop-color="#e879f9" stop-opacity="0.65"/>
                 <stop offset="100%" stop-color="#f0abfc" stop-opacity="0.95"/>
             </linearGradient>
-            <linearGradient id="wave-blue-gloss" x1="0%" y1="55%" x2="55%" y2="0%">
+            <linearGradient id="glass-sheen-blue" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
-                <stop offset="35%" stop-color="#bae6fd" stop-opacity="0.85"/>
-                <stop offset="50%" stop-color="#ffffff" stop-opacity="1"/>
-                <stop offset="65%" stop-color="#38bdf8" stop-opacity="0.85"/>
+                <stop offset="28%" stop-color="#7dd3fc" stop-opacity="0.16"/>
+                <stop offset="50%" stop-color="#ffffff" stop-opacity="0.38"/>
+                <stop offset="72%" stop-color="#7dd3fc" stop-opacity="0.16"/>
                 <stop offset="100%" stop-color="#0071e3" stop-opacity="0"/>
             </linearGradient>
-            <linearGradient id="wave-purple-gloss" x1="42%" y1="100%" x2="100%" y2="30%">
+            <linearGradient id="glass-sheen-purple" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stop-color="#c026d3" stop-opacity="0"/>
-                <stop offset="35%" stop-color="#f5d0fe" stop-opacity="0.85"/>
-                <stop offset="50%" stop-color="#ffffff" stop-opacity="1"/>
-                <stop offset="65%" stop-color="#e879f9" stop-opacity="0.85"/>
-                <stop offset="100%" stop-color="#c026d3" stop-opacity="0"/>
+                <stop offset="28%" stop-color="#f0abfc" stop-opacity="0.16"/>
+                <stop offset="50%" stop-color="#ffffff" stop-opacity="0.36"/>
+                <stop offset="72%" stop-color="#f0abfc" stop-opacity="0.16"/>
+                <stop offset="100%" stop-color="#86198f" stop-opacity="0"/>
             </linearGradient>
+            <clipPath id="clip-blue-wave">
+                <path d="M-80,360 C180,210 380,95 660,-40 L-80,-40 Z"/>
+                <path d="M-60,340 C160,215 360,115 620,-20 L560,140 C320,250 150,360 -60,520 Z"/>
+            </clipPath>
+            <clipPath id="clip-purple-wave">
+                <path d="M1520,210 C1230,360 980,500 620,720 L1520,720 Z"/>
+            </clipPath>
             <filter id="wave-blur-lg" x="-20%" y="-20%" width="140%" height="140%">
                 <feGaussianBlur stdDeviation="42"/>
             </filter>
@@ -67,24 +74,26 @@ unset($_SESSION['flash_message']);
 
         <rect width="1440" height="680" fill="#020308"/>
 
-        <!-- Top-left luminous blue wave -->
+        <!-- Top-left luminous blue wave + full-area glass reflection -->
         <g class="hero-wave-breathe">
             <path d="M-80,360 C180,210 380,95 660,-40 L-80,-40 Z" fill="url(#wave-blue-fill)" filter="url(#wave-blur-lg)"/>
             <path d="M-60,340 C160,215 360,115 620,-20 L560,140 C320,250 150,360 -60,520 Z" fill="url(#wave-blue-fill)" opacity="0.75" filter="url(#wave-blur-lg)"/>
         </g>
+        <g clip-path="url(#clip-blue-wave)">
+            <rect x="-120" y="-80" width="380" height="680" fill="url(#glass-sheen-blue)" filter="url(#wave-blur-lg)" class="hero-glass-sheen"/>
+        </g>
         <path d="M-40,335 C175,205 370,105 615,-15" fill="none" stroke="url(#wave-blue-rim)" stroke-width="4" filter="url(#wave-blur-sm)"/>
         <path d="M-40,335 C175,205 370,105 615,-15" fill="none" stroke="url(#wave-blue-rim)" stroke-width="1.5"/>
-        <path pathLength="100" d="M-40,335 C175,205 370,105 615,-15" fill="none" stroke="url(#wave-blue-gloss)" stroke-width="6" stroke-linecap="round" filter="url(#wave-blur-sm)" class="hero-gloss-sweep"/>
-        <path pathLength="100" d="M-40,335 C175,205 370,105 615,-15" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2" stroke-linecap="round" class="hero-gloss-sweep"/>
 
-        <!-- Bottom-right luminous magenta/purple wave -->
+        <!-- Bottom-right luminous magenta/purple wave + full-area glass reflection -->
         <g class="hero-wave-breathe-delayed">
             <path d="M1520,210 C1230,360 980,500 620,720 L1520,720 Z" fill="url(#wave-purple-fill)" filter="url(#wave-blur-lg)"/>
         </g>
+        <g clip-path="url(#clip-purple-wave)">
+            <rect x="1140" y="120" width="420" height="680" fill="url(#glass-sheen-purple)" filter="url(#wave-blur-lg)" class="hero-glass-sheen-delayed"/>
+        </g>
         <path d="M1500,225 C1210,375 960,515 650,700" fill="none" stroke="url(#wave-purple-rim)" stroke-width="4.5" filter="url(#wave-blur-sm)"/>
         <path d="M1500,225 C1210,375 960,515 650,700" fill="none" stroke="url(#wave-purple-rim)" stroke-width="1.5"/>
-        <path pathLength="100" d="M1500,225 C1210,375 960,515 650,700" fill="none" stroke="url(#wave-purple-gloss)" stroke-width="6.5" stroke-linecap="round" filter="url(#wave-blur-sm)" class="hero-gloss-sweep-delayed"/>
-        <path pathLength="100" d="M1500,225 C1210,375 960,515 650,700" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2" stroke-linecap="round" class="hero-gloss-sweep-delayed"/>
     </svg>
 
     <div class="relative z-10 max-w-[1080px] mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-14 text-center">
