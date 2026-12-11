@@ -6,7 +6,7 @@
     <title>Careers — Build Your Career with GE Tradecom | GE Tradecom Pvt. Ltd.</title>
     <link rel="icon" type="image/png" href="assets/images/getradecom-logo.png">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="assets/css/custom.css?v=1796973719">
+    <link rel="stylesheet" href="assets/css/custom.css?v=1796974328">
 </head>
 <body class="bg-white text-[#1d1d1f] flex flex-col min-h-screen selection:bg-[#0071e3]/15 selection:text-[#0071e3]">
 
@@ -53,7 +53,7 @@
                 <a href="products.html?category=TV+%26+Home" data-curtain="TVHome" class="nav-trigger relative z-10 px-2 xl:px-2.5 py-1.5 hover:text-[#1d1d1f] transition ">TV &amp; Home</a>
                 <span class="text-black/15 px-1 select-none">|</span>
                 <a href="about.html" data-curtain="About" class="nav-trigger relative z-10 px-2 xl:px-2.5 py-1.5 hover:text-[#1d1d1f] transition ">About Us</a>
-                <a href="business.html" data-curtain="Business" class="nav-trigger relative z-10 px-2 xl:px-2.5 py-1.5 hover:text-[#1d1d1f] transition ">Channel Partners</a>
+                <a href="achievements.html" data-curtain="Achievements" class="nav-trigger relative z-10 px-2 xl:px-2.5 py-1.5 hover:text-[#1d1d1f] transition ">Achievements</a>
                 <a href="services.html" data-curtain="Services" class="nav-trigger relative z-10 px-2 xl:px-2.5 py-1.5 hover:text-[#1d1d1f] transition ">GT Distribution</a>
                 <a href="careers.html" class="nav-trigger relative z-10 px-2 xl:px-2.5 py-1.5 hover:text-[#1d1d1f] transition text-[#0071e3] font-medium">Careers</a>
             </nav>
@@ -64,10 +64,10 @@
                         class="p-1.5 rounded-full text-[#1d1d1f]/80 hover:text-[#1d1d1f] hover:bg-black/[0.06] transition cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                 </button>
-                <button onclick="openEnquiryModal('retail_trade', 'Retail Trade Enquiry')"
+                <a href="business.html"
                         class="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[12px] font-medium transition shadow-[0_1px_2px_rgba(0,113,227,0.3)] cursor-pointer whitespace-nowrap">
                     Partner with Us
-                </button>
+                </a>
                 <span class="hidden md:inline-block h-5 w-px bg-black/15 mx-1.5" aria-hidden="true"></span>
                 <img src="assets/images/apple-authorised-distributor.png" alt="Apple Authorised Distributor" class="hidden md:block h-7 w-auto object-contain shrink-0">
                 <button id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false"
@@ -94,15 +94,15 @@
                 <a href="products.html?category=TV+%26+Home" class="mobile-nav-item block py-1.5 text-[#424245]" style="transition-delay: 280ms;">TV &amp; Home</a>
                 <div class="pt-3 mt-2 border-t border-black/[0.06] space-y-1 text-[15px] font-medium">
                     <a href="about.html" class="mobile-nav-item block py-1.5 text-[#0071e3]" style="transition-delay: 320ms;">About Us &amp; Moments &rarr;</a>
-                    <a href="business.html" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 350ms;">Channel Partners</a>
+                    <a href="achievements.html" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 350ms;">Achievements</a>
                     <a href="services.html" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 380ms;">GT Distribution &amp; Supply Chain</a>
                     <a href="careers.html" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 420ms;">Careers at GE Tradecom</a>
                     <a href="contact.html" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 500ms;">Contact Us</a>
                 </div>
                 <div class="pt-3 pb-2 mobile-nav-item" style="transition-delay: 530ms;">
-                    <button onclick="openEnquiryModal('retail_trade', 'Retail Trade Enquiry')" class="w-full py-2.5 rounded-full bg-[#0071e3] text-white text-sm font-medium cursor-pointer">
-                        Partner with GE Tradecom
-                    </button>
+                    <a href="business.html" class="block text-center w-full py-2.5 rounded-full bg-[#0071e3] text-white text-sm font-medium cursor-pointer">
+                        Partner with Us
+                    </a>
                 </div>
             </div>
         </div>
@@ -377,7 +377,7 @@
         </p>
 
         <form action="api/submit-enquiry.php" method="POST" class="space-y-4">
-            <input type="hidden" name="csrf_token" value="10c790196493ca1fbc9dbbd6fb952332a2807d3ef57aaf69c0ed34ab8852cc27">            <input type="hidden" name="action" value="enquiry">
+            <input type="hidden" name="csrf_token" value="2b69147d504b814882769a27e2f289cd69380a95a569cc4f5dfaba885e86e805">            <input type="hidden" name="action" value="enquiry">
             <input type="hidden" name="enquiry_type" value="general">
             <input type="hidden" name="district" value="Guwahati / Assam">
 
@@ -485,7 +485,8 @@ function selectCareerRole(dept, role) {
                 <ul class="space-y-2">
                     <li><a href="about.html" class="hover:text-[#1d1d1f] hover:underline transition">About Us &amp; Company Profile</a></li>
                     <li><a href="about.html#moments" class="hover:text-[#1d1d1f] hover:underline transition">Jigar 2026 Gallery</a></li>
-                    <li><a href="business.html" class="hover:text-[#1d1d1f] hover:underline transition">Channel Partners</a></li>
+                    <li><a href="achievements.html" class="hover:text-[#1d1d1f] hover:underline transition">Achievements</a></li>
+                    <li><a href="business.html" class="hover:text-[#1d1d1f] hover:underline transition">Partner with Us</a></li>
                     <li><a href="careers.html" class="hover:text-[#1d1d1f] hover:underline transition">Careers at GE Tradecom</a></li>
                 </ul>
             </div>
@@ -504,7 +505,7 @@ function selectCareerRole(dept, role) {
                 <h4 class="font-semibold text-[#1d1d1f] mb-3 tracking-tight">Launch &amp; Product Updates</h4>
                 <p class="mb-3 text-[11px] leading-relaxed">Opt in for new Apple product launches and GE Tradecom updates.</p>
                 <form action="api/submit-enquiry.php" method="POST" class="space-y-2.5">
-                    <input type="hidden" name="csrf_token" value="10c790196493ca1fbc9dbbd6fb952332a2807d3ef57aaf69c0ed34ab8852cc27">                    <input type="hidden" name="action" value="subscribe">
+                    <input type="hidden" name="csrf_token" value="2b69147d504b814882769a27e2f289cd69380a95a569cc4f5dfaba885e86e805">                    <input type="hidden" name="action" value="subscribe">
                     <input type="email" name="email" required placeholder="name@example.com"
                            class="w-full px-3.5 py-2 rounded-xl border border-[#d2d2d7] bg-white text-[#1d1d1f] text-[12px] focus:outline-none focus:border-[#0071e3]">
                     <label class="flex items-start gap-2 text-[11px] leading-snug">
@@ -647,7 +648,8 @@ function selectCareerRole(dept, role) {
                 <div class="text-[11px] font-semibold text-[#86868b] uppercase tracking-wider mb-2">Assam Channel Shortcuts</div>
                 <ul class="space-y-1.5 text-[#1d1d1f]">
                     <li><a href="about.html" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">About GE Tradecom &amp; Moments &rarr;</a></li>
-                    <li><a href="business.html" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Channel Partners &rarr;</a></li>
+                    <li><a href="achievements.html" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Achievements &amp; Recognition &rarr;</a></li>
+                    <li><a href="business.html" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Partner with Us &rarr;</a></li>
                     <li><a href="careers.html" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Careers at GE Tradecom &rarr;</a></li>
                     <li><a href="services.html" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">GT Distribution &amp; Supply Chain &rarr;</a></li>
                 </ul>
@@ -667,7 +669,7 @@ function selectCareerRole(dept, role) {
         <p id="modal-subtitle" class="text-[13px] text-[#6e6e73] mb-6">We will route your request directly to our Assam specialist team in Guwahati.</p>
 
         <form action="api/submit-enquiry.php" method="POST" class="space-y-4">
-            <input type="hidden" name="csrf_token" value="10c790196493ca1fbc9dbbd6fb952332a2807d3ef57aaf69c0ed34ab8852cc27">            <input type="hidden" name="action" value="enquiry">
+            <input type="hidden" name="csrf_token" value="2b69147d504b814882769a27e2f289cd69380a95a569cc4f5dfaba885e86e805">            <input type="hidden" name="action" value="enquiry">
             <input type="hidden" name="enquiry_type" id="modal-enquiry-type" value="specialist">
             <input type="hidden" name="product_interest" id="modal-product-interest" value="">
             <input type="hidden" name="workshop_id" id="modal-workshop-id" value="">
@@ -861,28 +863,30 @@ const CURTAIN_DATA = {
         ],
         secondaryTitle: 'GT Distribution',
         secondary: [
-            { label: 'Channel Partners', href: 'business.html' },
+            { label: 'Achievements', href: 'achievements.html' },
+            { label: 'Partner with Us', href: 'business.html' },
             { label: 'GT Distribution & Supply Chain', href: 'services.html' }
         ],
         tertiaryTitle: 'Connect',
         tertiary: [
-            { label: 'Partner with GE Tradecom', action: "openEnquiryModal('channel_partner', 'Become a Channel Partner')" }
+            { label: 'Partner with GE Tradecom', href: 'business.html' }
         ]
     },
-    Business: {
-        primaryTitle: 'Channel Partners',
+    Achievements: {
+        primaryTitle: 'Achievements & Recognition',
         primary: [
-            { label: 'Partner with GE Tradecom', href: 'business.html' }
+            { label: '$ Attach Champion — Jigar 2026', href: 'achievements.html' },
+            { label: 'Awards & Recognition Gallery', href: 'achievements.html#awards' }
         ],
-        secondaryTitle: 'GT Network & Supply',
+        secondaryTitle: 'Company & Network',
         secondary: [
-            { label: 'Channel Partner Onboarding', href: 'business.html#partner-form' },
-            { label: 'Compare Portfolio Models', href: 'products.html' }
+            { label: 'Jigar 2026 Full Gallery', href: 'about.html#moments' },
+            { label: 'About GE Tradecom', href: 'about.html' }
         ],
-        tertiaryTitle: 'Trade Enquiries',
+        tertiaryTitle: 'Channel Partnership',
         tertiary: [
-            { label: 'Become a Channel Partner', action: "openEnquiryModal('channel_partner', 'Become a Channel Partner')" },
-            { label: 'Distribution Network Enquiry', action: "openEnquiryModal('distribution_network', 'Distribution Network Enquiry')" }
+            { label: 'Partner with Us', href: 'business.html' },
+            { label: 'Become a Channel Partner', href: 'business.html#partner-form' }
         ]
     },
     Services: {
@@ -1188,7 +1192,7 @@ document.querySelectorAll('[data-tilt-stage]').forEach(stage => {
 });
 </script>
 
-<script src="assets/js/site-data.js?v=1796973723"></script>
-<script src="assets/js/gh-pages-runtime.js?v=1796973723"></script>
+<script src="assets/js/site-data.js?v=1796974332"></script>
+<script src="assets/js/gh-pages-runtime.js?v=1796974332"></script>
 </body>
 </html>
