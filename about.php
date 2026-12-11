@@ -463,8 +463,8 @@ $moments = [
             </div>
             <div class="reveal-card motion-card bg-white border border-black/[0.05] rounded-[24px] p-6">
                 <div class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3] mb-2">02</div>
-                <h3 class="font-display text-lg font-semibold text-[#1d1d1f] mb-1.5">Brand &amp; Pricing Alignment</h3>
-                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Strict alignment with official Apple-defined pricing, merchandising, and regulatory compliance guidelines.</p>
+                <h3 class="font-display text-lg font-semibold text-[#1d1d1f] mb-1.5">Brand &amp; Channel Alignment</h3>
+                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Strict alignment with official Apple-defined channel, merchandising, and regulatory compliance guidelines.</p>
             </div>
             <div class="reveal-card motion-card bg-white border border-black/[0.05] rounded-[24px] p-6">
                 <div class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3] mb-2">03</div>

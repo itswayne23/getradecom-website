@@ -98,7 +98,7 @@ unset($_SESSION['flash_message']);
                     'slug' => $p['slug'],
                     'category' => $p['category'],
                     'tagline' => $p['tagline'],
-                    'specs' => $p['key_specs'],
+                    'specs' => implode(' | ', array_filter(array_map('trim', explode('|', $p['key_specs'] ?? '')), fn($s) => $s !== '' && !preg_match('/₹|\bINR\b|\bRs\.?/ui', $s))),
                     'colors' => $p['colors'],
                 ]), ENT_QUOTES, 'UTF-8');
             ?>

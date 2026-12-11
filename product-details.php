@@ -21,7 +21,7 @@ $rel_stmt = $pdo->prepare("SELECT * FROM products WHERE category = :cat AND id !
 $rel_stmt->execute([':cat' => $product['category'], ':id' => $product['id']]);
 $related = $rel_stmt->fetchAll();
 
-$specs_list = array_filter(array_map('trim', explode('|', $product['key_specs'] ?? '')));
+$specs_list = array_values(array_filter(array_map('trim', explode('|', $product['key_specs'] ?? '')), fn($s) => $s !== '' && !preg_match('/₹|\bINR\b|\bRs\.?/ui', $s)));
 $finishes = array_filter(array_map('trim', explode(',', $product['colors'] ?? '')));
 ?>
 
