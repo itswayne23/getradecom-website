@@ -15,10 +15,10 @@ unset($_SESSION['flash_message']);
 
 <section class="hero-light-stage border-b border-black/[0.06] py-14">
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
-        <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">GE Tradecom Pvt Ltd &mdash; Assam</span>
+        <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]"><?= e(SITE_NAME) ?> &mdash; Assam</span>
         <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-[#1d1d1f] mt-1">Contact Us</h1>
         <p class="text-[#6e6e73] text-[15px] sm:text-[17px] mt-2 max-w-2xl">
-            We value your interest in GE Tradecom and are here to assist you with any product, distribution, corporate, or customer support inquiries.
+            We value your interest in <?= e(SITE_NAME) ?> and are ready to assist with retail trade, channel partner, product comparison, and distribution network enquiries.
         </p>
     </div>
 </section>
@@ -74,11 +74,10 @@ unset($_SESSION['flash_message']);
                     <div>
                         <label class="block text-[12px] font-semibold text-[#1d1d1f] mb-1.5">Enquiry Type *</label>
                         <select name="enquiry_type" class="w-full px-4 py-2.5 rounded-xl border border-[#d2d2d7] text-sm bg-white focus:outline-none focus:border-[#0071e3]">
-                            <option value="specialist">Talk to a Product Specialist</option>
-                            <option value="product">Product Availability / Specification</option>
-                            <option value="stock_notify">Back-in-Stock Notification</option>
-                            <option value="business">Business / Institutional Enquiry</option>
-                            <option value="general">General / Distribution Query</option>
+                            <option value="retail_trade">Retail Trade Enquiry</option>
+                            <option value="channel_partner">Become a Channel Partner</option>
+                            <option value="product_offers">Product comparison &amp; Consumer Offers Availability</option>
+                            <option value="distribution_network">Distribution Network Enquiry</option>
                         </select>
                     </div>
                     <div>

@@ -108,34 +108,34 @@ $finishes = array_filter(array_map('trim', explode(',', $product['colors'] ?? ''
             <div class="bg-[#fbfbfd] border border-[#d2d2d7]/80 rounded-[28px] p-7 space-y-4">
                 <h2 class="font-display text-xl font-semibold text-[#1d1d1f]">Interested in <?= e($product['name']) ?>?</h2>
                 <p class="text-[13px] text-[#6e6e73] leading-relaxed">
-                    Connect with GE Tradecom specialists for Assam partner stock updates, configuration alerts, or business deployment enquiries.
+                    Connect with <?= e(SITE_NAME) ?> for Assam General Trade availability, consumer offers, or retail channel enquiries.
                 </p>
 
                 <div class="flex flex-col sm:flex-row gap-3 pt-1">
                     <button id="product-enquire-btn"
-                            onclick="openEnquiryModal('product', getSelectedProductLabel())"
+                            onclick="openEnquiryModal('retail_trade', getSelectedProductLabel())"
                             class="btn-tactile flex-1 py-3 px-5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[13px] font-medium transition cursor-pointer">
-                        Request Product Enquiry
+                        Retail Trade Enquiry
                     </button>
-                    <button onclick="openEnquiryModal('stock_notify', getSelectedProductLabel())"
+                    <button onclick="openEnquiryModal('product_offers', getSelectedProductLabel())"
                             class="btn-tactile flex-1 py-3 px-5 rounded-full bg-[#1d1d1f] hover:bg-black text-white text-[13px] font-medium transition cursor-pointer">
-                        Notify Stock Availability
+                        Consumer Offers Availability
                     </button>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <a href="about.php"
+                    <a href="https://www.apple.com/in/" target="_blank" rel="noopener"
                        class="block text-center py-2.5 px-5 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] border border-[#d2d2d7] text-[12px] font-medium transition">
-                        About GE Tradecom
+                        Official Apple India &nearr;
                     </a>
                     <a href="business.php"
                        class="block text-center py-2.5 px-5 rounded-full bg-[#1d1d1f]/[0.04] hover:bg-[#1d1d1f]/[0.08] text-[#0071e3] text-[12px] font-medium transition">
-                        Bulk / Business Enquiry &rarr;
+                        Become a Channel Partner &rarr;
                     </a>
                 </div>
 
                 <p class="text-[11px] text-[#86868b] pt-2 border-t border-black/[0.06]">
-                    Stock availability and fulfilment timelines vary by model and district across Assam.
+                    Specifications and availability are subject to official Apple India and General Trade channel terms.
                 </p>
             </div>
         </div>

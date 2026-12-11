@@ -8,7 +8,7 @@
             <img src="assets/images/getradecom-logo.png" alt="GE Tradecom Pvt. Ltd." class="h-9 w-auto object-contain">
             <p>
                 <strong class="font-semibold text-[#1d1d1f]">Distributor Corporate Governance Notice:</strong>
-                <?= e(SITE_NAME) ?> operates as an Apple Authorised Distributor in Assam focused on Apple product distribution, supply chain solutions, B2B consultation, and channel partner support. Hardware repairs and AppleCare+ servicing are handled directly by Apple Support &amp; Apple Authorised Service Providers.
+                <?= e(SITE_NAME) ?> is an Apple Authorised General Trade (GT) Distributor serving Assam&rsquo;s retail partner network with structured SKU allocation, supply chain execution, and trade marketing enablement.
             </p>
         </div>
 
@@ -25,23 +25,23 @@
                 </ul>
             </div>
             <div>
-                <h4 class="font-semibold text-[#1d1d1f] mb-3 tracking-tight">GE Tradecom &amp; Programmes</h4>
+                <h4 class="font-semibold text-[#1d1d1f] mb-3 tracking-tight">GE Tradecom</h4>
                 <ul class="space-y-2">
                     <li><a href="about.php" class="hover:text-[#1d1d1f] hover:underline transition">About Us &amp; Company Profile</a></li>
-                    <li><a href="about.php#moments" class="hover:text-[#1d1d1f] hover:underline transition">Meetings &amp; Milestones</a></li>
-                    <li><a href="business.php" class="hover:text-[#1d1d1f] hover:underline transition">Small Business Solutions</a></li>
+                    <li><a href="about.php#moments" class="hover:text-[#1d1d1f] hover:underline transition">Jigar 2026 Gallery</a></li>
+                    <li><a href="business.php" class="hover:text-[#1d1d1f] hover:underline transition">Channel Partners</a></li>
                     <li><a href="careers.php" class="hover:text-[#1d1d1f] hover:underline transition">Careers at GE Tradecom</a></li>
                 </ul>
             </div>
             <div>
-                <h4 class="font-semibold text-[#1d1d1f] mb-3 tracking-tight">Distribution &amp; Support</h4>
+                <h4 class="font-semibold text-[#1d1d1f] mb-3 tracking-tight">GT Distribution</h4>
                 <ul class="space-y-2">
-                    <li><a href="services.php" class="hover:text-[#1d1d1f] hover:underline transition">Distribution &amp; Supply Chain</a></li>
-                    <li><a href="services.php#financing" class="hover:text-[#1d1d1f] hover:underline transition">Financing &amp; EMI Info</a></li>
-                    <li><a href="services.php#apple-care" class="hover:text-[#1d1d1f] hover:underline transition">Apple Support &amp; Warranty Info</a></li>
-                    <li><a href="services.php#faqs" class="hover:text-[#1d1d1f] hover:underline transition">FAQs &amp; Channel Terms</a></li>
+                    <li><a href="services.php" class="hover:text-[#1d1d1f] hover:underline transition">GT Distribution &amp; Channel Management</a></li>
+                    <li><a href="services.php#engagement" class="hover:text-[#1d1d1f] hover:underline transition">Retail Partner Engagement</a></li>
+                    <li><a href="services.php#execution" class="hover:text-[#1d1d1f] hover:underline transition">Sales &amp; Market Execution</a></li>
+                    <li><a href="services.php#trade-marketing" class="hover:text-[#1d1d1f] hover:underline transition">Trade Marketing &amp; Development</a></li>
                     <li><a href="contact.php" class="hover:text-[#1d1d1f] hover:underline transition">Contact Us</a></li>
-                    <li><button onclick="openEnquiryModal('specialist', 'Product Specialist')" class="hover:text-[#1d1d1f] hover:underline transition cursor-pointer text-left">Talk to a Product Specialist</button></li>
+                    <li><button onclick="openEnquiryModal('retail_trade', 'Retail Trade Enquiry')" class="hover:text-[#1d1d1f] hover:underline transition cursor-pointer text-left">Retail Trade Enquiry</button></li>
                 </ul>
             </div>
             <div>
@@ -72,11 +72,11 @@
         <div class="pt-5 border-t border-[#d2d2d7] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-[11px]">
             <p>Copyright &copy; <?= date('Y') ?> <?= e(SITE_NAME) ?> &mdash; <?= e(TERRITORY) ?>. All rights reserved.</p>
             <div class="flex flex-wrap items-center gap-4">
-                <a href="services.php#privacy" class="hover:text-[#1d1d1f] hover:underline">Privacy Controls</a>
+                <a href="services.php#privacy" class="hover:text-[#1d1d1f] hover:underline">Privacy Policy</a>
                 <span class="text-[#d2d2d7]">|</span>
-                <a href="services.php#faqs" class="hover:text-[#1d1d1f] hover:underline">Channel Terms</a>
+                <a href="services.php#terms" class="hover:text-[#1d1d1f] hover:underline">Terms &amp; Conditions</a>
                 <span class="text-[#d2d2d7]">|</span>
-                <a href="about.php" class="hover:text-[#1d1d1f] hover:underline">About Us</a>
+                <a href="contact.php" class="hover:text-[#1d1d1f] hover:underline">Contact</a>
             </div>
         </div>
     </div>
@@ -124,9 +124,9 @@
                 <div class="text-[11px] font-semibold text-[#86868b] uppercase tracking-wider mb-2">Assam Channel Shortcuts</div>
                 <ul class="space-y-1.5 text-[#1d1d1f]">
                     <li><a href="about.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">About GE Tradecom &amp; Moments &rarr;</a></li>
-                    <li><a href="business.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Small Business Solutions &rarr;</a></li>
+                    <li><a href="business.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Channel Partners &rarr;</a></li>
                     <li><a href="careers.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Careers at GE Tradecom &rarr;</a></li>
-                    <li><a href="services.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Distribution &amp; Supply Chain &rarr;</a></li>
+                    <li><a href="services.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">GT Distribution &amp; Supply Chain &rarr;</a></li>
                 </ul>
             </div>
         </div>
@@ -176,7 +176,7 @@
 
             <label class="flex items-start gap-2 text-[11px] text-[#6e6e73] leading-snug">
                 <input type="checkbox" name="consent" required class="mt-0.5 accent-[#0071e3]">
-                <span>I agree to be contacted by GE Tradecom Pvt Ltd or an authorised Assam partner regarding this request.</span>
+                <span>I agree to be contacted by <?= e(SITE_NAME) ?> regarding this General Trade distribution enquiry.</span>
             </label>
 
             <button type="submit" class="w-full py-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-medium text-sm transition cursor-pointer">
@@ -218,18 +218,18 @@ const CURTAIN_DATA = {
             { label: 'MacBook Neo', href: 'product-details.php?slug=macbook-neo' },
             { label: 'MacBook Air 13" & 15"', href: 'product-details.php?slug=macbook-air' },
             { label: 'MacBook Pro 14" & 16"', href: 'product-details.php?slug=macbook-pro' },
-            { label: 'Mac for Business Fleets', href: 'business.php' }
+            { label: 'Channel Partners', href: 'business.php' }
         ],
-        secondaryTitle: 'Assam Channel',
+        secondaryTitle: 'Assam GT Channel',
         secondary: [
             { label: 'About GE Tradecom', href: 'about.php' },
-            { label: 'Distribution & Supply Chain', href: 'services.php' },
-            { label: 'Financing & EMI Info', href: 'services.php#financing' }
+            { label: 'GT Distribution & Channel Management', href: 'services.php' },
+            { label: 'Retail Partner Engagement', href: 'services.php#engagement' }
         ],
-        tertiaryTitle: 'Programmes & Support',
+        tertiaryTitle: 'Trade Enquiries',
         tertiary: [
             { label: 'Contact Us', href: 'contact.php' },
-            { label: 'Talk to a Specialist', action: "openEnquiryModal('specialist', 'Mac Consultation')" }
+            { label: 'Retail Trade Enquiry', action: "openEnquiryModal('retail_trade', 'Mac Retail Trade Enquiry')" }
         ]
     },
     iPad: {
@@ -238,18 +238,18 @@ const CURTAIN_DATA = {
             { label: 'Explore All iPad', href: 'products.php?category=iPad' },
             { label: 'iPad Pro', href: 'product-details.php?slug=ipad-pro' },
             { label: 'iPad Air', href: 'product-details.php?slug=ipad-air' },
-            { label: 'iPad for Business', href: 'business.php' }
+            { label: 'Channel Partners', href: 'business.php' }
         ],
-        secondaryTitle: 'Assam Channel',
+        secondaryTitle: 'Assam GT Channel',
         secondary: [
             { label: 'About GE Tradecom', href: 'about.php' },
-            { label: 'Distribution & Supply Chain', href: 'services.php' },
-            { label: 'Partner Financing', href: 'services.php#financing' }
+            { label: 'GT Distribution & Supply Chain', href: 'services.php' },
+            { label: 'Sales & Market Execution', href: 'services.php#execution' }
         ],
         tertiaryTitle: 'More from GE Tradecom',
         tertiary: [
-            { label: 'Meetings & Milestones', href: 'about.php#moments' },
-            { label: 'Stock Availability Alert', action: "openEnquiryModal('stock_notify', 'iPad Pro')" }
+            { label: 'Jigar 2026 Gallery', href: 'about.php#moments' },
+            { label: 'Product & Offers Enquiry', action: "openEnquiryModal('product_offers', 'iPad Pro')" }
         ]
     },
     iPhone: {
@@ -260,18 +260,18 @@ const CURTAIN_DATA = {
             { label: 'iPhone 18 Pro', href: 'product-details.php?slug=iphone-18-pro' },
             { label: 'iPhone 18 Pro Max', href: 'product-details.php?slug=iphone-18-pro-max' },
             { label: 'iPhone Air', href: 'product-details.php?slug=iphone-air' },
-            { label: 'iPhone for Business Mobility', href: 'business.php' }
+            { label: 'Channel Partners', href: 'business.php' }
         ],
-        secondaryTitle: 'Assam Channel',
+        secondaryTitle: 'Assam GT Channel',
         secondary: [
             { label: 'About GE Tradecom', href: 'about.php' },
-            { label: 'Distribution & Supply Chain', href: 'services.php' }
+            { label: 'GT Distribution & Supply Chain', href: 'services.php' }
         ],
-        tertiaryTitle: 'Concierge',
+        tertiaryTitle: 'Trade Enquiries',
         tertiary: [
-            { label: 'Meetings & Milestones', href: 'about.php#moments' },
-            { label: 'Stock Notification', action: "openEnquiryModal('stock_notify', 'iPhone 18 Pro')" },
-            { label: 'Talk to a Specialist', action: "openEnquiryModal('product', 'iPhone 18 Pro')" }
+            { label: 'Jigar 2026 Gallery', href: 'about.php#moments' },
+            { label: 'Product & Offers Enquiry', action: "openEnquiryModal('product_offers', 'iPhone 18 Pro')" },
+            { label: 'Retail Trade Enquiry', action: "openEnquiryModal('retail_trade', 'iPhone Retail Trade Enquiry')" }
         ]
     },
     Watch: {
@@ -288,7 +288,7 @@ const CURTAIN_DATA = {
         ],
         tertiaryTitle: 'Concierge',
         tertiary: [
-            { label: 'Enquire About Watch', action: "openEnquiryModal('product', 'Apple Watch Series 12')" }
+            { label: 'Distribution Network Enquiry', action: "openEnquiryModal('distribution_network', 'Apple Watch Distribution')" }
         ]
     },
     AirPods: {
@@ -306,7 +306,7 @@ const CURTAIN_DATA = {
         ],
         tertiaryTitle: 'Concierge',
         tertiary: [
-            { label: 'Ask a Specialist', action: "openEnquiryModal('product', 'AirPods Pro 3')" }
+            { label: 'Retail Trade Enquiry', action: "openEnquiryModal('retail_trade', 'AirPods Retail Trade')" }
         ]
     },
     TVHome: {
@@ -321,11 +321,11 @@ const CURTAIN_DATA = {
         secondaryTitle: 'Assam Channel',
         secondary: [
             { label: 'About GE Tradecom', href: 'about.php' },
-            { label: 'Bulk Corporate Orders', href: 'business.php' }
+            { label: 'Channel Partners', href: 'business.php' }
         ],
-        tertiaryTitle: 'Support',
+        tertiaryTitle: 'Trade Enquiries',
         tertiary: [
-            { label: 'Ask a Specialist', action: "openEnquiryModal('product', 'Apple HomeView')" }
+            { label: 'Retail Trade Enquiry', action: "openEnquiryModal('retail_trade', 'TV & Home Retail Trade')" }
         ]
     },
     About: {
@@ -337,46 +337,49 @@ const CURTAIN_DATA = {
             { label: 'Careers at GE Tradecom', href: 'careers.php' },
             { label: 'Contact Us', href: 'contact.php' }
         ],
-        secondaryTitle: 'Programmes',
+        secondaryTitle: 'GT Distribution',
         secondary: [
-            { label: 'Small Business Solutions', href: 'business.php' }
+            { label: 'Channel Partners', href: 'business.php' },
+            { label: 'GT Distribution & Supply Chain', href: 'services.php' }
         ],
         tertiaryTitle: 'Connect',
         tertiary: [
-            { label: 'Talk to a Specialist', action: "openEnquiryModal('specialist', 'Corporate Consultation')" }
+            { label: 'Partner with GE Tradecom', action: "openEnquiryModal('channel_partner', 'Become a Channel Partner')" }
         ]
     },
     Business: {
-        primaryTitle: 'Business Solutions',
+        primaryTitle: 'Channel Partners',
         primary: [
-            { label: 'Small Business Solutions', href: 'business.php' }
+            { label: 'Partner with GE Tradecom', href: 'business.php' }
         ],
-        secondaryTitle: 'Enterprise Services',
+        secondaryTitle: 'GT Network & Supply',
         secondary: [
-            { label: 'Bulk Deployment Enquiry', href: 'business.php#b2b-form' },
+            { label: 'Channel Partner Onboarding', href: 'business.php#partner-form' },
             { label: 'Compare Portfolio Models', href: 'products.php' }
         ],
-        tertiaryTitle: 'Concierge',
+        tertiaryTitle: 'Trade Enquiries',
         tertiary: [
-            { label: 'Request B2B Consultation', action: "openEnquiryModal('business', 'Corporate / Institutional Enquiry')" }
+            { label: 'Become a Channel Partner', action: "openEnquiryModal('channel_partner', 'Become a Channel Partner')" },
+            { label: 'Distribution Network Enquiry', action: "openEnquiryModal('distribution_network', 'Distribution Network Enquiry')" }
         ]
     },
     Services: {
-        primaryTitle: 'Distribution & Supply Chain',
+        primaryTitle: 'GT Distribution & Capabilities',
         primary: [
-            { label: 'Distribution Services Overview', href: 'services.php' },
-            { label: 'Financing & EMI Info', href: 'services.php#financing' },
-            { label: 'Apple Support & Warranty Info', href: 'services.php#apple-care' }
+            { label: 'GT Distribution Overview', href: 'services.php' },
+            { label: 'Retail Partner Engagement', href: 'services.php#engagement' },
+            { label: 'Sales & Market Execution', href: 'services.php#execution' },
+            { label: 'Trade Marketing & Market Development', href: 'services.php#trade-marketing' }
         ],
-        secondaryTitle: 'Support & Policies',
+        secondaryTitle: 'Channel & Policies',
         secondary: [
-            { label: 'Fulfilment & Delivery Info', href: 'services.php#pickup-delivery' },
-            { label: 'FAQs & Channel Terms', href: 'services.php#faqs' },
+            { label: 'Privacy Policy', href: 'services.php#privacy' },
+            { label: 'Terms & Conditions', href: 'services.php#terms' },
             { label: 'Contact Us', href: 'contact.php' }
         ],
-        tertiaryTitle: 'Quick Requests',
+        tertiaryTitle: 'Trade Enquiries',
         tertiary: [
-            { label: 'Talk to a Specialist', action: "openEnquiryModal('specialist', 'Distribution & Product Consultation')" }
+            { label: 'Retail Trade Enquiry', action: "openEnquiryModal('retail_trade', 'Retail Trade Enquiry')" }
         ]
     }
 };
@@ -537,8 +540,11 @@ function openEnquiryModal(type, productLabel, workshopId) {
     document.getElementById('modal-workshop-id').value = workshopId || '';
 
     const labels = {
-        stock_notify: ['Stock Notification', 'Stock Alert: ' + (productLabel || 'Apple Product'), 'Register your details to be notified when this model or configuration becomes available via verified Assam partners.'],
-        dealer_onboarding: ['Partner Registration', 'Assam Dealer Partner Onboarding', 'Submit your business details for GE Tradecom verification and authorised channel onboarding across Assam.']
+        retail_trade: ['Retail Trade Enquiry', productLabel || 'Retail Trade Enquiry', 'Connect with GE Tradecom Pvt. Ltd. regarding Apple General Trade product supply and retail channel requirements in Assam.'],
+        channel_partner: ['Partner with GE Tradecom', 'Become a Channel Partner', 'Apply to join Assam\'s Apple Authorised General Trade retail partner network.'],
+        product_offers: ['Portfolio & Offers', productLabel ? 'Offers & Availability: ' + productLabel : 'Product Comparison & Consumer Offers Availability', 'Check current Apple portfolio availability and approved consumer offers across Assam.'],
+        distribution_network: ['Distribution Network Enquiry', productLabel || 'Distribution Network Enquiry', 'Enquire regarding regional distribution coverage, SKU allocation, and supply chain coordination in Assam.'],
+        stock_notify: ['Stock Notification', 'Stock Alert: ' + (productLabel || 'Apple Product'), 'Register your details to be notified on stock availability across our Assam General Trade network.']
     };
 
     if (labels[type]) {
@@ -546,9 +552,9 @@ function openEnquiryModal(type, productLabel, workshopId) {
         document.getElementById('modal-title').textContent = labels[type][1];
         subEl.textContent = labels[type][2];
     } else {
-        badgeEl.textContent = 'GE Tradecom Concierge';
-        document.getElementById('modal-title').textContent = productLabel ? 'Enquire: ' + productLabel : 'Talk to a Product Specialist';
-        subEl.textContent = 'We will route your request directly to our Assam specialist team in Guwahati.';
+        badgeEl.textContent = 'GE Tradecom Pvt. Ltd.';
+        document.getElementById('modal-title').textContent = productLabel ? 'Retail Trade Enquiry: ' + productLabel : 'Retail Trade Enquiry';
+        subEl.textContent = 'Submit your enquiry and our Assam General Trade distribution team will respond within 24 hours.';
     }
 
     showSpringModal(document.getElementById('enquiry-modal'));

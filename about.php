@@ -1,6 +1,6 @@
 <?php
 require_once 'config/db.php';
-$page_title = 'About Us — GE Tradecom Pvt Ltd';
+$page_title = 'About Us — GE Tradecom Pvt. Ltd.';
 require_once 'includes/header.php';
 
 // Moments, Meetings & Milestones Gallery
@@ -71,7 +71,7 @@ $moments = [
         'category' => 'Partner Summit',
         'date'     => '9 September 2026',
         'location' => 'Hotel Mayfair Spring Valley Resort, Sonapur, Assam',
-        'caption'  => 'Warm exchanges and one-on-one conversations strengthening long-term B2B and channel partnerships.',
+        'caption'  => 'Warm exchanges and one-on-one conversations strengthening long-term General Trade and channel partnerships.',
         'image'    => 'assets/images/about/jigar-04-leadership-connect.jpg',
         'pos'      => 'object-top',
         'accent'   => 'from-[#18181b] via-[#3f1d2b] to-[#be185d]',
@@ -87,11 +87,11 @@ $moments = [
         'accent'   => 'from-[#06202a] via-[#0f3d4c] to-[#0d9488]',
     ],
     [
-        'title'    => '$ Attach Champion — GE Tradecom Pvt Ltd',
+        'title'    => '$ Attach Champion — GE Tradecom Pvt. Ltd.',
         'category' => 'Awards & Recognition',
         'date'     => '9 September 2026',
         'location' => 'Hotel Mayfair Spring Valley Resort, Sonapur, Assam',
-        'caption'  => 'A moment of pride as GE Tradecom Pvt Ltd is honoured as $ Attach Champion at Jigar Apple Partner Connect 2026.',
+        'caption'  => 'A moment of pride as GE Tradecom Pvt. Ltd. is honoured as $ Attach Champion at Jigar Apple Partner Connect 2026.',
         'image'    => 'assets/images/about/jigar-19-attach-champion.jpg',
         'pos'      => 'object-center',
         'accent'   => 'from-[#1c1917] via-[#451a03] to-[#d97706]',
@@ -224,10 +224,10 @@ $moments = [
     <div class="max-w-[960px] mx-auto px-4 sm:px-6 pt-16 sm:pt-20 pb-14 sm:pb-16 text-center">
         <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2997ff]">Company Profile</span>
         <h1 class="font-display text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.06] mt-3 mb-4">
-            GE Tradecom <span class="ai-gradient-text">Pvt Ltd.</span>
+            GE Tradecom <span class="ai-gradient-text">Pvt. Ltd.</span>
         </h1>
         <p class="text-[16px] sm:text-[19px] text-[#a1a1a6] max-w-xl mx-auto leading-relaxed">
-            Your premier Apple Product Distributor &mdash; based in Guwahati, Assam.
+            Apple Authorised General Trade (GT) Distributor for Assam &mdash; based in Guwahati.
         </p>
     </div>
 </section>
@@ -242,10 +242,10 @@ $moments = [
                     Excellence and reliability in Apple product distribution.
                 </h2>
                 <p class="text-[15px] text-[#424245] leading-relaxed mb-4">
-                    Welcome to GE Tradecom, your premier Apple Product Distributor. We specialise in providing a comprehensive range of Apple products, ensuring that our clients receive the latest and most innovative technology available.
+                    Welcome to GE Tradecom Pvt. Ltd., an Apple Authorised General Trade (GT) Distributor serving Assam. We specialise in providing a comprehensive range of Apple products across the General Trade retail network, ensuring channel partners receive the latest technology with reliable availability.
                 </p>
                 <p class="text-[15px] text-[#6e6e73] leading-relaxed">
-                    Our team of experts is dedicated to maintaining our reputation for excellence and reliability in the tech distribution industry &mdash; bridging gaps in the market and facilitating smooth, successful transactions for businesses and consumers alike.
+                    Our team is dedicated to Distribution Excellence, Retail Network development, Inventory Management, Market Execution, and Trade Marketing &mdash; bridging market gaps and facilitating smooth, successful transactions.
                 </p>
             </div>
             <div class="pt-8 mt-8 border-t border-black/[0.06] flex flex-wrap gap-3">
@@ -284,9 +284,9 @@ $moments = [
                 </div>
             </div>
             <div class="relative z-10 pt-8">
-                <button onclick="openEnquiryModal('specialist', 'Executive & Distribution Consultation')"
+                <button onclick="openEnquiryModal('channel_partner', 'Become a Channel Partner')"
                         class="btn-tactile w-full py-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[13px] font-medium transition cursor-pointer">
-                    Connect with Us
+                    Partner with GE Tradecom
                 </button>
             </div>
         </div>
@@ -350,8 +350,8 @@ $moments = [
             </div>
             <div class="reveal-card motion-card bg-white border border-black/[0.05] rounded-[24px] p-6">
                 <div class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3] mb-2">04</div>
-                <h3 class="font-display text-lg font-semibold text-[#1d1d1f] mb-1.5">Partner Network Management</h3>
-                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Dedicated B2B and channel partner support facilitating smooth, successful transactions across Assam.</p>
+                <h3 class="font-display text-lg font-semibold text-[#1d1d1f] mb-1.5">Retail Network &amp; Trade Marketing</h3>
+                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Dedicated retail partner support, launch enablement, and trade marketing across Assam&rsquo;s GT network.</p>
             </div>
         </div>
     </div>

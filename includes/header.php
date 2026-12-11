@@ -20,7 +20,7 @@ $current_cat = $_GET['category'] ?? '';
 <div id="top-territory-bar" class="bg-[#161617] text-[#a1a1a6] text-[11px] leading-tight py-2 px-4 border-b border-white/10">
     <div class="max-w-[1080px] mx-auto flex flex-wrap justify-between items-center gap-2">
         <div class="flex items-center gap-3">
-            <span class="font-medium text-[#f5f5f7] tracking-tight">GE Tradecom Pvt Ltd &middot; Assam</span>
+            <span class="font-medium text-[#f5f5f7] tracking-tight">GE Tradecom Pvt. Ltd. &middot; Assam</span>
             <span class="hidden sm:inline text-white/20">|</span>
             <a href="about.php" class="hover:text-white transition inline-flex items-center gap-1">
                 <svg class="w-3 h-3 text-[#2997ff]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
@@ -59,8 +59,8 @@ $current_cat = $_GET['category'] ?? '';
                 <a href="products.php?category=TV+%26+Home" data-curtain="TVHome" class="nav-trigger relative z-10 px-2 xl:px-2.5 py-1.5 hover:text-[#1d1d1f] transition <?= $current_page === 'products.php' && $current_cat === 'TV & Home' ? 'text-[#0071e3] font-medium' : '' ?>">TV &amp; Home</a>
                 <span class="text-black/15 px-1 select-none">|</span>
                 <a href="about.php" data-curtain="About" class="nav-trigger relative z-10 px-2 xl:px-2.5 py-1.5 hover:text-[#1d1d1f] transition <?= $current_page === 'about.php' ? 'text-[#0071e3] font-medium' : '' ?>">About Us</a>
-                <a href="business.php" data-curtain="Business" class="nav-trigger relative z-10 px-2 xl:px-2.5 py-1.5 hover:text-[#1d1d1f] transition <?= $current_page === 'business.php' ? 'text-[#0071e3] font-medium' : '' ?>">Business</a>
-                <a href="services.php" data-curtain="Services" class="nav-trigger relative z-10 px-2 xl:px-2.5 py-1.5 hover:text-[#1d1d1f] transition <?= $current_page === 'services.php' ? 'text-[#0071e3] font-medium' : '' ?>">Services</a>
+                <a href="business.php" data-curtain="Business" class="nav-trigger relative z-10 px-2 xl:px-2.5 py-1.5 hover:text-[#1d1d1f] transition <?= $current_page === 'business.php' ? 'text-[#0071e3] font-medium' : '' ?>">Channel Partners</a>
+                <a href="services.php" data-curtain="Services" class="nav-trigger relative z-10 px-2 xl:px-2.5 py-1.5 hover:text-[#1d1d1f] transition <?= $current_page === 'services.php' ? 'text-[#0071e3] font-medium' : '' ?>">GT Distribution</a>
                 <a href="careers.php" class="nav-trigger relative z-10 px-2 xl:px-2.5 py-1.5 hover:text-[#1d1d1f] transition <?= $current_page === 'careers.php' ? 'text-[#0071e3] font-medium' : '' ?>">Careers</a>
             </nav>
 
@@ -70,9 +70,9 @@ $current_cat = $_GET['category'] ?? '';
                         class="p-1.5 rounded-full text-[#1d1d1f]/80 hover:text-[#1d1d1f] hover:bg-black/[0.06] transition cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                 </button>
-                <button onclick="openEnquiryModal('specialist', 'General Product Consultation')"
+                <button onclick="openEnquiryModal('retail_trade', 'Retail Trade Enquiry')"
                         class="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[12px] font-medium transition shadow-[0_1px_2px_rgba(0,113,227,0.3)] cursor-pointer whitespace-nowrap">
-                    Talk to a Specialist
+                    Partner with Us
                 </button>
                 <span class="hidden md:inline-block h-5 w-px bg-black/15 mx-1.5" aria-hidden="true"></span>
                 <img src="assets/images/apple-authorised-distributor.png" alt="Apple Authorised Distributor" class="hidden md:block h-7 w-auto object-contain shrink-0">
@@ -100,14 +100,14 @@ $current_cat = $_GET['category'] ?? '';
                 <a href="products.php?category=TV+%26+Home" class="mobile-nav-item block py-1.5 text-[#424245]" style="transition-delay: 280ms;">TV &amp; Home</a>
                 <div class="pt-3 mt-2 border-t border-black/[0.06] space-y-1 text-[15px] font-medium">
                     <a href="about.php" class="mobile-nav-item block py-1.5 text-[#0071e3]" style="transition-delay: 320ms;">About Us &amp; Moments &rarr;</a>
-                    <a href="business.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 350ms;">Small Business Solutions</a>
-                    <a href="services.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 380ms;">Distribution &amp; Supply Chain</a>
+                    <a href="business.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 350ms;">Channel Partners</a>
+                    <a href="services.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 380ms;">GT Distribution &amp; Supply Chain</a>
                     <a href="careers.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 420ms;">Careers at GE Tradecom</a>
                     <a href="contact.php" class="mobile-nav-item block py-1.5 text-[#1d1d1f]" style="transition-delay: 500ms;">Contact Us</a>
                 </div>
                 <div class="pt-3 pb-2 mobile-nav-item" style="transition-delay: 530ms;">
-                    <button onclick="openEnquiryModal('specialist', 'General Product Consultation')" class="w-full py-2.5 rounded-full bg-[#0071e3] text-white text-sm font-medium cursor-pointer">
-                        Talk to a Specialist
+                    <button onclick="openEnquiryModal('retail_trade', 'Retail Trade Enquiry')" class="w-full py-2.5 rounded-full bg-[#0071e3] text-white text-sm font-medium cursor-pointer">
+                        Partner with GE Tradecom
                     </button>
                 </div>
             </div>

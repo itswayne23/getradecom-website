@@ -81,8 +81,8 @@ unset($_SESSION['flash_message']);
             <a href="about.php" class="btn-tactile px-7 py-3 rounded-full bg-transparent hover:bg-white/10 text-[#2997ff] border border-[#2997ff]/60 font-medium text-[15px] transition">
                 About GE Tradecom
             </a>
-            <button onclick="openEnquiryModal('specialist', 'Executive Portfolio Consultation')" class="px-5 py-3 text-[15px] font-medium text-[#f5f5f7] hover:text-[#2997ff] apple-link-arrow transition cursor-pointer">
-                <span>Talk to a Specialist</span>
+            <button onclick="openEnquiryModal('retail_trade', 'Retail Trade Enquiry')" class="px-5 py-3 text-[15px] font-medium text-[#f5f5f7] hover:text-[#2997ff] apple-link-arrow transition cursor-pointer">
+                <span>Retail Trade Enquiry</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
             </button>
         </div>
@@ -101,23 +101,23 @@ unset($_SESSION['flash_message']);
     </div>
 </section>
 
-<!-- Two-Up Apple Promo Grid (Recognition + B2B & Distribution Channel) -->
+<!-- Two-Up Apple Promo Grid (Company Profile + Become a Channel Partner) -->
 <section class="max-w-[1200px] mx-auto px-4 sm:px-6 py-12">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- Tile 1: Recognition & Moments -->
+        <!-- Tile 1: Company Profile (Separated from Jigar 2026 Gallery) -->
         <div class="reveal-card apple-card rounded-[28px] bg-[#161617] text-white p-9 sm:p-11 flex flex-col justify-between min-h-[320px] relative overflow-hidden">
             <div class="absolute -right-12 -bottom-12 w-56 h-56 rounded-full bg-[#0071e3]/20 blur-3xl pointer-events-none"></div>
             <div class="relative z-10">
-                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#2997ff]">Recognition &amp; Milestones</span>
-                <h3 class="font-display text-3xl font-semibold tracking-tight mt-2 mb-2">Jigar 2026 &amp; Company Profile</h3>
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#2997ff]">Company Profile &middot; <?= e(SITE_NAME) ?></span>
+                <h3 class="font-display text-3xl font-semibold tracking-tight mt-2 mb-2">Apple Authorised GT Distributor</h3>
                 <p class="text-[15px] text-[#a1a1a6] max-w-md leading-relaxed mb-5">
-                    Recognised as <strong class="text-white">$ Attach Champion</strong> at Jigar &mdash; Apple Partners Connect 2026. Explore our mission, Board of Directors, and 21 highlights from the field.
+                    <?= e(SITE_NAME) ?> is an Apple Authorised General Trade (GT) Distributor serving Assam&rsquo;s retail network with structured SKU allocation, supply chain reliability, and market execution.
                 </p>
                 <div class="flex flex-wrap gap-2">
-                    <?php foreach (['$ Attach Champion', 'Apple Authorised', 'Global Network', '21 Field Moments'] as $tag): ?>
+                    <?php foreach (['Distribution Excellence', 'Retail Network', 'Inventory Management', 'Market Execution', 'Trade Marketing'] as $strength): ?>
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.08] border border-white/10 text-[11px] text-[#f5f5f7]">
                         <span class="w-1.5 h-1.5 rounded-full bg-[#30d158]"></span>
-                        <?= e($tag) ?>
+                        <?= e($strength) ?>
                     </span>
                     <?php endforeach; ?>
                 </div>
@@ -126,61 +126,69 @@ unset($_SESSION['flash_message']);
                 <a href="about.php" class="btn-tactile px-5 py-2.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[13px] font-medium transition">
                     Explore Company Profile
                 </a>
-                <a href="about.php#moments" class="btn-tactile px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-[13px] font-medium transition">
-                    View Jigar 2026 Gallery
-                </a>
             </div>
         </div>
 
-        <!-- Tile 2: Become a Partner / B2B Purchasing -->
+        <!-- Tile 2: Become a Channel Partner -->
         <div class="reveal-card apple-card rounded-[28px] bg-[#f5f5f7] text-[#1d1d1f] p-9 sm:p-11 flex flex-col justify-between min-h-[320px] border border-black/[0.04] relative overflow-hidden">
             <div class="absolute -right-10 -bottom-10 w-52 h-52 rounded-full bg-[#0071e3]/10 blur-3xl pointer-events-none"></div>
             <div class="relative z-10">
-                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Authorized B2B &amp; Distribution Channel</span>
-                <h3 class="font-display text-3xl font-semibold tracking-tight mt-2 mb-2">B2B &amp; Channel Stock Allocation</h3>
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Authorised General Trade Network</span>
+                <h3 class="font-display text-3xl font-semibold tracking-tight mt-2 mb-2">Partner with GE Tradecom</h3>
                 <p class="text-[15px] text-[#6e6e73] max-w-md leading-relaxed">
-                    Partner with GE Tradecom for the right SKUs, structured inventory allocation, distributor pricing, and disciplined Assam supply chain support.
+                    Onboard with GE Tradecom Pvt. Ltd. for Assam General Trade Apple distribution, planned SKU allocation, and retail partner enablement.
                 </p>
             </div>
             <div class="relative z-10 pt-8 flex flex-wrap gap-3">
                 <a href="business.php" class="btn-tactile px-5 py-2.5 rounded-full bg-[#1d1d1f] hover:bg-black text-white text-[13px] font-medium transition">
-                    B2B &amp; Partner Enquiry
+                    Become a Channel Partner
                 </a>
+                <button type="button" onclick="openEnquiryModal('distribution_network', 'Distribution Network Enquiry')"
+                        class="btn-tactile px-5 py-2.5 rounded-full bg-white hover:bg-[#e8e8ed] text-[#1d1d1f] border border-[#d2d2d7] text-[13px] font-medium transition cursor-pointer">
+                    Distribution Network Enquiry
+                </button>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Corporate Portfolio Identity ("The Discipline of Distribution") -->
+<!-- Four Homepage Highlights (General Trade Distribution) -->
 <section class="hero-light-stage border-y border-black/[0.06]">
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-16">
         <div class="max-w-3xl mb-10">
-            <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">The Discipline of Distribution &middot; GE Tradecom Pvt Ltd</span>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Apple General Trade Distribution &middot; <?= e(SITE_NAME) ?></span>
             <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#1d1d1f] mt-1">
-                Premium Apple distribution with disciplined execution.
+                Core strengths across Assam&rsquo;s General Trade network.
             </h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div class="reveal-card apple-card bg-white rounded-[26px] p-8 border border-black/[0.04]">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">01 / Market Positioning</span>
-                <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mt-2 mb-2">Disciplined Inventory &amp; Standards</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="reveal-card apple-card bg-white rounded-[26px] p-7 border border-black/[0.04]">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">01 / Coverage</span>
+                <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mt-2 mb-2">Regional Reach</h3>
                 <p class="text-[14px] text-[#6e6e73] leading-relaxed">
-                    Structured inventory planning and control, brand-defined pricing alignment, and consistent execution across our Assam Apple portfolio.
+                    Extensive distribution coverage across Assam&rsquo;s key cities, towns and retail markets.
                 </p>
             </div>
-            <div class="reveal-card apple-card bg-white rounded-[26px] p-8 border border-black/[0.04]">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">02 / Execution Role</span>
-                <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mt-2 mb-2">Supply Chain &amp; Stock Reliability</h3>
+            <div class="reveal-card apple-card bg-white rounded-[26px] p-7 border border-black/[0.04]">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">02 / Governance</span>
+                <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mt-2 mb-2">Distribution Excellence</h3>
                 <p class="text-[14px] text-[#6e6e73] leading-relaxed">
-                    High-tier logistics, regulatory compliance, and streamlined processes that enhance supply chain efficiency and ensure timely delivery.
+                    Authorised Apple distribution with structured GT channel management and governance.
                 </p>
             </div>
-            <div class="reveal-card apple-card bg-white rounded-[26px] p-8 border border-black/[0.04]">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">03 / Partner Network</span>
-                <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mt-2 mb-2">B2B &amp; Distribution Support</h3>
+            <div class="reveal-card apple-card bg-white rounded-[26px] p-7 border border-black/[0.04]">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">03 / Expansion</span>
+                <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mt-2 mb-2">Retail Network Development</h3>
                 <p class="text-[14px] text-[#6e6e73] leading-relaxed">
-                    Dedicated channel partner onboarding, bulk B2B stock allocation, and pre-sales product guidance across Assam.
+                    Expanding market presence through retail partner development and channel expansion.
+                </p>
+            </div>
+            <div class="reveal-card apple-card bg-white rounded-[26px] p-7 border border-black/[0.04]">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">04 / Fulfilment</span>
+                <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mt-2 mb-2">Supply Chain Excellence</h3>
+                <p class="text-[14px] text-[#6e6e73] leading-relaxed">
+                    Efficient inventory planning, product availability and reliable distribution fulfilment.
                 </p>
             </div>
         </div>
@@ -231,7 +239,7 @@ unset($_SESSION['flash_message']);
             <h2 class="font-display text-3xl sm:text-[34px] font-semibold tracking-tight text-[#1d1d1f]">
                 Featured lineup. <span class="text-[#6e6e73] font-normal">Hardware across our Assam channel.</span>
             </h2>
-            <p class="text-[#6e6e73] text-[14px] mt-1">Explore official specifications, request stock alerts, or connect with our Assam specialist team.</p>
+            <p class="text-[#6e6e73] text-[14px] mt-1">Explore official specifications, request consumer offers availability, or connect with our General Trade desk.</p>
         </div>
         <a href="products.php" class="text-[14px] font-medium text-[#0071e3] hover:underline apple-link-arrow shrink-0">
             <span>View &amp; compare all</span>
@@ -270,7 +278,7 @@ unset($_SESSION['flash_message']);
             </div>
 
             <div class="flex items-center gap-2 pt-1">
-                <button onclick="openEnquiryModal('product', '<?= e($p['name']) ?>')" class="btn-tactile flex-1 py-2.5 px-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[12px] font-medium transition cursor-pointer">
+                <button onclick="openEnquiryModal('retail_trade', '<?= e($p['name']) ?>')" class="btn-tactile flex-1 py-2.5 px-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[12px] font-medium transition cursor-pointer">
                     Enquire
                 </button>
                 <button onclick="openEnquiryModal('stock_notify', '<?= e($p['name']) ?>')" class="btn-tactile py-2.5 px-3.5 rounded-full bg-white hover:bg-[#e8e8ed] text-[#1d1d1f] text-[12px] font-medium border border-[#d2d2d7] transition cursor-pointer" title="Notify when configuration is in stock">
@@ -291,7 +299,7 @@ unset($_SESSION['flash_message']);
         <div class="flex items-end justify-between gap-4 mb-8">
             <div>
                 <h2 class="font-display text-3xl sm:text-[34px] font-semibold tracking-tight text-[#1d1d1f]">
-                    Channel ecosystem. <span class="text-[#6e6e73] font-normal">Services, careers &amp; distribution support.</span>
+                    Channel ecosystem. <span class="text-[#6e6e73] font-normal">General Trade execution &amp; enablement.</span>
                 </h2>
             </div>
             <div class="hidden sm:flex items-center gap-2 shrink-0">
@@ -307,34 +315,34 @@ unset($_SESSION['flash_message']);
         </div>
 
         <div id="value-rail" class="flex gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2">
-            <a href="about.php" class="snap-start shrink-0 w-[290px] sm:w-[300px] apple-card bg-white rounded-[26px] p-7 block border border-black/[0.04]">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">Our Story</span>
-                <h3 class="font-display text-xl font-semibold mt-2 mb-2 text-[#1d1d1f]">About GE Tradecom</h3>
-                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Explore our Assam distribution heritage, leadership mission, and meeting &amp; event highlights.</p>
+            <a href="services.php#engagement" class="snap-start shrink-0 w-[290px] sm:w-[300px] apple-card bg-white rounded-[26px] p-7 block border border-black/[0.04]">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">Partner Enablement</span>
+                <h3 class="font-display text-xl font-semibold mt-2 mb-2 text-[#1d1d1f]">Retail Partner Engagement</h3>
+                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Partner communication, business coordination and channel engagement initiatives.</p>
+            </a>
+
+            <a href="services.php#execution" class="snap-start shrink-0 w-[290px] sm:w-[300px] apple-card bg-white rounded-[26px] p-7 block border border-black/[0.04]">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">Field Operations</span>
+                <h3 class="font-display text-xl font-semibold mt-2 mb-2 text-[#1d1d1f]">Sales &amp; Market Execution</h3>
+                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Market coverage, retail productivity, sales planning and field-force coordination.</p>
+            </a>
+
+            <a href="services.php#trade-marketing" class="snap-start shrink-0 w-[290px] sm:w-[300px] apple-card bg-white rounded-[26px] p-7 block border border-black/[0.04]">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">Market Activation</span>
+                <h3 class="font-display text-xl font-semibold mt-2 mb-2 text-[#1d1d1f]">Trade Marketing &amp; Market Development</h3>
+                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Retail visibility, product launches, promotional programmes and in-market activation.</p>
+            </a>
+
+            <a href="about.php#moments" class="snap-start shrink-0 w-[290px] sm:w-[300px] apple-card bg-white rounded-[26px] p-7 block border border-black/[0.04]">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">Event Gallery</span>
+                <h3 class="font-display text-xl font-semibold mt-2 mb-2 text-[#1d1d1f]">Jigar 2026 Highlights</h3>
+                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Moments from Jigar &mdash; Apple Partners Connect 2026 in Sonapur, Assam.</p>
             </a>
 
             <a href="careers.php" class="snap-start shrink-0 w-[290px] sm:w-[300px] apple-card bg-white rounded-[26px] p-7 block border border-black/[0.04]">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">Join Our Team</span>
                 <h3 class="font-display text-xl font-semibold mt-2 mb-2 text-[#1d1d1f]">Careers at GE Tradecom</h3>
                 <p class="text-[13px] text-[#6e6e73] leading-relaxed">Explore openings across Sales, Supply Chain, Customer Support, IT, and Administration.</p>
-            </a>
-
-            <a href="services.php#financing" class="snap-start shrink-0 w-[290px] sm:w-[300px] apple-card bg-white rounded-[26px] p-7 block border border-black/[0.04]">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">Payment Options</span>
-                <h3 class="font-display text-xl font-semibold mt-2 mb-2 text-[#1d1d1f]">Financing &amp; EMI Info</h3>
-                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Approved bank, card, and NBFC instalment programmes available through approved finance partners.</p>
-            </a>
-
-            <a href="services.php#apple-care" class="snap-start shrink-0 w-[290px] sm:w-[300px] apple-card bg-white rounded-[26px] p-7 block border border-black/[0.04]">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">Warranty &amp; Support</span>
-                <h3 class="font-display text-xl font-semibold mt-2 mb-2 text-[#1d1d1f]">Apple Support India</h3>
-                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Hardware repairs and warranty care are handled directly by Apple Support and Apple Authorised Service Providers.</p>
-            </a>
-
-            <a href="business.php" class="snap-start shrink-0 w-[290px] sm:w-[300px] apple-card bg-white rounded-[26px] p-7 block border border-black/[0.04]">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">Enterprise</span>
-                <h3 class="font-display text-xl font-semibold mt-2 mb-2 text-[#1d1d1f]">Small Business Solutions</h3>
-                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Mac &amp; iPad fleet sizing, Apple Business Manager, and MDM deployment support.</p>
             </a>
         </div>
     </div>
@@ -345,19 +353,19 @@ unset($_SESSION['flash_message']);
     <div class="reveal-card ai-ring bg-[#161617] text-white rounded-[32px] p-10 sm:p-14 flex flex-col md:flex-row items-center justify-between gap-8 relative overflow-hidden">
         <div class="absolute -left-16 -top-16 w-64 h-64 rounded-full bg-[#2997ff]/15 blur-3xl pointer-events-none"></div>
         <div class="max-w-xl relative z-10">
-            <span class="text-[11px] font-semibold uppercase tracking-widest text-[#2997ff]">GE Tradecom Pvt Ltd &middot; Concierge</span>
-            <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight mt-1 mb-3">Ready to connect across Assam?</h2>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-[#2997ff]"><?= e(SITE_NAME) ?> &middot; General Trade</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight mt-1 mb-3">Partner with GE Tradecom.</h2>
             <p class="text-[#a1a1a6] text-[15px] leading-relaxed">
-                Whether you are evaluating Apple hardware, requesting bulk business pricing, or planning an institutional rollout, our specialist team routes every enquiry accurately.
+                Connect with our Assam General Trade distribution team for retail trade enquiries, channel partner onboarding, or distribution network coordination.
             </p>
         </div>
         <div class="flex flex-wrap gap-3 relative z-10">
-            <button onclick="openEnquiryModal('specialist', 'Product Specialist Consultation')" class="btn-tactile px-6 py-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[14px] font-medium transition cursor-pointer">
-                Talk to a Specialist
+            <button onclick="openEnquiryModal('channel_partner', 'Become a Channel Partner')" class="btn-tactile px-6 py-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[14px] font-medium transition cursor-pointer">
+                Become a Channel Partner
             </button>
-            <a href="about.php" class="btn-tactile px-6 py-3 rounded-full bg-white text-[#1d1d1f] hover:bg-[#f5f5f7] text-[14px] font-medium transition">
-                About GE Tradecom
-            </a>
+            <button onclick="openEnquiryModal('retail_trade', 'Retail Trade Enquiry')" class="btn-tactile px-6 py-3 rounded-full bg-white text-[#1d1d1f] hover:bg-[#f5f5f7] text-[14px] font-medium transition cursor-pointer">
+                Retail Trade Enquiry
+            </button>
         </div>
     </div>
 </section>

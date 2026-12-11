@@ -46,10 +46,10 @@ unset($_SESSION['flash_message']);
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Authorized Brand Portfolio &middot; GE Tradecom Pvt Ltd</span>
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Authorised Brand Portfolio &middot; <?= e(SITE_NAME) ?></span>
                 <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-[#1d1d1f] mt-1">Products &amp; Distribution</h1>
                 <p class="text-[#6e6e73] text-[15px] sm:text-[17px] mt-2 max-w-2xl">
-                    Direct Apple distribution across iPhone, Mac, iPad, Apple Watch, AirPods, and TV &amp; Home &mdash; compare up to 3 models side by side, request stock alerts, or connect with our B2B desk.
+                    Direct Apple General Trade distribution across iPhone, Mac, iPad, Apple Watch, AirPods, and TV &amp; Home &mdash; compare up to 3 models side by side, check consumer offers availability, or connect with our GT desk.
                 </p>
             </div>
 
@@ -142,7 +142,7 @@ unset($_SESSION['flash_message']);
                 </div>
 
                 <div class="flex items-center gap-2 pt-1">
-                    <button onclick="openEnquiryModal('product', '<?= e($p['name']) ?>')"
+                    <button onclick="openEnquiryModal('retail_trade', '<?= e($p['name']) ?>')"
                             class="btn-tactile flex-1 py-2.5 px-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[12px] font-medium transition cursor-pointer">
                         Enquire
                     </button>

@@ -3,9 +3,9 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-define('SITE_NAME', 'GE Tradecom Pvt Ltd');
+define('SITE_NAME', 'GE Tradecom Pvt. Ltd.');
 define('SITE_SHORT', 'getradeCom');
-define('SITE_TAGLINE', 'Authorised Apple Product Distribution & Channel Network — Assam');
+define('SITE_TAGLINE', 'Apple Authorised General Trade (GT) Distributor — Assam');
 define('OFFICIAL_PHONE', '+91 60020 91639');
 define('OFFICIAL_WHATSAPP', '916002091639');        // Country code + number, no +
 define('OFFICIAL_EMAIL', 'gaurav@getradecom.in');
