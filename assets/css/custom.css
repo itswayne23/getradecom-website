@@ -469,3 +469,53 @@ a.btn-tactile:active {
         padding-right: 3.25rem !important;
     }
 }
+
+/* Interactive Organisation Hierarchy Animations */
+.org-connector-path {
+    stroke-dasharray: 420;
+    stroke-dashoffset: 420;
+    transition: stroke-dashoffset 1.15s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.35s ease, opacity 0.35s ease;
+}
+
+.org-hierarchy-visible .org-connector-path {
+    stroke-dashoffset: 0;
+}
+
+.org-node {
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.org-node:hover {
+    transform: translate3d(0, -4px, 0);
+}
+
+.org-node.is-active {
+    border-color: #0071e3 !important;
+    box-shadow: 0 12px 32px -10px rgba(0, 113, 227, 0.28), 0 0 0 3px rgba(0, 113, 227, 0.14);
+}
+
+@keyframes orgPanelIn {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 12px, 0) scale(0.99);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+.org-panel-enter {
+    animation: orgPanelIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .org-connector-path,
+    .org-node,
+    .org-panel-enter {
+        transition: none !important;
+        animation: none !important;
+        stroke-dashoffset: 0 !important;
+        transform: none !important;
+    }
+}
