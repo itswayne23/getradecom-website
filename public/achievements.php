@@ -3,6 +3,9 @@ require_once __DIR__ . '/../app/config/db.php';
 $page_title = 'Achievements & Recognition';
 $page_description = 'Recognition and moments from GE Tradecom Pvt. Ltd. — Apple Authorised General Trade (GT) Distributor for Assam, including the Jigar 2026 $ Attach Champion honour.';
 require_once __DIR__ . '/../app/includes/header.php';
+// #region agent log
+@file_put_contents(__DIR__ . '/../.cursor/debug-219fae.log', json_encode(['sessionId'=>'219fae','hypothesisId'=>'A','location'=>'public/achievements.php:6','message'=>'jigar include resolution','data'=>['attempt'=>__DIR__.'/includes/jigar-moments.php','attemptExists'=>is_file(__DIR__.'/includes/jigar-moments.php'),'appInclude'=>__DIR__.'/../app/includes/jigar-moments.php','appIncludeExists'=>is_file(__DIR__.'/../app/includes/jigar-moments.php')],'timestamp'=>(int)round(microtime(true)*1000)])."\n", FILE_APPEND);
+// #endregion
 require_once __DIR__ . '/includes/jigar-moments.php';
 
 $awards = [

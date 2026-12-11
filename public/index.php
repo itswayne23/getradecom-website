@@ -7,6 +7,9 @@ require_once __DIR__ . '/../app/includes/header.php';
 // Fetch featured products from MySQL
 $stmt = $pdo->query("SELECT * FROM products WHERE is_featured = 1 AND is_active = 1 ORDER BY FIELD(slug, 'iphone-duo','iphone-18-pro-max','iphone-18-pro','macbook-neo','imac','ipad-pro','apple-watch-ultra-4','airpods-5','apple-homeview'), id ASC LIMIT 9");
 $featured_products = $stmt->fetchAll();
+// #region agent log
+@file_put_contents(__DIR__ . '/../.cursor/debug-219fae.log', json_encode(['sessionId'=>'219fae','hypothesisId'=>'B','location'=>'public/index.php:9','message'=>'featured product order','data'=>['count'=>count($featured_products),'slugs'=>array_map(static fn($p) => $p['slug'], $featured_products)],'timestamp'=>(int)round(microtime(true)*1000)])."\n", FILE_APPEND);
+// #endregion
 
 // Flash message after form submission
 $flash = $_SESSION['flash_message'] ?? null;

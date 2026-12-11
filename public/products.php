@@ -31,6 +31,11 @@ $sql .= " ORDER BY FIELD(category, 'iPhone', 'Mac', 'iPad', 'Watch', 'AirPods', 
 $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 $products = $stmt->fetchAll();
+// #region agent log
+$__cats = [];
+foreach ($products as $__p) { $__cats[$__p['category']] = ($__cats[$__p['category']] ?? 0) + 1; }
+@file_put_contents(__DIR__ . '/../.cursor/debug-219fae.log', json_encode(['sessionId'=>'219fae','hypothesisId'=>'C','location'=>'public/products.php:33','message'=>'catalog category counts','data'=>['selected'=>$selected_category,'total'=>count($products),'byCategory'=>$__cats],'timestamp'=>(int)round(microtime(true)*1000)])."\n", FILE_APPEND);
+// #endregion
 
 $flash = $_SESSION['flash_message'] ?? null;
 unset($_SESSION['flash_message']);
