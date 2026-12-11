@@ -132,53 +132,29 @@ unset($_SESSION['flash_message']);
     </div>
 </section>
 
-<!-- Two-Up Apple Promo Grid (Company Profile + Become a Channel Partner) -->
+<!-- Company Profile Feature Card (White & Blue Gradient) -->
 <section class="max-w-[1200px] mx-auto px-4 sm:px-6 py-12">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- Tile 1: Company Profile (Separated from Jigar 2026 Gallery) -->
-        <div class="reveal-card apple-card rounded-[28px] bg-[#161617] text-white p-9 sm:p-11 flex flex-col justify-between min-h-[320px] relative overflow-hidden">
-            <div class="absolute -right-12 -bottom-12 w-56 h-56 rounded-full bg-[#0071e3]/20 blur-3xl pointer-events-none"></div>
-            <div class="relative z-10">
-                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#2997ff]">Company Profile &middot; <?= e(SITE_NAME) ?></span>
-                <h3 class="font-display text-3xl font-semibold tracking-tight mt-2 mb-2">Apple Authorised GT Distributor</h3>
-                <p class="text-[15px] text-[#a1a1a6] max-w-md leading-relaxed mb-5">
-                    <?= e(SITE_NAME) ?> is an Apple Authorised General Trade (GT) Distributor serving Assam&rsquo;s retail network with structured SKU allocation, supply chain reliability, and market execution.
-                </p>
-                <div class="flex flex-wrap gap-2">
-                    <?php foreach (['Distribution Excellence', 'Retail Network', 'Inventory Management', 'Market Execution', 'Trade Marketing'] as $strength): ?>
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.08] border border-white/10 text-[11px] text-[#f5f5f7]">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#30d158]"></span>
-                        <?= e($strength) ?>
-                    </span>
-                    <?php endforeach; ?>
-                </div>
-            </div>
-            <div class="relative z-10 pt-8 flex flex-wrap gap-3">
-                <a href="about.php" class="btn-tactile px-5 py-2.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[13px] font-medium transition">
-                    Explore Company Profile
-                </a>
+    <div class="reveal-card apple-card rounded-[28px] bg-gradient-to-br from-white via-[#f5f5f7] to-[#eaf2ff] text-[#1d1d1f] p-9 sm:p-11 flex flex-col lg:flex-row lg:items-center justify-between gap-8 border border-black/[0.05] relative overflow-hidden">
+        <div class="absolute -right-10 -bottom-10 w-64 h-64 rounded-full bg-[#0071e3]/12 blur-3xl pointer-events-none"></div>
+        <div class="relative z-10 max-w-2xl">
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Company Profile &middot; <?= e(SITE_NAME) ?></span>
+            <h3 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#1d1d1f] mt-2 mb-3">Apple Authorised GT Distributor</h3>
+            <p class="text-[15px] text-[#6e6e73] leading-relaxed mb-5">
+                <?= e(SITE_NAME) ?> is an Apple Authorised General Trade (GT) Distributor serving Assam&rsquo;s retail network with structured SKU allocation, supply chain reliability, and market execution.
+            </p>
+            <div class="flex flex-wrap gap-2">
+                <?php foreach (['Distribution Excellence', 'Retail Network', 'Inventory Management', 'Market Execution', 'Trade Marketing'] as $strength): ?>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-black/[0.06] text-[11px] font-medium text-[#1d1d1f] shadow-2xs">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#30d158]"></span>
+                    <?= e($strength) ?>
+                </span>
+                <?php endforeach; ?>
             </div>
         </div>
-
-        <!-- Tile 2: Become a Channel Partner -->
-        <div class="reveal-card apple-card rounded-[28px] bg-[#f5f5f7] text-[#1d1d1f] p-9 sm:p-11 flex flex-col justify-between min-h-[320px] border border-black/[0.04] relative overflow-hidden">
-            <div class="absolute -right-10 -bottom-10 w-52 h-52 rounded-full bg-[#0071e3]/10 blur-3xl pointer-events-none"></div>
-            <div class="relative z-10">
-                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Authorised General Trade Network</span>
-                <h3 class="font-display text-3xl font-semibold tracking-tight mt-2 mb-2">Partner with GE Tradecom</h3>
-                <p class="text-[15px] text-[#6e6e73] max-w-md leading-relaxed">
-                    Onboard with GE Tradecom Pvt. Ltd. for Assam General Trade Apple distribution, planned SKU allocation, and retail partner enablement.
-                </p>
-            </div>
-            <div class="relative z-10 pt-8 flex flex-wrap gap-3">
-                <a href="business.php" class="btn-tactile px-5 py-2.5 rounded-full bg-[#1d1d1f] hover:bg-black text-white text-[13px] font-medium transition">
-                    Become a Channel Partner
-                </a>
-                <button type="button" onclick="openEnquiryModal('distribution_network', 'Distribution Network Enquiry')"
-                        class="btn-tactile px-5 py-2.5 rounded-full bg-white hover:bg-[#e8e8ed] text-[#1d1d1f] border border-[#d2d2d7] text-[13px] font-medium transition cursor-pointer">
-                    Distribution Network Enquiry
-                </button>
-            </div>
+        <div class="relative z-10 shrink-0">
+            <a href="about.php" class="btn-tactile inline-flex items-center px-6 py-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[13px] font-medium transition shadow-[0_4px_14px_rgba(0,113,227,0.28)]">
+                Explore Company Profile
+            </a>
         </div>
     </div>
 </section>
