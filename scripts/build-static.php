@@ -1,0 +1,137 @@
+<?php
+/**
+ * Build the static GitHub Pages export into docs/.
+ *
+ * Requirements: local XAMPP MySQL with getradecom_db imported (same as the site).
+ * Run: php scripts/build-static.php
+ *
+ * Every page is rendered by scripts/render.php in a separate PHP process,
+ * links are rewritten to .html, and assets are copied alongside.
+ */
+
+$root   = dirname(__DIR__);
+$docs   = $root . '/docs';
+$php    = PHP_BINARY;
+$render = __DIR__ . '/render.php';
+
+require $root . '/config/db.php';
+
+$slugs = $pdo->query("SELECT slug FROM products WHERE is_active = 1 ORDER BY id")
+    ->fetchAll(PDO::FETCH_COLUMN);
+
+function rrmdir(string $dir): void
+{
+    if (!is_dir($dir)) {
+        return;
+    }
+    $items = new RecursiveIteratorIterator(
+        new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS),
+        RecursiveIteratorIterator::CHILD_FIRST
+    );
+    foreach ($items as $item) {
+        $item->isDir() ? rmdir($item->getPathname()) : unlink($item->getPathname());
+    }
+    rmdir($dir);
+}
+
+function copyDir(string $src, string $dst): void
+{
+    if (!is_dir($src)) {
+        return;
+    }
+    @mkdir($dst, 0777, true);
+    $items = new RecursiveIteratorIterator(
+        new RecursiveDirectoryIterator($src, FilesystemIterator::SKIP_DOTS),
+        RecursiveIteratorIterator::SELF_FIRST
+    );
+    foreach ($items as $item) {
+        $target = $dst . DIRECTORY_SEPARATOR . $items->getSubPathName();
+        if ($item->isDir()) {
+            @mkdir($target, 0777, true);
+        } else {
+            @mkdir(dirname($target), 0777, true);
+            copy($item->getPathname(), $target);
+        }
+    }
+}
+
+echo "Cleaning docs/ ...\n";
+rrmdir($docs);
+mkdir($docs, 0777, true);
+
+echo "Copying assets/ ...\n";
+copyDir($root . '/assets', $docs . '/assets');
+file_put_contents($docs . '/.nojekyll', '');
+
+$routes = [
+    ['index.php', 'index.html', ''],
+    ['about.php', 'about.html', ''],
+    ['products.php', 'products.html', 'category=All'],
+    ['products.php', 'products-iphone.html', 'category=iPhone'],
+    ['products.php', 'products-mac.html', 'category=Mac'],
+    ['products.php', 'products-ipad.html', 'category=iPad'],
+    ['products.php', 'products-watch.html', 'category=Watch'],
+    ['products.php', 'products-airpods.html', 'category=AirPods'],
+    ['products.php', 'products-tv-home.html', 'category=' . rawurlencode('TV & Home')],
+    ['services.php', 'services.html', ''],
+    ['business.php', 'business.html', ''],
+    ['contact.php', 'contact.html', ''],
+    ['careers.php', 'careers.html', ''],
+    ['achievements.php', 'achievements.html', ''],
+];
+
+foreach ($slugs as $slug) {
+    $routes[] = ['product-details.php', 'product-' . $slug . '.html', 'slug=' . rawurlencode($slug)];
+}
+
+$failed = 0;
+foreach ($routes as [$page, $outName, $query]) {
+    $outFile = $docs . '/' . $outName;
+    // Base64 keeps %/&/spaces out of the shell argument on Windows.
+    $encodedQuery = $query === '' ? '' : 'b64:' . base64_encode($query);
+    $command = escapeshellarg($php) . ' '
+        . escapeshellarg($render) . ' '
+        . escapeshellarg($page) . ' '
+        . escapeshellarg($outFile) . ' '
+        . escapeshellarg($encodedQuery) . ' 2>&1';
+
+    $output = [];
+    $code = 0;
+    exec($command, $output, $code);
+
+    if ($code !== 0 || !is_file($outFile)) {
+        $failed++;
+        fwrite(STDERR, "FAILED: {$page} -> {$outName} (exit {$code}) " . implode(' ', $output) . "\n");
+        continue;
+    }
+    echo "built {$outName} (" . filesize($outFile) . " bytes)\n";
+}
+
+// Client-side search fallback for the static product listings.
+$searchScript = <<<'HTML'
+<script>
+(function () {
+    var params = new URLSearchParams(location.search);
+    var q = (params.get('q') || '').trim().toLowerCase();
+    var cat = (params.get('category') || '').trim();
+    if (!q && (!cat || cat === 'All')) return;
+    document.querySelectorAll('article').forEach(function (card) {
+        var badge = card.querySelector('span');
+        var cardCat = badge ? badge.textContent.trim() : '';
+        var matchesQuery = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+        var matchesCategory = !cat || cat === 'All' || cardCat === cat;
+        if (!matchesQuery || !matchesCategory) card.style.display = 'none';
+    });
+})();
+</script>
+</body>
+HTML;
+
+foreach (glob($docs . '/products*.html') as $file) {
+    $html = file_get_contents($file);
+    $html = str_replace('</body>', $searchScript, $html);
+    file_put_contents($file, $html);
+}
+
+echo "\nDone. " . count($routes) . " routes, {$failed} failed. Output: docs/\n";
+exit($failed === 0 ? 0 : 1);
