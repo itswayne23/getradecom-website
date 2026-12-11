@@ -50,10 +50,10 @@ unset($_SESSION['flash_message']);
             </div>
 
             <div class="reveal-card motion-card bg-[#161617] text-white rounded-[28px] p-8">
-                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#2997ff]">Customer Support</span>
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#2997ff]">Channel &amp; Distribution Desk</span>
                 <h3 class="font-display text-lg font-semibold mt-1.5 mb-2">Timely &amp; Effective Assistance</h3>
                 <p class="text-[13px] text-[#a1a1a6] leading-relaxed mb-3">
-                    For customer support, supply chain, and service-related inquiries, reach us at <strong class="text-white"><?= e(OFFICIAL_EMAIL) ?></strong> or <strong class="text-white"><?= e(OFFICIAL_PHONE) ?></strong>.
+                    For retail trade, supply chain, and distribution network enquiries, reach us at <strong class="text-white"><?= e(OFFICIAL_EMAIL) ?></strong> or <strong class="text-white"><?= e(OFFICIAL_PHONE) ?></strong>.
                 </p>
                 <p class="text-[12px] text-[#30d158] font-medium">
                     We aim to respond to all inquiries within 24 hours.
@@ -114,7 +114,7 @@ unset($_SESSION['flash_message']);
 
                 <label class="flex items-start gap-2.5 text-[12px] text-[#6e6e73]">
                     <input type="checkbox" name="consent" required class="mt-0.5 accent-[#0071e3]">
-                    <span>I consent to GE Tradecom Pvt Ltd or an authorised channel partner contacting me regarding my enquiry.</span>
+                    <span>I consent to <?= e(SITE_NAME) ?> or an authorised channel partner contacting me regarding my enquiry.</span>
                 </label>
 
                 <button type="submit" class="btn-tactile px-8 py-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-sm font-medium transition cursor-pointer">

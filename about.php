@@ -267,10 +267,10 @@ $moments = [
                 <div>
                     <span class="text-[11px] font-semibold uppercase tracking-widest text-[#2997ff]">Our Mission</span>
                     <h3 class="font-display text-2xl font-semibold tracking-tight mt-1.5 mb-2">
-                        Empowering businesses &amp; consumers.
+                        Empowering Assam&rsquo;s General Trade network.
                     </h3>
                     <p class="text-[14px] text-[#a1a1a6] leading-relaxed">
-                        At GE Tradecom, our mission is to empower businesses and consumers by delivering superior Apple products that drive growth and enhance digital experiences, facilitating smooth and successful transactions for all our clients.
+                        At GE Tradecom Pvt. Ltd., our mission is to empower Assam&rsquo;s retail partners by delivering Apple products with structured inventory planning, reliable availability, and disciplined channel execution.
                     </p>
                 </div>
                 <div class="pt-5 border-t border-white/10">
@@ -279,7 +279,7 @@ $moments = [
                         Foremost choice for Apple distribution.
                     </h3>
                     <p class="text-[14px] text-[#a1a1a6] leading-relaxed">
-                        Our vision is to become the foremost choice for Apple product distribution worldwide &mdash; leading the industry with innovative approaches, unparalleled customer service, and a steadfast commitment to quality and integrity.
+                        Our vision is to set the benchmark for Apple General Trade distribution in Assam &mdash; leading with operational excellence, partner engagement, and a steadfast commitment to quality and integrity.
                     </p>
                 </div>
             </div>
@@ -437,10 +437,10 @@ $moments = [
                 </p>
             </div>
             <div class="reveal-card motion-card bg-[#f5f5f7] border border-black/[0.04] rounded-[26px] p-7">
-                <div class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3] mb-2">03 / After-Sales</div>
-                <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mb-2">Customer Support</h3>
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3] mb-2">03 / Channel Enablement</div>
+                <h3 class="font-display text-xl font-semibold text-[#1d1d1f] mb-2">Trade Marketing &amp; Partner Engagement</h3>
                 <p class="text-[13px] text-[#6e6e73] leading-relaxed">
-                    Dedicated support to help our clients with product selection, technical issues, and authorised after-sales services.
+                    Partner communication, launch readiness, retail visibility, and in-market activation across Assam&rsquo;s General Trade network.
                 </p>
             </div>
         </div>
@@ -563,8 +563,8 @@ $moments = [
                     <p class="text-[13px] text-[#6e6e73] leading-relaxed">Our extensive experience in Apple product distribution equips us with the knowledge and skills to manage all aspects efficiently.</p>
                 </div>
                 <div class="bg-white rounded-2xl p-5 border border-black/[0.04]">
-                    <h4 class="font-semibold text-[15px] text-[#1d1d1f] mb-1">Global Network</h4>
-                    <p class="text-[13px] text-[#6e6e73] leading-relaxed">With a vast network of partners and suppliers, we offer unparalleled reach and distribution capabilities.</p>
+                    <h4 class="font-semibold text-[15px] text-[#1d1d1f] mb-1">Assam Retail Network</h4>
+                    <p class="text-[13px] text-[#6e6e73] leading-relaxed">With an extensive network of authorised retail partners across Assam&rsquo;s key cities and towns, we deliver reliable General Trade reach and channel coverage.</p>
                 </div>
                 <div class="bg-white rounded-2xl p-5 border border-black/[0.04]">
                     <h4 class="font-semibold text-[15px] text-[#1d1d1f] mb-1">Customer-Centric Focus</h4>
@@ -767,7 +767,7 @@ const ORG_NODES = {
     'div-ops': {
         badge: '05 / Corporate Support Division',
         title: 'IT, Finance & Administration',
-        summary: 'Supports enterprise systems, commercial billing, regulatory governance, and human resources across GE Tradecom Pvt. Ltd.',
+        summary: 'Supports internal business systems, commercial billing, regulatory governance, and human resources across GE Tradecom Pvt. Ltd.',
         ctaLabel: 'Careers at GE Tradecom',
         ctaHref: 'careers.php',
         members: [

@@ -18,9 +18,9 @@ $departments = [
     ],
     [
         'num'   => '03',
-        'title' => 'Customer Support',
-        'desc'  => 'Our customer support team plays a crucial role in maintaining customer satisfaction across product selection, technical assistance, and after-sales care.',
-        'roles' => ['Customer Service Representatives', 'Technical Support Specialists', 'After-Sales Support Coordinators'],
+        'title' => 'Channel Partner Coordination',
+        'desc'  => 'Our channel coordination team supports Assam’s retail partners across order management, SKU allocation updates, and partner onboarding.',
+        'roles' => ['Channel Coordinators', 'Partner Desk Executives', 'Order Fulfilment Specialists'],
     ],
     [
         'num'   => '04',
@@ -197,7 +197,7 @@ $departments = [
                             class="w-full px-4 py-2.5 rounded-xl border border-[#d2d2d7] text-sm bg-white focus:outline-none focus:border-[#0071e3]">
                         <option value="Career — Sales and Marketing">Sales and Marketing</option>
                         <option value="Career — Supply Chain and Logistics">Supply Chain and Logistics</option>
-                        <option value="Career — Customer Support">Customer Support</option>
+                        <option value="Career — Channel Partner Coordination">Channel Partner Coordination</option>
                         <option value="Career — IT and Technical Services">IT and Technical Services</option>
                         <option value="Career — Administrative and Finance">Administrative and Finance</option>
                     </select>

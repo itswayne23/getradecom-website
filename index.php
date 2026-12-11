@@ -342,7 +342,7 @@ unset($_SESSION['flash_message']);
             <a href="careers.php" class="snap-start shrink-0 w-[290px] sm:w-[300px] apple-card bg-white rounded-[26px] p-7 block border border-black/[0.04]">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">Join Our Team</span>
                 <h3 class="font-display text-xl font-semibold mt-2 mb-2 text-[#1d1d1f]">Careers at GE Tradecom</h3>
-                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Explore openings across Sales, Supply Chain, Customer Support, IT, and Administration.</p>
+                <p class="text-[13px] text-[#6e6e73] leading-relaxed">Explore openings across Sales, Supply Chain, Partner Coordination, IT, and Administration.</p>
             </a>
         </div>
     </div>
