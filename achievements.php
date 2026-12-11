@@ -176,9 +176,8 @@ $awards = [
                      class="w-full h-full object-cover <?= e($award['pos']) ?> transition-transform duration-700 hover:scale-105">
             </div>
             <div class="p-6 flex-1 flex flex-col">
-                <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="mb-2">
                     <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]"><?= e($award['badge']) ?></span>
-                    <span class="text-[11px] text-[#86868b]"><?= e($award['date']) ?></span>
                 </div>
                 <h3 class="font-display text-lg font-semibold text-[#1d1d1f] mb-2"><?= e($award['title']) ?></h3>
                 <p class="text-[13px] text-[#6e6e73] leading-relaxed"><?= e($award['caption']) ?></p>
