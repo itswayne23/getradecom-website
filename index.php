@@ -357,20 +357,20 @@ unset($_SESSION['flash_message']);
 
 <!-- Talk to a Specialist Banner -->
 <section class="max-w-[1200px] mx-auto px-4 sm:px-6 pt-16">
-    <div class="reveal-card ai-ring bg-[#161617] text-white rounded-[32px] p-10 sm:p-14 flex flex-col md:flex-row items-center justify-between gap-8 relative overflow-hidden">
-        <div class="absolute -left-16 -top-16 w-64 h-64 rounded-full bg-[#2997ff]/15 blur-3xl pointer-events-none"></div>
+    <div class="reveal-card apple-card bg-gradient-to-br from-white via-[#f5f5f7] to-[#eaf2ff] text-[#1d1d1f] border border-black/[0.05] rounded-[32px] p-10 sm:p-14 flex flex-col md:flex-row items-center justify-between gap-8 relative overflow-hidden">
+        <div class="absolute -right-12 -bottom-12 w-64 h-64 rounded-full bg-[#0071e3]/12 blur-3xl pointer-events-none"></div>
         <div class="max-w-xl relative z-10">
-            <span class="text-[11px] font-semibold uppercase tracking-widest text-[#2997ff]"><?= e(SITE_NAME) ?> &middot; General Trade</span>
-            <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight mt-1 mb-3">Partner with GE Tradecom.</h2>
-            <p class="text-[#a1a1a6] text-[15px] leading-relaxed">
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]"><?= e(SITE_NAME) ?> &middot; General Trade</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#1d1d1f] mt-1 mb-3">Partner with GE Tradecom.</h2>
+            <p class="text-[#6e6e73] text-[15px] leading-relaxed">
                 Connect with our Assam General Trade distribution team for retail trade enquiries, channel partner onboarding, or distribution network coordination.
             </p>
         </div>
         <div class="flex flex-wrap gap-3 relative z-10">
-            <button onclick="openEnquiryModal('channel_partner', 'Become a Channel Partner')" class="btn-tactile px-6 py-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[14px] font-medium transition cursor-pointer">
+            <button onclick="openEnquiryModal('channel_partner', 'Become a Channel Partner')" class="btn-tactile px-6 py-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[14px] font-medium transition shadow-[0_4px_14px_rgba(0,113,227,0.28)] cursor-pointer">
                 Become a Channel Partner
             </button>
-            <button onclick="openEnquiryModal('retail_trade', 'Retail Trade Enquiry')" class="btn-tactile px-6 py-3 rounded-full bg-white text-[#1d1d1f] hover:bg-[#f5f5f7] text-[14px] font-medium transition cursor-pointer">
+            <button onclick="openEnquiryModal('retail_trade', 'Retail Trade Enquiry')" class="btn-tactile px-6 py-3 rounded-full bg-white text-[#1d1d1f] hover:bg-[#e8e8ed] border border-[#d2d2d7] text-[14px] font-medium transition cursor-pointer">
                 Retail Trade Enquiry
             </button>
         </div>
