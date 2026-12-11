@@ -6,7 +6,7 @@
     <title>Channel Partners — Apple General Trade Network | GE Tradecom Pvt. Ltd.</title>
     <link rel="icon" type="image/png" href="assets/images/getradecom-logo.png">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="assets/css/custom.css?v=1796969370">
+    <link rel="stylesheet" href="assets/css/custom.css?v=1796970892">
 </head>
 <body class="bg-white text-[#1d1d1f] flex flex-col min-h-screen selection:bg-[#0071e3]/15 selection:text-[#0071e3]">
 
@@ -181,7 +181,7 @@
         </p>
 
         <form action="api/submit-enquiry.php" method="POST" class="space-y-5">
-            <input type="hidden" name="csrf_token" value="1c310b7e9c510743366400c286438d962725c0d4f3bb31d46bce50340fabf0cf">            <input type="hidden" name="action" value="enquiry">
+            <input type="hidden" name="csrf_token" value="e55268508004ee01c5b028231706ab55b6a17e7788310be2d8ed2b64d5b3b37e">            <input type="hidden" name="action" value="enquiry">
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -302,7 +302,7 @@
                 <h4 class="font-semibold text-[#1d1d1f] mb-3 tracking-tight">Launch &amp; Product Updates</h4>
                 <p class="mb-3 text-[11px] leading-relaxed">Opt in for new Apple product launches and GE Tradecom updates.</p>
                 <form action="api/submit-enquiry.php" method="POST" class="space-y-2.5">
-                    <input type="hidden" name="csrf_token" value="1c310b7e9c510743366400c286438d962725c0d4f3bb31d46bce50340fabf0cf">                    <input type="hidden" name="action" value="subscribe">
+                    <input type="hidden" name="csrf_token" value="e55268508004ee01c5b028231706ab55b6a17e7788310be2d8ed2b64d5b3b37e">                    <input type="hidden" name="action" value="subscribe">
                     <input type="email" name="email" required placeholder="name@example.com"
                            class="w-full px-3.5 py-2 rounded-xl border border-[#d2d2d7] bg-white text-[#1d1d1f] text-[12px] focus:outline-none focus:border-[#0071e3]">
                     <label class="flex items-start gap-2 text-[11px] leading-snug">
@@ -335,15 +335,60 @@
     </div>
 </footer>
 
-<!-- Floating WhatsApp Quick Concierge -->
-<a href="https://wa.me/916002091639?text=Hello%20GE%20Tradecom%20Assam%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener"
-   class="fixed bottom-5 right-5 z-40 group flex items-center gap-2.5 bg-white/95 hover:bg-white backdrop-blur-xl text-[#1d1d1f] pl-1.5 pr-2 sm:pr-4 py-1.5 rounded-full shadow-[0_8px_28px_rgba(0,0,0,0.12)] hover:shadow-[0_12px_34px_rgba(0,0,0,0.16)] border border-black/[0.08] transition-all duration-300 hover:-translate-y-0.5"
-   aria-label="Chat on WhatsApp" title="Chat with GE Tradecom on WhatsApp">
-    <span class="w-8 h-8 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform duration-300">
+<!-- Side-Tucked Vertical Social & WhatsApp Dock -->
+<aside id="social-side-dock" aria-label="Social Media and WhatsApp Quick Links"
+       class="fixed right-0 top-1/2 -translate-y-1/2 z-40 flex flex-col gap-1.5 bg-white/95 backdrop-blur-xl p-1.5 rounded-l-2xl border border-r-0 border-black/[0.08] shadow-[0_8px_28px_rgba(0,0,0,0.12)] transition-all duration-300 opacity-0 translate-x-full pointer-events-none">
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/company/ge-tradecom-pvt-ltd" target="_blank" rel="noopener"
+       aria-label="Follow GE Tradecom on LinkedIn" title="LinkedIn"
+       class="group relative w-8 h-8 rounded-xl bg-[#0A66C2] text-white flex items-center justify-center shadow-sm hover:scale-105 transition-transform duration-200">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        <span class="hidden sm:block pointer-events-none opacity-0 group-hover:opacity-100 translate-x-1 group-hover:translate-x-0 transition-all duration-200 absolute right-full mr-2.5 top-1/2 -translate-y-1/2 whitespace-nowrap px-2.5 py-1 rounded-lg bg-[#1d1d1f] text-white text-[11px] font-medium shadow-md">LinkedIn</span>
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/getradecom/?hl=en" target="_blank" rel="noopener"
+       aria-label="Follow GE Tradecom on Instagram" title="Instagram"
+       class="group relative w-8 h-8 rounded-xl bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white flex items-center justify-center shadow-sm hover:scale-105 transition-transform duration-200">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+        <span class="hidden sm:block pointer-events-none opacity-0 group-hover:opacity-100 translate-x-1 group-hover:translate-x-0 transition-all duration-200 absolute right-full mr-2.5 top-1/2 -translate-y-1/2 whitespace-nowrap px-2.5 py-1 rounded-lg bg-[#1d1d1f] text-white text-[11px] font-medium shadow-md">Instagram</span>
+    </a>
+
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/getradecom/" target="_blank" rel="noopener"
+       aria-label="Follow GE Tradecom on Facebook" title="Facebook"
+       class="group relative w-8 h-8 rounded-xl bg-[#1877F2] text-white flex items-center justify-center shadow-sm hover:scale-105 transition-transform duration-200">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z"/></svg>
+        <span class="hidden sm:block pointer-events-none opacity-0 group-hover:opacity-100 translate-x-1 group-hover:translate-x-0 transition-all duration-200 absolute right-full mr-2.5 top-1/2 -translate-y-1/2 whitespace-nowrap px-2.5 py-1 rounded-lg bg-[#1d1d1f] text-white text-[11px] font-medium shadow-md">Facebook</span>
+    </a>
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/916002091639?text=Hello%20GE%20Tradecom%20Assam%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener"
+       aria-label="Chat on WhatsApp" title="Chat on WhatsApp"
+       class="group relative w-8 h-8 rounded-xl bg-[#25D366] text-white flex items-center justify-center shadow-sm hover:scale-105 transition-transform duration-200">
         <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-    </span>
-    <span class="hidden sm:inline text-[13px] font-medium tracking-tight">Chat on WhatsApp</span>
-</a>
+        <span class="hidden sm:block pointer-events-none opacity-0 group-hover:opacity-100 translate-x-1 group-hover:translate-x-0 transition-all duration-200 absolute right-full mr-2.5 top-1/2 -translate-y-1/2 whitespace-nowrap px-2.5 py-1 rounded-lg bg-[#1d1d1f] text-white text-[11px] font-medium shadow-md">Chat on WhatsApp</span>
+    </a>
+</aside>
+
+<script>
+(function() {
+    const dock = document.getElementById('social-side-dock');
+    if (!dock) return;
+    const triggerEl = document.getElementById('iphone-duo-showcase');
+    function syncSocialDock() {
+        const shouldShow = !triggerEl || triggerEl.getBoundingClientRect().bottom <= 80;
+        dock.classList.toggle('opacity-100', shouldShow);
+        dock.classList.toggle('translate-x-0', shouldShow);
+        dock.classList.toggle('opacity-0', !shouldShow);
+        dock.classList.toggle('translate-x-full', !shouldShow);
+        dock.classList.toggle('pointer-events-none', !shouldShow);
+    }
+    window.addEventListener('scroll', syncSocialDock, { passive: true });
+    window.addEventListener('resize', syncSocialDock);
+    syncSocialDock();
+})();
+</script>
 
 <!-- Spotlight Quick Search Modal (Spring Animated) -->
 <div id="spotlight-modal" class="apple-modal-overlay fixed inset-0 z-50 hidden bg-black/40 flex items-start justify-center pt-20 px-4">
@@ -397,7 +442,7 @@
         <p id="modal-subtitle" class="text-[13px] text-[#6e6e73] mb-6">We will route your request directly to our Assam specialist team in Guwahati.</p>
 
         <form action="api/submit-enquiry.php" method="POST" class="space-y-4">
-            <input type="hidden" name="csrf_token" value="1c310b7e9c510743366400c286438d962725c0d4f3bb31d46bce50340fabf0cf">            <input type="hidden" name="action" value="enquiry">
+            <input type="hidden" name="csrf_token" value="e55268508004ee01c5b028231706ab55b6a17e7788310be2d8ed2b64d5b3b37e">            <input type="hidden" name="action" value="enquiry">
             <input type="hidden" name="enquiry_type" id="modal-enquiry-type" value="specialist">
             <input type="hidden" name="product_interest" id="modal-product-interest" value="">
             <input type="hidden" name="workshop_id" id="modal-workshop-id" value="">
@@ -918,7 +963,7 @@ document.querySelectorAll('[data-tilt-stage]').forEach(stage => {
 });
 </script>
 
-<script src="assets/js/site-data.js?v=1796969374"></script>
-<script src="assets/js/gh-pages-runtime.js?v=1796969374"></script>
+<script src="assets/js/site-data.js?v=1796970896"></script>
+<script src="assets/js/gh-pages-runtime.js?v=1796970896"></script>
 </body>
 </html>
