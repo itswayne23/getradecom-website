@@ -6,7 +6,7 @@
     <title>Corporate Portfolio — Apple Distribution &amp; Assam Channel Network | GE Tradecom Pvt. Ltd.</title>
     <link rel="icon" type="image/png" href="assets/images/getradecom-logo.png">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="assets/css/custom.css?v=1796971728">
+    <link rel="stylesheet" href="assets/css/custom.css?v=1796973072">
 </head>
 <body class="bg-white text-[#1d1d1f] flex flex-col min-h-screen selection:bg-[#0071e3]/15 selection:text-[#0071e3]">
 
@@ -668,7 +668,7 @@
             </div>
         </div>
 
-        <div id="value-rail" class="flex gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2">
+        <div id="value-rail" class="flex gap-5 overflow-x-auto no-scrollbar pb-2">
             <a href="services.html#engagement" class="snap-start shrink-0 w-[290px] sm:w-[300px] apple-card bg-white rounded-[26px] p-7 block border border-black/[0.04]">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">Partner Enablement</span>
                 <h3 class="font-display text-xl font-semibold mt-2 mb-2 text-[#1d1d1f]">Retail Partner Engagement</h3>
@@ -725,10 +725,80 @@
 </section>
 
 <script>
-function scrollValueRail(delta) {
-    document.getElementById('value-rail')?.scrollBy({ left: delta, behavior: 'smooth' });
-}
+(function() {
+    const rail = document.getElementById('value-rail');
+    if (!rail) return;
 
+    const originals = Array.from(rail.children);
+    if (originals.length === 0) return;
+
+    // Duplicate cards once for seamless endless looping
+    originals.forEach((card) => {
+        const clone = card.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        clone.setAttribute('tabindex', '-1');
+        rail.appendChild(clone);
+    });
+
+    function getLoopWidth() {
+        const firstClone = rail.children[originals.length];
+        if (!firstClone) return rail.scrollWidth / 2;
+        return firstClone.offsetLeft - rail.children[0].offsetLeft;
+    }
+
+    let isPaused = false;
+    let pauseTimer = null;
+    let lastTs = null;
+    const speedPxPerSec = 42;
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function pauseTemporarily(ms) {
+        isPaused = true;
+        clearTimeout(pauseTimer);
+        pauseTimer = setTimeout(() => {
+            isPaused = false;
+            lastTs = null;
+        }, ms);
+    }
+
+    window.scrollValueRail = function(delta) {
+        const loopWidth = getLoopWidth();
+        if (loopWidth > 0) {
+            if (delta < 0 && rail.scrollLeft + delta < 0) {
+                rail.scrollLeft += loopWidth;
+            } else if (delta > 0 && rail.scrollLeft + delta >= loopWidth) {
+                rail.scrollLeft -= loopWidth;
+            }
+        }
+        pauseTemporarily(1600);
+        rail.scrollBy({ left: delta, behavior: 'smooth' });
+    };
+
+    rail.addEventListener('mouseenter', () => { isPaused = true; });
+    rail.addEventListener('mouseleave', () => { isPaused = false; lastTs = null; });
+    rail.addEventListener('focusin', () => { isPaused = true; });
+    rail.addEventListener('focusout', () => { isPaused = false; lastTs = null; });
+    rail.addEventListener('pointerdown', () => pauseTemporarily(2000), { passive: true });
+    rail.addEventListener('touchstart', () => pauseTemporarily(2000), { passive: true });
+
+    if (!reducedMotion) {
+        function tick(ts) {
+            if (lastTs !== null && !isPaused) {
+                const dt = Math.min(ts - lastTs, 64) / 1000;
+                const loopWidth = getLoopWidth();
+                if (loopWidth > 0) {
+                    rail.scrollLeft += speedPxPerSec * dt;
+                    if (rail.scrollLeft >= loopWidth) {
+                        rail.scrollLeft -= loopWidth;
+                    }
+                }
+            }
+            lastTs = ts;
+            requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+    }
+})();
 </script>
 
 </main>
@@ -781,7 +851,7 @@ function scrollValueRail(delta) {
                 <h4 class="font-semibold text-[#1d1d1f] mb-3 tracking-tight">Launch &amp; Product Updates</h4>
                 <p class="mb-3 text-[11px] leading-relaxed">Opt in for new Apple product launches and GE Tradecom updates.</p>
                 <form action="api/submit-enquiry.php" method="POST" class="space-y-2.5">
-                    <input type="hidden" name="csrf_token" value="1fc4ede6f57aa422af3d3b14da17efe62d2598a6701a7138c9dc3afa164e50f0">                    <input type="hidden" name="action" value="subscribe">
+                    <input type="hidden" name="csrf_token" value="9d8b1dc7988133215fc8b7a79de01baf0456869fd4cc2b50990517ae19600739">                    <input type="hidden" name="action" value="subscribe">
                     <input type="email" name="email" required placeholder="name@example.com"
                            class="w-full px-3.5 py-2 rounded-xl border border-[#d2d2d7] bg-white text-[#1d1d1f] text-[12px] focus:outline-none focus:border-[#0071e3]">
                     <label class="flex items-start gap-2 text-[11px] leading-snug">
@@ -921,7 +991,7 @@ function scrollValueRail(delta) {
         <p id="modal-subtitle" class="text-[13px] text-[#6e6e73] mb-6">We will route your request directly to our Assam specialist team in Guwahati.</p>
 
         <form action="api/submit-enquiry.php" method="POST" class="space-y-4">
-            <input type="hidden" name="csrf_token" value="1fc4ede6f57aa422af3d3b14da17efe62d2598a6701a7138c9dc3afa164e50f0">            <input type="hidden" name="action" value="enquiry">
+            <input type="hidden" name="csrf_token" value="9d8b1dc7988133215fc8b7a79de01baf0456869fd4cc2b50990517ae19600739">            <input type="hidden" name="action" value="enquiry">
             <input type="hidden" name="enquiry_type" id="modal-enquiry-type" value="specialist">
             <input type="hidden" name="product_interest" id="modal-product-interest" value="">
             <input type="hidden" name="workshop_id" id="modal-workshop-id" value="">
@@ -1442,7 +1512,7 @@ document.querySelectorAll('[data-tilt-stage]').forEach(stage => {
 });
 </script>
 
-<script src="assets/js/site-data.js?v=1796971729"></script>
-<script src="assets/js/gh-pages-runtime.js?v=1796971729"></script>
+<script src="assets/js/site-data.js?v=1796973073"></script>
+<script src="assets/js/gh-pages-runtime.js?v=1796973073"></script>
 </body>
 </html>
