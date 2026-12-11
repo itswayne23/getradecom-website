@@ -452,3 +452,20 @@ a.btn-tactile:active {
         opacity: 1 !important;
     }
 }
+
+/* Reserve right-edge clearance for #social-side-dock on viewports where containers approach the edge */
+@media (max-width: 1380px) {
+    main > section[class*="max-w-"],
+    main > section > div[class*="max-w-"],
+    footer > div[class*="max-w-"] {
+        padding-right: 4rem !important;
+    }
+}
+
+@media (max-width: 639px) {
+    main > section[class*="max-w-"],
+    main > section > div[class*="max-w-"],
+    footer > div[class*="max-w-"] {
+        padding-right: 3.25rem !important;
+    }
+}
