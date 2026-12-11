@@ -314,7 +314,7 @@ unset($_SESSION['flash_message']);
             </div>
         </div>
 
-        <div id="value-rail" class="flex gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2">
+        <div id="value-rail" class="flex gap-5 overflow-x-auto no-scrollbar pb-2">
             <a href="services.php#engagement" class="snap-start shrink-0 w-[290px] sm:w-[300px] apple-card bg-white rounded-[26px] p-7 block border border-black/[0.04]">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">Partner Enablement</span>
                 <h3 class="font-display text-xl font-semibold mt-2 mb-2 text-[#1d1d1f]">Retail Partner Engagement</h3>
@@ -371,10 +371,80 @@ unset($_SESSION['flash_message']);
 </section>
 
 <script>
-function scrollValueRail(delta) {
-    document.getElementById('value-rail')?.scrollBy({ left: delta, behavior: 'smooth' });
-}
+(function() {
+    const rail = document.getElementById('value-rail');
+    if (!rail) return;
 
+    const originals = Array.from(rail.children);
+    if (originals.length === 0) return;
+
+    // Duplicate cards once for seamless endless looping
+    originals.forEach((card) => {
+        const clone = card.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        clone.setAttribute('tabindex', '-1');
+        rail.appendChild(clone);
+    });
+
+    function getLoopWidth() {
+        const firstClone = rail.children[originals.length];
+        if (!firstClone) return rail.scrollWidth / 2;
+        return firstClone.offsetLeft - rail.children[0].offsetLeft;
+    }
+
+    let isPaused = false;
+    let pauseTimer = null;
+    let lastTs = null;
+    const speedPxPerSec = 42;
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function pauseTemporarily(ms) {
+        isPaused = true;
+        clearTimeout(pauseTimer);
+        pauseTimer = setTimeout(() => {
+            isPaused = false;
+            lastTs = null;
+        }, ms);
+    }
+
+    window.scrollValueRail = function(delta) {
+        const loopWidth = getLoopWidth();
+        if (loopWidth > 0) {
+            if (delta < 0 && rail.scrollLeft + delta < 0) {
+                rail.scrollLeft += loopWidth;
+            } else if (delta > 0 && rail.scrollLeft + delta >= loopWidth) {
+                rail.scrollLeft -= loopWidth;
+            }
+        }
+        pauseTemporarily(1600);
+        rail.scrollBy({ left: delta, behavior: 'smooth' });
+    };
+
+    rail.addEventListener('mouseenter', () => { isPaused = true; });
+    rail.addEventListener('mouseleave', () => { isPaused = false; lastTs = null; });
+    rail.addEventListener('focusin', () => { isPaused = true; });
+    rail.addEventListener('focusout', () => { isPaused = false; lastTs = null; });
+    rail.addEventListener('pointerdown', () => pauseTemporarily(2000), { passive: true });
+    rail.addEventListener('touchstart', () => pauseTemporarily(2000), { passive: true });
+
+    if (!reducedMotion) {
+        function tick(ts) {
+            if (lastTs !== null && !isPaused) {
+                const dt = Math.min(ts - lastTs, 64) / 1000;
+                const loopWidth = getLoopWidth();
+                if (loopWidth > 0) {
+                    rail.scrollLeft += speedPxPerSec * dt;
+                    if (rail.scrollLeft >= loopWidth) {
+                        rail.scrollLeft -= loopWidth;
+                    }
+                }
+            }
+            lastTs = ts;
+            requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+    }
+})();
 </script>
 
 <?php require_once 'includes/footer.php'; ?>
