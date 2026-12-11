@@ -9,17 +9,19 @@
  * then rewrites .php links to their static .html equivalents.
  */
 
-$root = dirname(__DIR__);
-$page = $argv[1] ?? '';
-$out  = $argv[2] ?? '';
-$query = $argv[3] ?? '';
+$root   = dirname(__DIR__);
+$public = $root . '/public';
+$page   = $argv[1] ?? '';
+$out    = $argv[2] ?? '';
+$query  = $argv[3] ?? '';
 
 if ($page === '' || $out === '') {
     fwrite(STDERR, "Usage: php render.php <page.php> <out.html> [query]\n");
     exit(2);
 }
 
-chdir($root);
+putenv('STATIC_BUILD=1');
+chdir($public);
 
 $_GET = [];
 if ($query !== '') {
@@ -35,14 +37,14 @@ if ($query !== '') {
     }
 }
 
-$_SERVER['PHP_SELF'] = $page;
+$_SERVER['PHP_SELF'] = '/' . $page;
 $_SERVER['SCRIPT_NAME'] = '/' . $page;
 $_SERVER['REQUEST_METHOD'] = 'GET';
 $_SERVER['HTTP_HOST'] = 'localhost';
 $_SERVER['SERVER_NAME'] = 'localhost';
 $_SERVER['SERVER_PORT'] = '80';
 $_SERVER['REQUEST_URI'] = '/' . $page . ($query !== '' ? '?' . $query : '');
-$_SERVER['DOCUMENT_ROOT'] = $root;
+$_SERVER['DOCUMENT_ROOT'] = $public;
 $_SERVER['HTTPS'] = '';
 
 ini_set('display_errors', '0');
@@ -51,7 +53,7 @@ error_reporting(E_ALL);
 
 ob_start();
 try {
-    require $root . '/' . $page;
+    require $public . '/' . $page;
 } catch (Throwable $e) {
     ob_end_clean();
     fwrite(STDERR, "Render failed for {$page}: " . $e->getMessage() . "\n");

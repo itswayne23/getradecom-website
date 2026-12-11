@@ -4,6 +4,12 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Environment & logs
+# Environment & secrets (NEVER commit real .env files)
 .env
+.env.*
+!.env.example
 *.log
+
+# Dependencies & generated static build
+node_modules/
+docs/

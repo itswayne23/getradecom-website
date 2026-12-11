@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@source "../../public/**/*.php";
+@source "../../app/**/*.php";
+@import "./custom.css";

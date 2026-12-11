@@ -1,23 +1,24 @@
 <?php
 /**
- * Build the static GitHub Pages export into docs/.
+ * Build the static export into docs/ AND generate public/robots.txt & public/sitemap.xml.
  *
- * Requirements: local XAMPP MySQL with getradecom_db imported (same as the site).
+ * Uses data/products.json as the build source of truth (no MySQL required in CI).
  * Run: php scripts/build-static.php
- *
- * Every page is rendered by scripts/render.php in a separate PHP process,
- * links are rewritten to .html, and assets are copied alongside.
  */
 
 $root   = dirname(__DIR__);
+$public = $root . '/public';
 $docs   = $root . '/docs';
 $php    = PHP_BINARY;
 $render = __DIR__ . '/render.php';
 
-require $root . '/config/db.php';
-
-$slugs = $pdo->query("SELECT slug FROM products WHERE is_active = 1 ORDER BY id")
-    ->fetchAll(PDO::FETCH_COLUMN);
+$productsJson = $root . '/data/products.json';
+if (!is_file($productsJson)) {
+    fwrite(STDERR, "Missing data/products.json\n");
+    exit(1);
+}
+$products = json_decode(file_get_contents($productsJson), true) ?: [];
+$slugs = array_values(array_filter(array_map(static fn($p) => $p['slug'] ?? '', $products)));
 
 function rrmdir(string $dir): void
 {
@@ -59,8 +60,8 @@ echo "Cleaning docs/ ...\n";
 rrmdir($docs);
 mkdir($docs, 0777, true);
 
-echo "Copying assets/ ...\n";
-copyDir($root . '/assets', $docs . '/assets');
+echo "Copying public/assets/ -> docs/assets/ ...\n";
+copyDir($public . '/assets', $docs . '/assets');
 file_put_contents($docs . '/.nojekyll', '');
 
 $routes = [
@@ -77,7 +78,6 @@ $routes = [
     ['business.php', 'business.html', ''],
     ['contact.php', 'contact.html', ''],
     ['careers.php', 'careers.html', ''],
-    ['achievements.php', 'achievements.html', ''],
 ];
 
 foreach ($slugs as $slug) {
@@ -87,7 +87,6 @@ foreach ($slugs as $slug) {
 $failed = 0;
 foreach ($routes as [$page, $outName, $query]) {
     $outFile = $docs . '/' . $outName;
-    // Base64 keeps %/&/spaces out of the shell argument on Windows.
     $encodedQuery = $query === '' ? '' : 'b64:' . base64_encode($query);
     $command = escapeshellarg($php) . ' '
         . escapeshellarg($render) . ' '
@@ -107,7 +106,7 @@ foreach ($routes as [$page, $outName, $query]) {
     echo "built {$outName} (" . filesize($outFile) . " bytes)\n";
 }
 
-// Client-side search fallback for the static product listings.
+// Client-side search fallback for static product listings.
 $searchScript = <<<'HTML'
 <script>
 (function () {
@@ -133,28 +132,33 @@ foreach (glob($docs . '/products*.html') as $file) {
     file_put_contents($file, $html);
 }
 
-// Sitemap, robots and a GitHub Pages 404 page.
-$baseUrl = 'https://itswayne23.github.io/getradecom-website/';
-$sitemapEntries = '';
-foreach ($routes as $route) {
-    $outName = $route[1];
-    if ($outName === '404.html') {
-        continue;
-    }
-    $url = $baseUrl . ($outName === 'index.html' ? '' : $outName);
-    $sitemapEntries .= "    <url><loc>" . htmlspecialchars($url, ENT_XML1) . "</loc></url>\n";
+// Sitemap, robots.txt for both public/ (PHP host) and docs/ (static export).
+$baseUrl = rtrim(getenv('SITE_URL') ?: 'https://getradecom.com', '/') . '/';
+
+$staticSitemapEntries = '';
+$phpSitemapEntries = '';
+foreach ($routes as [$page, $outName, $query]) {
+    $staticUrl = $baseUrl . ($outName === 'index.html' ? '' : $outName);
+    $staticSitemapEntries .= "    <url><loc>" . htmlspecialchars($staticUrl, ENT_XML1) . "</loc></url>\n";
+
+    $phpPath = ($page === 'index.php') ? '' : ($query !== '' && $query !== 'category=All' ? "{$page}?{$query}" : $page);
+    $phpUrl = $baseUrl . $phpPath;
+    $phpSitemapEntries .= "    <url><loc>" . htmlspecialchars($phpUrl, ENT_XML1) . "</loc></url>\n";
 }
+
+$robotsContent = "User-agent: *\nAllow: /\n\nSitemap: {$baseUrl}sitemap.xml\n";
+
 file_put_contents(
     $docs . '/sitemap.xml',
-    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
-    . "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n"
-    . $sitemapEntries
-    . "</urlset>\n"
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n{$staticSitemapEntries}</urlset>\n"
 );
+file_put_contents($docs . '/robots.txt', $robotsContent);
+
 file_put_contents(
-    $docs . '/robots.txt',
-    "User-agent: *\nAllow: /\n\nSitemap: {$baseUrl}sitemap.xml\n"
+    $public . '/sitemap.xml',
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n{$phpSitemapEntries}</urlset>\n"
 );
+file_put_contents($public . '/robots.txt', $robotsContent);
 
 $notFound = <<<'HTML'
 <!DOCTYPE html>
@@ -164,7 +168,7 @@ $notFound = <<<'HTML'
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Page not found | GE Tradecom Pvt. Ltd.</title>
 <meta name="robots" content="noindex">
-<link rel="icon" type="image/png" href="assets/images/getradecom-logo.png">
+<link rel="icon" type="image/png" href="assets/images/brand/getradecom-logo.png">
 <style>
   body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f5f5f7;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:center;padding:24px}
   .card{max-width:560px}
@@ -177,7 +181,7 @@ $notFound = <<<'HTML'
 </head>
 <body>
 <div class="card">
-  <img src="assets/images/getradecom-logo.png" alt="GE Tradecom Pvt. Ltd.">
+  <img src="assets/images/brand/getradecom-logo.png" alt="GE Tradecom Pvt. Ltd.">
   <h1>Page not found.</h1>
   <p>The page you were looking for is not part of the GE Tradecom portfolio. Explore our Apple product range or contact our Assam General Trade team.</p>
   <a href="./">Return to portfolio</a>
@@ -187,5 +191,5 @@ $notFound = <<<'HTML'
 HTML;
 file_put_contents($docs . '/404.html', $notFound);
 
-echo "\nDone. " . count($routes) . " routes, {$failed} failed. Output: docs/\n";
+echo "\nDone. " . count($routes) . " routes, {$failed} failed. Output: docs/ + public/{robots.txt,sitemap.xml}\n";
 exit($failed === 0 ? 0 : 1);

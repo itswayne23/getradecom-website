@@ -1,0 +1,14 @@
+{
+  "name": "getradecom-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:css": "node scripts/build-css.mjs",
+    "build:static": "php scripts/build-static.php",
+    "build": "npm run build:css && npm run build:static"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

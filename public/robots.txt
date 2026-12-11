@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://getradecom.com/sitemap.xml
