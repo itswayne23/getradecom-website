@@ -29,7 +29,8 @@
                 <ul class="space-y-2">
                     <li><a href="about.php" class="hover:text-[#1d1d1f] hover:underline transition">About Us &amp; Company Profile</a></li>
                     <li><a href="about.php#moments" class="hover:text-[#1d1d1f] hover:underline transition">Jigar 2026 Gallery</a></li>
-                    <li><a href="business.php" class="hover:text-[#1d1d1f] hover:underline transition">Channel Partners</a></li>
+                    <li><a href="achievements.php" class="hover:text-[#1d1d1f] hover:underline transition">Achievements</a></li>
+                    <li><a href="business.php" class="hover:text-[#1d1d1f] hover:underline transition">Partner with Us</a></li>
                     <li><a href="careers.php" class="hover:text-[#1d1d1f] hover:underline transition">Careers at GE Tradecom</a></li>
                 </ul>
             </div>
@@ -192,7 +193,8 @@
                 <div class="text-[11px] font-semibold text-[#86868b] uppercase tracking-wider mb-2">Assam Channel Shortcuts</div>
                 <ul class="space-y-1.5 text-[#1d1d1f]">
                     <li><a href="about.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">About GE Tradecom &amp; Moments &rarr;</a></li>
-                    <li><a href="business.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Channel Partners &rarr;</a></li>
+                    <li><a href="achievements.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Achievements &amp; Recognition &rarr;</a></li>
+                    <li><a href="business.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Partner with Us &rarr;</a></li>
                     <li><a href="careers.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">Careers at GE Tradecom &rarr;</a></li>
                     <li><a href="services.php" class="block px-3 py-1.5 rounded-lg hover:bg-black/[0.04]">GT Distribution &amp; Supply Chain &rarr;</a></li>
                 </ul>
@@ -407,28 +409,30 @@ const CURTAIN_DATA = {
         ],
         secondaryTitle: 'GT Distribution',
         secondary: [
-            { label: 'Channel Partners', href: 'business.php' },
+            { label: 'Achievements', href: 'achievements.php' },
+            { label: 'Partner with Us', href: 'business.php' },
             { label: 'GT Distribution & Supply Chain', href: 'services.php' }
         ],
         tertiaryTitle: 'Connect',
         tertiary: [
-            { label: 'Partner with GE Tradecom', action: "openEnquiryModal('channel_partner', 'Become a Channel Partner')" }
+            { label: 'Partner with GE Tradecom', href: 'business.php' }
         ]
     },
-    Business: {
-        primaryTitle: 'Channel Partners',
+    Achievements: {
+        primaryTitle: 'Achievements & Recognition',
         primary: [
-            { label: 'Partner with GE Tradecom', href: 'business.php' }
+            { label: '$ Attach Champion — Jigar 2026', href: 'achievements.php' },
+            { label: 'Awards & Recognition Gallery', href: 'achievements.php#awards' }
         ],
-        secondaryTitle: 'GT Network & Supply',
+        secondaryTitle: 'Company & Network',
         secondary: [
-            { label: 'Channel Partner Onboarding', href: 'business.php#partner-form' },
-            { label: 'Compare Portfolio Models', href: 'products.php' }
+            { label: 'Jigar 2026 Full Gallery', href: 'about.php#moments' },
+            { label: 'About GE Tradecom', href: 'about.php' }
         ],
-        tertiaryTitle: 'Trade Enquiries',
+        tertiaryTitle: 'Channel Partnership',
         tertiary: [
-            { label: 'Become a Channel Partner', action: "openEnquiryModal('channel_partner', 'Become a Channel Partner')" },
-            { label: 'Distribution Network Enquiry', action: "openEnquiryModal('distribution_network', 'Distribution Network Enquiry')" }
+            { label: 'Partner with Us', href: 'business.php' },
+            { label: 'Become a Channel Partner', href: 'business.php#partner-form' }
         ]
     },
     Services: {
