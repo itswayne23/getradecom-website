@@ -1,6 +1,6 @@
 <?php
 require_once 'config/db.php';
-$page_title = 'About Us — GE Tradecom Pvt. Ltd.';
+$page_title = 'About Us';
 $page_description = 'Learn about GE Tradecom Pvt. Ltd., an Apple Authorised General Trade (GT) Distributor based in Guwahati, Assam — our mission, values, leadership and channel approach.';
 require_once 'includes/header.php';
 

@@ -9,7 +9,12 @@ $current_cat = $_GET['category'] ?? '';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= isset($page_title) ? e($page_title) . ' | ' . SITE_NAME : SITE_NAME . ' — ' . TERRITORY ?></title>
+<?php
+$title_base = isset($page_title) && trim((string)$page_title) !== '' ? trim((string)$page_title) : SITE_NAME . ' — ' . TERRITORY;
+// Avoid duplicating the company name when a page title already includes it.
+$full_title = str_contains($title_base, SITE_NAME) ? $title_base : $title_base . ' | ' . SITE_NAME;
+?>
+    <title><?= e($full_title) ?></title>
 <?php
 $meta_description = (isset($page_description) && trim((string)$page_description) !== '')
     ? trim((string)$page_description)

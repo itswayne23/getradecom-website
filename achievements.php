@@ -1,6 +1,6 @@
 <?php
 require_once 'config/db.php';
-$page_title = 'Achievements & Recognition — GE Tradecom Pvt. Ltd.';
+$page_title = 'Achievements & Recognition';
 $page_description = 'Recognition and moments from GE Tradecom Pvt. Ltd. — Apple Authorised General Trade (GT) Distributor for Assam, including the Jigar 2026 $ Attach Champion honour.';
 require_once 'includes/header.php';
 require_once __DIR__ . '/includes/jigar-moments.php';
