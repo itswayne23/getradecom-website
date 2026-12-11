@@ -513,8 +513,10 @@ a.btn-tactile:active {
     .org-connector-path,
     .org-node,
     .org-panel-enter,
-    .hero-gloss-sweep,
-    .hero-wave-breathe {
+    .hero-glass-sheen,
+    .hero-glass-sheen-delayed,
+    .hero-wave-breathe,
+    .hero-wave-breathe-delayed {
         transition: none !important;
         animation: none !important;
         stroke-dashoffset: 0 !important;
@@ -522,27 +524,44 @@ a.btn-tactile:active {
     }
 }
 
-/* Hero Gradient Gloss Sweep Animations */
-@keyframes heroGlossSweep {
+/* Hero Full-Wave Glass Reflection Sheen Animations */
+@keyframes heroGlassSweepLeft {
     0% {
-        stroke-dashoffset: 110;
+        transform: translate3d(-520px, 0, 0) skewX(-24deg);
         opacity: 0;
     }
-    15% {
-        opacity: 1;
+    18% {
+        opacity: 0.95;
     }
-    80% {
+    82% {
         opacity: 0.95;
     }
     100% {
-        stroke-dashoffset: -110;
+        transform: translate3d(960px, 0, 0) skewX(-24deg);
+        opacity: 0;
+    }
+}
+
+@keyframes heroGlassSweepRight {
+    0% {
+        transform: translate3d(520px, 0, 0) skewX(-24deg);
+        opacity: 0;
+    }
+    18% {
+        opacity: 0.95;
+    }
+    82% {
+        opacity: 0.95;
+    }
+    100% {
+        transform: translate3d(-960px, 0, 0) skewX(-24deg);
         opacity: 0;
     }
 }
 
 @keyframes heroWaveBreathe {
     0%, 100% {
-        opacity: 0.82;
+        opacity: 0.85;
         transform: translate3d(0, 0, 0) scale(1);
     }
     50% {
@@ -551,14 +570,14 @@ a.btn-tactile:active {
     }
 }
 
-.hero-gloss-sweep {
-    stroke-dasharray: 24 180;
-    animation: heroGlossSweep 4.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+.hero-glass-sheen {
+    animation: heroGlassSweepLeft 5.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    will-change: transform, opacity;
 }
 
-.hero-gloss-sweep-delayed {
-    stroke-dasharray: 24 180;
-    animation: heroGlossSweep 5.2s cubic-bezier(0.4, 0, 0.2, 1) 1.6s infinite;
+.hero-glass-sheen-delayed {
+    animation: heroGlassSweepRight 5.8s cubic-bezier(0.4, 0, 0.2, 1) 1.4s infinite;
+    will-change: transform, opacity;
 }
 
 .hero-wave-breathe {
