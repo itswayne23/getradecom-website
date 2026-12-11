@@ -6,7 +6,7 @@
     <title>Careers — Build Your Career with GE Tradecom | GE Tradecom Pvt. Ltd.</title>
     <link rel="icon" type="image/png" href="assets/images/getradecom-logo.png">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="assets/css/custom.css?v=1796975587">
+    <link rel="stylesheet" href="assets/css/custom.css?v=1796976251">
 </head>
 <body class="bg-white text-[#1d1d1f] flex flex-col min-h-screen selection:bg-[#0071e3]/15 selection:text-[#0071e3]">
 
@@ -206,25 +206,25 @@
                 <div class="reveal-card apple-card bg-[#f5f5f7] border border-black/[0.04] rounded-[28px] p-8 flex flex-col justify-between">
             <div>
                 <div class="text-[11px] font-semibold uppercase tracking-wider text-[#0071e3] mb-2">Department 03</div>
-                <h3 class="font-display text-2xl font-semibold text-[#1d1d1f] mb-3">Customer Support</h3>
-                <p class="text-[14px] text-[#424245] leading-relaxed mb-5">Our customer support team plays a crucial role in maintaining customer satisfaction across product selection, technical assistance, and after-sales care.</p>
+                <h3 class="font-display text-2xl font-semibold text-[#1d1d1f] mb-3">Channel Partner Coordination</h3>
+                <p class="text-[14px] text-[#424245] leading-relaxed mb-5">Our channel coordination team supports Assam’s retail partners across order management, SKU allocation updates, and partner onboarding.</p>
                 <div class="space-y-2 mb-6">
                     <div class="text-[11px] font-semibold uppercase tracking-wider text-[#6e6e73]">Key Roles</div>
                                         <div class="flex items-center gap-2 text-[13px] font-medium text-[#1d1d1f]">
                         <span class="w-1.5 h-1.5 rounded-full bg-[#0071e3] shrink-0"></span>
-                        <span>Customer Service Representatives</span>
+                        <span>Channel Coordinators</span>
                     </div>
                                         <div class="flex items-center gap-2 text-[13px] font-medium text-[#1d1d1f]">
                         <span class="w-1.5 h-1.5 rounded-full bg-[#0071e3] shrink-0"></span>
-                        <span>Technical Support Specialists</span>
+                        <span>Partner Desk Executives</span>
                     </div>
                                         <div class="flex items-center gap-2 text-[13px] font-medium text-[#1d1d1f]">
                         <span class="w-1.5 h-1.5 rounded-full bg-[#0071e3] shrink-0"></span>
-                        <span>After-Sales Support Coordinators</span>
+                        <span>Order Fulfilment Specialists</span>
                     </div>
                                     </div>
             </div>
-            <button type="button" onclick="selectCareerRole('Customer Support', 'Customer Service Representatives')"
+            <button type="button" onclick="selectCareerRole('Channel Partner Coordination', 'Channel Coordinators')"
                     class="btn-tactile w-full py-2.5 rounded-full bg-[#1d1d1f] hover:bg-black text-white text-[13px] font-medium transition cursor-pointer">
                 Apply Now
             </button>
@@ -373,7 +373,7 @@
         </p>
 
         <form action="api/submit-enquiry.php" method="POST" class="space-y-4">
-            <input type="hidden" name="csrf_token" value="5208c6c62a7c4de93dd1fa4dc202ac6b4c649647031c88274f475ebc35cc5bb6">            <input type="hidden" name="action" value="enquiry">
+            <input type="hidden" name="csrf_token" value="1537ef64ec8becb6d96dc6ea1f3773695a3066ece089df04dee4cb8cdc09e459">            <input type="hidden" name="action" value="enquiry">
             <input type="hidden" name="enquiry_type" value="general">
             <input type="hidden" name="district" value="Guwahati / Assam">
 
@@ -384,7 +384,7 @@
                             class="w-full px-4 py-2.5 rounded-xl border border-[#d2d2d7] text-sm bg-white focus:outline-none focus:border-[#0071e3]">
                         <option value="Career — Sales and Marketing">Sales and Marketing</option>
                         <option value="Career — Supply Chain and Logistics">Supply Chain and Logistics</option>
-                        <option value="Career — Customer Support">Customer Support</option>
+                        <option value="Career — Channel Partner Coordination">Channel Partner Coordination</option>
                         <option value="Career — IT and Technical Services">IT and Technical Services</option>
                         <option value="Career — Administrative and Finance">Administrative and Finance</option>
                     </select>
@@ -501,7 +501,7 @@ function selectCareerRole(dept, role) {
                 <h4 class="font-semibold text-[#1d1d1f] mb-3 tracking-tight">Launch &amp; Product Updates</h4>
                 <p class="mb-3 text-[11px] leading-relaxed">Opt in for new Apple product launches and GE Tradecom updates.</p>
                 <form action="api/submit-enquiry.php" method="POST" class="space-y-2.5">
-                    <input type="hidden" name="csrf_token" value="5208c6c62a7c4de93dd1fa4dc202ac6b4c649647031c88274f475ebc35cc5bb6">                    <input type="hidden" name="action" value="subscribe">
+                    <input type="hidden" name="csrf_token" value="1537ef64ec8becb6d96dc6ea1f3773695a3066ece089df04dee4cb8cdc09e459">                    <input type="hidden" name="action" value="subscribe">
                     <input type="email" name="email" required placeholder="name@example.com"
                            class="w-full px-3.5 py-2 rounded-xl border border-[#d2d2d7] bg-white text-[#1d1d1f] text-[12px] focus:outline-none focus:border-[#0071e3]">
                     <label class="flex items-start gap-2 text-[11px] leading-snug">
@@ -665,7 +665,7 @@ function selectCareerRole(dept, role) {
         <p id="modal-subtitle" class="text-[13px] text-[#6e6e73] mb-6">We will route your request directly to our Assam specialist team in Guwahati.</p>
 
         <form action="api/submit-enquiry.php" method="POST" class="space-y-4">
-            <input type="hidden" name="csrf_token" value="5208c6c62a7c4de93dd1fa4dc202ac6b4c649647031c88274f475ebc35cc5bb6">            <input type="hidden" name="action" value="enquiry">
+            <input type="hidden" name="csrf_token" value="1537ef64ec8becb6d96dc6ea1f3773695a3066ece089df04dee4cb8cdc09e459">            <input type="hidden" name="action" value="enquiry">
             <input type="hidden" name="enquiry_type" id="modal-enquiry-type" value="specialist">
             <input type="hidden" name="product_interest" id="modal-product-interest" value="">
             <input type="hidden" name="workshop_id" id="modal-workshop-id" value="">
@@ -1188,7 +1188,7 @@ document.querySelectorAll('[data-tilt-stage]').forEach(stage => {
 });
 </script>
 
-<script src="assets/js/site-data.js?v=1796975591"></script>
-<script src="assets/js/gh-pages-runtime.js?v=1796975591"></script>
+<script src="assets/js/site-data.js?v=1796976255"></script>
+<script src="assets/js/gh-pages-runtime.js?v=1796976255"></script>
 </body>
 </html>
