@@ -292,6 +292,127 @@ $moments = [
         </div>
     </div>
 
+    <!-- Interactive Animated Organisation Hierarchy -->
+    <div id="org-hierarchy" class="pt-10 pb-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div class="max-w-2xl">
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">Organisation Structure</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#1d1d1f] mt-1">
+                    Leadership &amp; Channel Hierarchy
+                </h2>
+                <p class="text-[14px] text-[#6e6e73] mt-2">
+                    Explore how our Board of Directors guides Assam&rsquo;s General Trade divisions and field teams. Select any director or division to inspect reporting lines and team roles.
+                </p>
+            </div>
+            <span class="inline-flex items-center gap-2 self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-[#f5f5f7] border border-black/[0.06] text-[11px] font-medium text-[#6e6e73]">
+                <span class="w-2 h-2 rounded-full bg-[#0071e3] animate-pulse"></span> Interactive Org Tree
+            </span>
+        </div>
+
+        <div class="bg-[#fbfbfd] border border-black/[0.06] rounded-[32px] p-5 sm:p-8 lg:p-10 shadow-sm overflow-hidden">
+            <!-- Tier 1: Corporate Root -->
+            <div class="flex flex-col items-center">
+                <button type="button" onclick="selectOrgNode('corporate')" data-org-id="corporate"
+                        class="org-node is-active group relative bg-[#161617] text-white rounded-[22px] px-6 py-4 border border-white/15 shadow-lg text-center max-w-sm w-full sm:w-auto cursor-pointer">
+                    <div class="flex items-center justify-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#0071e3] to-[#2997ff] flex items-center justify-center text-white font-display font-semibold text-sm shadow-inner shrink-0">
+                            GE
+                        </div>
+                        <div class="text-left">
+                            <div class="text-[10px] font-semibold uppercase tracking-widest text-[#2997ff]">Tier 01 &middot; Corporate Governance</div>
+                            <div class="font-display text-[16px] font-semibold leading-tight"><?= e(SITE_NAME) ?></div>
+                            <div class="text-[11px] text-[#a1a1a6]">Apple Authorised GT Distributor &middot; Assam</div>
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Desktop SVG Connector: Tier 1 -> Tier 2 -->
+                <div class="hidden lg:block w-full max-w-[760px] h-12 pointer-events-none" aria-hidden="true">
+                    <svg class="w-full h-full" viewBox="0 0 760 48" fill="none" preserveAspectRatio="none">
+                        <path class="org-connector-path" d="M380 0 V22 H126 V48" stroke="#0071e3" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+                        <path class="org-connector-path" d="M380 0 V48" stroke="#0071e3" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+                        <path class="org-connector-path" d="M380 0 V22 H634 V48" stroke="#0071e3" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="lg:hidden w-0.5 h-6 bg-gradient-to-b from-[#0071e3] to-[#0071e3]/20 my-1" aria-hidden="true"></div>
+            </div>
+
+            <!-- Tier 2: Board of Directors -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-[860px] mx-auto">
+                <?php
+                $directors = [
+                    ['id' => 'dir-gaurav', 'name' => 'Gaurav Jain', 'initials' => 'GJ', 'role' => 'Director', 'focus' => 'Strategic Growth & Apple Channel Governance'],
+                    ['id' => 'dir-kc', 'name' => 'K.C. Jindal', 'initials' => 'KJ', 'role' => 'Director', 'focus' => 'Operations, Compliance & Commercial Oversight'],
+                    ['id' => 'dir-sanjive', 'name' => 'Sanjive Narain', 'initials' => 'SN', 'role' => 'Director', 'focus' => 'Regional Partnerships & Assam Market Expansion'],
+                ];
+                foreach ($directors as $d):
+                ?>
+                <button type="button" onclick="selectOrgNode('<?= e($d['id']) ?>')" data-org-id="<?= e($d['id']) ?>"
+                        class="org-node reveal-card bg-white border border-black/[0.07] rounded-[22px] p-4 sm:p-5 text-left shadow-xs cursor-pointer flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-[#1d1d1f] text-white font-display font-semibold text-sm flex items-center justify-center shrink-0">
+                        <?= e($d['initials']) ?>
+                    </div>
+                    <div class="min-w-0">
+                        <span class="text-[10px] font-semibold uppercase tracking-widest text-[#0071e3] block">Board of Directors</span>
+                        <div class="font-display text-[16px] font-semibold text-[#1d1d1f] truncate"><?= e($d['name']) ?></div>
+                        <div class="text-[12px] text-[#6e6e73] truncate"><?= e($d['role']) ?></div>
+                    </div>
+                </button>
+                <?php endforeach; ?>
+            </div>
+
+            <!-- Desktop SVG Connector: Tier 2 -> Tier 3 -->
+            <div class="hidden lg:block w-full max-w-[1040px] mx-auto h-14 pointer-events-none" aria-hidden="true">
+                <svg class="w-full h-full" viewBox="0 0 1040 56" fill="none" preserveAspectRatio="none">
+                    <path class="org-connector-path" d="M520 0 V24 H104 V56" stroke="#0071e3" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round"/>
+                    <path class="org-connector-path" d="M520 0 V24 H312 V56" stroke="#0071e3" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+                    <path class="org-connector-path" d="M520 0 V56" stroke="#0071e3" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round"/>
+                    <path class="org-connector-path" d="M520 0 V24 H728 V56" stroke="#0071e3" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+                    <path class="org-connector-path" d="M520 0 V24 H936 V56" stroke="#0071e3" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="lg:hidden flex justify-center my-2" aria-hidden="true">
+                <div class="w-0.5 h-6 bg-gradient-to-b from-[#0071e3]/40 to-[#0071e3]/15"></div>
+            </div>
+
+            <!-- Tier 3: Functional Divisions & Placeholder Department Leads -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+                <?php
+                $divisions = [
+                    ['id' => 'div-supply', 'tag' => '01 / Supply Chain', 'title' => 'GT Distribution & Supply Chain', 'lead' => 'Division Head (Placeholder)', 'initials' => 'SC'],
+                    ['id' => 'div-sales', 'tag' => '02 / Execution', 'title' => 'Sales & Market Execution', 'lead' => 'Regional Sales Lead (Placeholder)', 'initials' => 'SM'],
+                    ['id' => 'div-retail', 'tag' => '03 / Network', 'title' => 'Retail Network & Partners', 'lead' => 'Channel Partner Lead (Placeholder)', 'initials' => 'RN'],
+                    ['id' => 'div-marketing', 'tag' => '04 / Activation', 'title' => 'Trade Marketing & Launches', 'lead' => 'Trade Marketing Lead (Placeholder)', 'initials' => 'TM'],
+                    ['id' => 'div-ops', 'tag' => '05 / Support', 'title' => 'IT, Finance & Admin', 'lead' => 'Operations Lead (Placeholder)', 'initials' => 'FA'],
+                ];
+                foreach ($divisions as $div):
+                ?>
+                <button type="button" onclick="selectOrgNode('<?= e($div['id']) ?>')" data-org-id="<?= e($div['id']) ?>"
+                        class="org-node reveal-card bg-white border border-black/[0.07] rounded-[22px] p-4 text-left shadow-xs cursor-pointer flex flex-col justify-between h-full">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="text-[10px] font-semibold uppercase tracking-wider text-[#0071e3]"><?= e($div['tag']) ?></span>
+                            <span class="w-7 h-7 rounded-full bg-[#f5f5f7] border border-black/[0.06] text-[10px] font-semibold text-[#1d1d1f] flex items-center justify-center shrink-0">
+                                <?= e($div['initials']) ?>
+                            </span>
+                        </div>
+                        <div class="font-display text-[15px] font-semibold text-[#1d1d1f] leading-snug mb-1.5"><?= e($div['title']) ?></div>
+                    </div>
+                    <div class="pt-2.5 mt-2 border-t border-black/[0.05] text-[11px] text-[#6e6e73] flex items-center justify-between gap-1">
+                        <span class="truncate"><?= e($div['lead']) ?></span>
+                        <span class="text-[#0071e3] font-semibold shrink-0">&rarr;</span>
+                    </div>
+                </button>
+                <?php endforeach; ?>
+            </div>
+
+            <!-- Interactive Division & Team Roster Inspector -->
+            <div id="org-inspector" class="mt-7 bg-white border border-black/[0.08] rounded-[26px] p-6 sm:p-8 shadow-sm">
+                <!-- Populated dynamically by selectOrgNode() -->
+            </div>
+        </div>
+    </div>
+
     <!-- What We Offer -->
     <div class="pt-8">
         <div class="max-w-2xl mb-8">
@@ -547,6 +668,178 @@ document.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowLeft') stepMomentLightbox(-1);
     }
 });
+
+// Interactive Organisation Hierarchy Inspector & Scroll Connector Animation
+const ORG_NODES = {
+    'corporate': {
+        badge: 'Tier 01 · Corporate Governance',
+        title: 'GE Tradecom Pvt. Ltd. — Assam',
+        summary: 'Apple Authorised General Trade (GT) Distributor operating across Assam with structured inventory planning, retail network development, market execution, and trade marketing.',
+        ctaLabel: 'Explore GT Capabilities',
+        ctaHref: 'services.php',
+        members: [
+            { initials: 'GJ', name: 'Gaurav Jain', role: 'Board of Directors', note: 'Strategic Growth & Channel Governance' },
+            { initials: 'KJ', name: 'K.C. Jindal', role: 'Board of Directors', note: 'Operations & Commercial Oversight' },
+            { initials: 'SN', name: 'Sanjive Narain', role: 'Board of Directors', note: 'Regional Partnerships & Expansion' }
+        ]
+    },
+    'dir-gaurav': {
+        badge: 'Board of Directors',
+        title: 'Gaurav Jain — Director',
+        summary: 'Provides executive leadership for Apple General Trade distribution governance, channel partner alignment, and long-term strategic growth across Assam.',
+        ctaLabel: 'Partner with Us',
+        ctaHref: 'business.php',
+        members: [
+            { initials: 'SC', name: 'Division Head (Placeholder)', role: 'GT Distribution & Supply Chain', note: 'Photo & profile pending' },
+            { initials: 'SM', name: 'Regional Sales Lead (Placeholder)', role: 'Sales & Market Execution', note: 'Photo & profile pending' }
+        ]
+    },
+    'dir-kc': {
+        badge: 'Board of Directors',
+        title: 'K.C. Jindal — Director',
+        summary: 'Oversees commercial governance, inventory discipline, regulatory compliance, and financial & operational readiness across the distribution network.',
+        ctaLabel: 'About GE Tradecom',
+        ctaHref: 'about.php#values',
+        members: [
+            { initials: 'FA', name: 'Operations Lead (Placeholder)', role: 'IT, Finance & Administration', note: 'Photo & profile pending' },
+            { initials: 'SC', name: 'Supply Chain Coordinator (Placeholder)', role: 'Inventory & Fulfilment', note: 'Photo & profile pending' }
+        ]
+    },
+    'dir-sanjive': {
+        badge: 'Board of Directors',
+        title: 'Sanjive Narain — Director',
+        summary: 'Guides regional market expansion, retail partner engagement, and flagship trade marketing initiatives across Assam’s key cities and towns.',
+        ctaLabel: 'View Achievements',
+        ctaHref: 'achievements.php',
+        members: [
+            { initials: 'RN', name: 'Channel Partner Lead (Placeholder)', role: 'Retail Network & Partners', note: 'Photo & profile pending' },
+            { initials: 'TM', name: 'Trade Marketing Lead (Placeholder)', role: 'Trade Marketing & Launches', note: 'Photo & profile pending' }
+        ]
+    },
+    'div-supply': {
+        badge: '01 / Supply Chain Division',
+        title: 'GT Distribution & Supply Chain',
+        summary: 'Manages structured SKU planning, inventory deployment, warehouse coordination, and timely fulfilment across Assam’s General Trade retail network.',
+        ctaLabel: 'View Supply Chain',
+        ctaHref: 'services.php',
+        members: [
+            { initials: 'DH', name: 'Division Head (Placeholder)', role: 'Head of Supply Chain', note: 'Photo & info slot ready' },
+            { initials: 'IP', name: 'Inventory Planner (Placeholder)', role: 'SKU Allocation & Forecasting', note: 'Photo & info slot ready' },
+            { initials: 'LC', name: 'Logistics Coordinator (Placeholder)', role: 'Guwahati Hub Fulfilment', note: 'Photo & info slot ready' }
+        ]
+    },
+    'div-sales': {
+        badge: '02 / Field Operations Division',
+        title: 'Sales & Market Execution',
+        summary: 'Drives market coverage, retail productivity, territory sales planning, and field-force coordination across Assam.',
+        ctaLabel: 'Explore Market Execution',
+        ctaHref: 'services.php#execution',
+        members: [
+            { initials: 'RS', name: 'Regional Sales Lead (Placeholder)', role: 'Assam GT Sales Lead', note: 'Photo & info slot ready' },
+            { initials: 'TM', name: 'Territory Manager (Placeholder)', role: 'Lower & Central Assam', note: 'Photo & info slot ready' },
+            { initials: 'TM', name: 'Territory Manager (Placeholder)', role: 'Upper Assam & Barak Valley', note: 'Photo & info slot ready' }
+        ]
+    },
+    'div-retail': {
+        badge: '03 / Partner Network Division',
+        title: 'Retail Network & Partner Engagement',
+        summary: 'Leads authorised retail partner onboarding, partner communication, business coordination, and channel engagement programmes.',
+        ctaLabel: 'Become a Channel Partner',
+        ctaHref: 'business.php',
+        members: [
+            { initials: 'CP', name: 'Channel Partner Lead (Placeholder)', role: 'Partner Network Head', note: 'Photo & info slot ready' },
+            { initials: 'PE', name: 'Partner Executive (Placeholder)', role: 'Onboarding & Coordination', note: 'Photo & info slot ready' },
+            { initials: 'PE', name: 'Partner Executive (Placeholder)', role: 'Retail Enablement', note: 'Photo & info slot ready' }
+        ]
+    },
+    'div-marketing': {
+        badge: '04 / Market Activation Division',
+        title: 'Trade Marketing & Launches',
+        summary: 'Executes in-store retail visibility, new Apple product launches, promotional programmes, and partner summits such as Jigar 2026.',
+        ctaLabel: 'View Trade Marketing',
+        ctaHref: 'services.php#trade-marketing',
+        members: [
+            { initials: 'TM', name: 'Trade Marketing Lead (Placeholder)', role: 'Market Activation Head', note: 'Photo & info slot ready' },
+            { initials: 'VM', name: 'Visual Merchandising (Placeholder)', role: 'Retail Display & Launches', note: 'Photo & info slot ready' },
+            { initials: 'EC', name: 'Events Coordinator (Placeholder)', role: 'Partner Summits & Activations', note: 'Photo & info slot ready' }
+        ]
+    },
+    'div-ops': {
+        badge: '05 / Corporate Support Division',
+        title: 'IT, Finance & Administration',
+        summary: 'Supports enterprise systems, commercial billing, regulatory governance, and human resources across GE Tradecom Pvt. Ltd.',
+        ctaLabel: 'Careers at GE Tradecom',
+        ctaHref: 'careers.php',
+        members: [
+            { initials: 'OL', name: 'Operations Lead (Placeholder)', role: 'Finance & Compliance', note: 'Photo & info slot ready' },
+            { initials: 'IT', name: 'IT Systems Lead (Placeholder)', role: 'ERP & Channel Systems', note: 'Photo & info slot ready' },
+            { initials: 'HR', name: 'HR & Admin Coordinator (Placeholder)', role: 'People & Administration', note: 'Photo & info slot ready' }
+        ]
+    }
+};
+
+function selectOrgNode(nodeId) {
+    const data = ORG_NODES[nodeId];
+    const panel = document.getElementById('org-inspector');
+    if (!data || !panel) return;
+
+    document.querySelectorAll('[data-org-id]').forEach((el) => {
+        el.classList.toggle('is-active', el.getAttribute('data-org-id') === nodeId);
+    });
+
+    panel.classList.remove('org-panel-enter');
+    void panel.offsetWidth;
+    panel.classList.add('org-panel-enter');
+
+    const membersHtml = data.members.map((m) => `
+        <div class="flex items-center gap-3.5 bg-[#f5f5f7] border border-black/[0.05] rounded-2xl p-3.5">
+            <div class="w-11 h-11 rounded-full bg-white border border-black/[0.08] flex items-center justify-center font-display font-semibold text-xs text-[#1d1d1f] shrink-0 shadow-2xs">
+                ${m.initials}
+            </div>
+            <div class="min-w-0">
+                <div class="font-semibold text-[13px] text-[#1d1d1f] truncate">${m.name}</div>
+                <div class="text-[11px] font-medium text-[#0071e3] truncate">${m.role}</div>
+                <div class="text-[11px] text-[#6e6e73] truncate">${m.note}</div>
+            </div>
+        </div>
+    `).join('');
+
+    panel.innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-5 border-b border-black/[0.06]">
+            <div>
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">${data.badge}</span>
+                <h3 class="font-display text-2xl font-semibold text-[#1d1d1f] mt-1">${data.title}</h3>
+                <p class="text-[13px] text-[#6e6e73] mt-1.5 max-w-2xl leading-relaxed">${data.summary}</p>
+            </div>
+            <a href="${data.ctaHref}" class="btn-tactile shrink-0 self-start md:self-center px-5 py-2.5 rounded-full bg-[#1d1d1f] hover:bg-black text-white text-[12px] font-medium transition">
+                ${data.ctaLabel} &rarr;
+            </a>
+        </div>
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-[#86868b] mb-3">Team &amp; Reporting Roster</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            ${membersHtml}
+        </div>
+    `;
+}
+
+(function() {
+    selectOrgNode('corporate');
+    const orgSection = document.getElementById('org-hierarchy');
+    if (!orgSection) return;
+    if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    orgSection.classList.add('org-hierarchy-visible');
+                    io.disconnect();
+                }
+            });
+        }, { threshold: 0.15 });
+        io.observe(orgSection);
+    } else {
+        orgSection.classList.add('org-hierarchy-visible');
+    }
+})();
 </script>
 
 <?php require_once 'includes/footer.php'; ?>
