@@ -66,10 +66,6 @@ $current_cat = $_GET['category'] ?? '';
 
             <!-- Action Controls & Official Apple Authorised Dealer Lockup (Right) -->
             <div class="flex items-center gap-2 shrink-0">
-                <button onclick="openSpotlightModal()" aria-label="Quick Search" title="Search products or programmes (Ctrl+K)"
-                        class="p-1.5 rounded-full text-[#1d1d1f]/80 hover:text-[#1d1d1f] hover:bg-black/[0.06] transition cursor-pointer">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                </button>
                 <a href="business.php"
                         class="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[12px] font-medium transition shadow-[0_1px_2px_rgba(0,113,227,0.3)] cursor-pointer whitespace-nowrap">
                     Partner with Us
