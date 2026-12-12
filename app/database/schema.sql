@@ -1,5 +1,6 @@
-CREATE DATABASE IF NOT EXISTS getradecom_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE getradecom_db;
+-- Database-agnostic schema: import this file INTO your target database
+-- (phpMyAdmin > Import, or: mysql -u user -p your_db < schema.sql).
+-- Intentionally does NOT create or switch databases, so the DB_NAME in .env wins.
 
 -- 1. Products Table
 CREATE TABLE products (

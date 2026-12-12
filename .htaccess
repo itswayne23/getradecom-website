@@ -1,0 +1,31 @@
+# GE Tradecom - root .htaccess (fallback when web root = project root)
+# Preferred setup: set DocumentRoot to /public; this file then goes unused.
+Options -Indexes -MultiViews
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block sensitive root files/folders from the web
+    RewriteRule ^(\.env|\.git|\.github|app|data|scripts|node_modules|docs)(/|$) - [F,L,NC]
+
+    # Never rewrite requests already targeting /public
+    RewriteRule ^public/ - [L]
+
+    # Root request -> root front controller
+    RewriteRule ^$ index.php [L]
+
+    # Everything else -> public/ (assets, api endpoints, pages)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+<FilesMatch "(^\.env|\.sql$|\.md$|package(-lock)?\.json$|composer\.(json|lock)$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

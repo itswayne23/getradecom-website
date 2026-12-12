@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../app/config/db.php';
+require_once __DIR__ . '/../app/includes/bootstrap.php';
 $page_title = 'Channel Partners — Apple General Trade Network';
 $page_description = 'Become an Apple General Trade channel partner with GE Tradecom Pvt. Ltd. in Assam — structured SKU planning, product allocation, retail network development and trade marketing support.';
 require_once __DIR__ . '/../app/includes/header.php';

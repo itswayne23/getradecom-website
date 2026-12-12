@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../app/config/db.php';
+require_once __DIR__ . '/../app/includes/bootstrap.php';
 $page_title = 'Careers — Build Your Career with GE Tradecom';
 $page_description = 'Explore career opportunities at GE Tradecom Pvt. Ltd., an Apple Authorised General Trade (GT) Distributor in Assam. Roles across sales, supply chain, partner coordination and operations.';
 require_once __DIR__ . '/../app/includes/header.php';

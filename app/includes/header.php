@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../config/site.php';
+require_once __DIR__ . '/bootstrap.php';
 require_once __DIR__ . '/ui-helpers.php';
 $current_page = basename($_SERVER['PHP_SELF']);
 $current_cat = $_GET['category'] ?? '';

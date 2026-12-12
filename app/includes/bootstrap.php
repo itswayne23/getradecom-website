@@ -1,8 +1,42 @@
 <?php
 /**
- * Database bootstrap — loads configuration from project-root .env (outside public/).
- * During static CLI builds (STATIC_BUILD=1), falls back to data/products.json if MySQL is unavailable.
+ * Application bootstrap — site configuration, CSRF helpers, and strict .env-only PDO connection.
+ * During static CLI builds (STATIC_BUILD=1), falls back to data/products.json when MySQL is unavailable.
  */
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+define('SITE_NAME', 'GE Tradecom Pvt. Ltd.');
+define('SITE_SHORT', 'getradeCom');
+define('SITE_TAGLINE', 'Apple Authorised General Trade (GT) Distributor — Assam');
+define('OFFICIAL_PHONE', '+91 60020 91639');
+define('OFFICIAL_WHATSAPP', '916002091639');        // Country code + number, no +
+define('OFFICIAL_EMAIL', 'hr@getradecom.in');
+define('OFFICIAL_ADDRESS', '4th Floor, Bordoichilla (K), G.S. Road, Bhangaghar, Guwahati, Kamrup, Assam 781005, IN');
+// Hidden until the updated address is finalized. Set to true to show it again.
+define('SHOW_OFFICIAL_ADDRESS', false);
+define('OFFICIAL_HOURS', 'Monday - Saturday, 9:00 AM - 6:00 PM');
+define('TERRITORY', 'Assam, India');
+
+// CSRF Token Helper
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
+if (!function_exists('csrf_field')) {
+    function csrf_field(): string {
+        return '<input type="hidden" name="csrf_token" value="' . htmlspecialchars($_SESSION['csrf_token']) . '">';
+    }
+}
+
+if (!function_exists('e')) {
+    function e(?string $str): string {
+        return htmlspecialchars($str ?? '', ENT_QUOTES, 'UTF-8');
+    }
+}
+
+// Load .env strictly from project root (outside public/)
 $envFile = dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . '.env';
 if (is_file($envFile) && is_readable($envFile)) {
     foreach (file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
@@ -93,12 +127,30 @@ if (getenv('STATIC_BUILD') === '1') {
     return;
 }
 
-$host    = getenv('DB_HOST') ?: 'localhost';
-$port    = getenv('DB_PORT') ?: '3306';
-$db      = getenv('DB_NAME') ?: 'getradecom_db';
-$user    = getenv('DB_USER') ?: 'root';
-$pass    = getenv('DB_PASS') !== false ? getenv('DB_PASS') : '';
-$charset = getenv('DB_CHARSET') ?: 'utf8mb4';
+// Strictly require database credentials from .env / environment variables (no hardcoded fallbacks)
+$requiredEnv = ['DB_HOST', 'DB_NAME', 'DB_USER'];
+foreach ($requiredEnv as $var) {
+    $val = $_ENV[$var] ?? getenv($var);
+    if ($val === false || trim((string)$val) === '') {
+        error_log("GE Tradecom DB config error: missing required .env variable {$var}");
+        http_response_code(503);
+        die('Service temporarily unavailable. Please try again later.');
+    }
+}
+
+$passEnv = $_ENV['DB_PASS'] ?? getenv('DB_PASS');
+if ($passEnv === false) {
+    error_log('GE Tradecom DB config error: missing required .env variable DB_PASS');
+    http_response_code(503);
+    die('Service temporarily unavailable. Please try again later.');
+}
+
+$host    = (string)($_ENV['DB_HOST'] ?? getenv('DB_HOST'));
+$port    = (string)(($_ENV['DB_PORT'] ?? getenv('DB_PORT')) ?: '3306');
+$db      = (string)($_ENV['DB_NAME'] ?? getenv('DB_NAME'));
+$user    = (string)($_ENV['DB_USER'] ?? getenv('DB_USER'));
+$pass    = (string)$passEnv;
+$charset = (string)(($_ENV['DB_CHARSET'] ?? getenv('DB_CHARSET')) ?: 'utf8mb4');
 
 $dsn = "mysql:host={$host};port={$port};dbname={$db};charset={$charset}";
 $options = [

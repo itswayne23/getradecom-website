@@ -1,6 +1,6 @@
 -- Align the enquiries.enquiry_type ENUM with the current General Trade enquiry set.
 -- Legacy values are retained so historical rows remain valid.
-USE getradecom_db;
+-- Run this inside the target database (do not hardcode a database name).
 
 ALTER TABLE enquiries
     MODIFY COLUMN enquiry_type ENUM(

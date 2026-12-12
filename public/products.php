@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../app/config/db.php';
+require_once __DIR__ . '/../app/includes/bootstrap.php';
 $page_title = 'Product Portfolio & Compare';
 $page_description = 'Explore the Apple product portfolio distributed by GE Tradecom Pvt. Ltd. across Assam — iPhone, Mac, iPad, Apple Watch, AirPods and TV & Home.';
 require_once __DIR__ . '/../app/includes/header.php';

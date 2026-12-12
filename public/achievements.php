@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../app/config/db.php';
+require_once __DIR__ . '/../app/includes/bootstrap.php';
 $page_title = 'Achievements & Recognition';
 $page_description = 'Recognition and moments from GE Tradecom Pvt. Ltd. — Apple Authorised General Trade (GT) Distributor for Assam, including the Jigar 2026 $ Attach Champion honour.';
 require_once __DIR__ . '/../app/includes/header.php';

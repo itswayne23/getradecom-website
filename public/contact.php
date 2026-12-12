@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../app/config/db.php';
+require_once __DIR__ . '/../app/includes/bootstrap.php';
 $page_title = 'Contact Us';
 $page_description = 'Contact GE Tradecom Pvt. Ltd. in Guwahati, Assam for retail trade, channel partner, product comparison and distribution network enquiries.';
 require_once __DIR__ . '/../app/includes/header.php';

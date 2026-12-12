@@ -1,6 +1,6 @@
 -- Remove SMB / Education / consumer positioning and "Apple India Store"
 -- references from product copy so the catalogue stays General Trade focused.
-USE getradecom_db;
+-- Run this inside the target database (do not hardcode a database name).
 
 UPDATE products SET
     description = 'Entry configuration for Assam''s Apple General Trade channel, available through authorised GE Tradecom retail partners.',

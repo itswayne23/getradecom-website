@@ -1,6 +1,5 @@
 <?php
-require_once __DIR__ . '/../../app/config/db.php';
-require_once __DIR__ . '/../../app/config/site.php';
+require_once __DIR__ . '/../../app/includes/bootstrap.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: ../index.php');

@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../app/config/db.php';
+require_once __DIR__ . '/../app/includes/bootstrap.php';
 $page_title = 'General Trade Distribution & Capabilities';
 $page_description = 'Apple General Trade (GT) distribution capabilities from GE Tradecom Pvt. Ltd. — channel management, product allocation, retail network development, supply chain and trade marketing across Assam.';
 require_once __DIR__ . '/../app/includes/header.php';

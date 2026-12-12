@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/../app/config/db.php';
+require __DIR__ . '/../app/includes/bootstrap.php';
 echo 'db=' . $pdo->query('SELECT DATABASE() d')->fetch()['d'] . PHP_EOL;
 $sql = "SELECT id, slug, name FROM products WHERE is_featured = 1 AND is_active = 1 ORDER BY FIELD(slug, 'iphone-duo','iphone-18-pro-max','iphone-18-pro','macbook-neo','imac','ipad-pro','apple-watch-ultra-4','airpods-5','apple-homeview'), id ASC LIMIT 9";
 foreach ($pdo->query($sql) as $r) {
