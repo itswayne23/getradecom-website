@@ -36,6 +36,16 @@ if (!function_exists('e')) {
     }
 }
 
+if (!function_exists('load_products_fallback')) {
+    function load_products_fallback(): array {
+        $jsonFile = dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'data' . DIRECTORY_SEPARATOR . 'products.json';
+        if (!is_file($jsonFile) || !is_readable($jsonFile)) {
+            return [];
+        }
+        return json_decode((string)file_get_contents($jsonFile), true) ?: [];
+    }
+}
+
 // Load .env strictly from project root (outside public/)
 $envFile = dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . '.env';
 if (is_file($envFile) && is_readable($envFile)) {

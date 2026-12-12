@@ -1,46 +1,28 @@
--- Database-agnostic schema: import this file INTO your target database
--- (phpMyAdmin > Import, or: mysql -u user -p your_db < schema.sql).
--- Intentionally does NOT create or switch databases, so the DB_NAME in .env wins.
+-- GE Tradecom Pvt. Ltd. — Apple Authorised General Trade (GT) Distributor (Assam)
+-- Clean Production Database Schema & Product Seed (Zero Pricing)
 
--- 1. Products Table
-CREATE TABLE products (
+CREATE DATABASE IF NOT EXISTS getradecom_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE getradecom_db;
+
+-- 1. Products Portfolio (Zero Pricing; General Trade Distribution Catalogue)
+CREATE TABLE IF NOT EXISTS products (
     id INT AUTO_INCREMENT PRIMARY KEY,
     category ENUM('iPhone','Mac','iPad','Watch','AirPods','TV & Home','Accessories') NOT NULL,
     name VARCHAR(150) NOT NULL,
-    slug VARCHAR(160) NOT NULL UNIQUE,
-    tagline VARCHAR(255),
-    description TEXT,
-    key_specs TEXT,
-    colors VARCHAR(255),
+    slug VARCHAR(150) NOT NULL UNIQUE,
+    tagline VARCHAR(255) NOT NULL,
+    description TEXT NOT NULL,
+    key_specs TEXT NOT NULL,
+    colors VARCHAR(255) DEFAULT NULL,
     image_url VARCHAR(255) DEFAULT 'assets/images/placeholder-product.png',
-    badge VARCHAR(50) DEFAULT NULL,
+    badge VARCHAR(40) DEFAULT NULL,
     is_featured TINYINT(1) DEFAULT 0,
     is_active TINYINT(1) DEFAULT 1,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- 2. Assam Dealers Table
-CREATE TABLE dealers (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    store_name VARCHAR(150) NOT NULL,
-    district VARCHAR(100) NOT NULL,
-    town VARCHAR(100) NOT NULL,
-    pin_code VARCHAR(10) NOT NULL,
-    address TEXT NOT NULL,
-    phone VARCHAR(30) NOT NULL,
-    email VARCHAR(120),
-    opening_hours VARCHAR(120) DEFAULT '10:30 AM – 8:30 PM (Mon–Sat)',
-    categories_handled VARCHAR(255) DEFAULT 'iPhone, Mac, iPad, Watch, Accessories',
-    map_url VARCHAR(255),
-    supports_pickup TINYINT(1) DEFAULT 1,
-    supports_delivery TINYINT(1) DEFAULT 0,
-    is_verified TINYINT(1) DEFAULT 1,
-    is_active TINYINT(1) DEFAULT 1,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
--- 3. Enquiries Table (General Trade, Channel Partner, Product Offers, Distribution, Stock Notify, Career)
-CREATE TABLE enquiries (
+-- 2. Enquiries Table (General Trade, Channel Partner, Product Offers, Distribution, Stock Notify, Career)
+CREATE TABLE IF NOT EXISTS enquiries (
     id INT AUTO_INCREMENT PRIMARY KEY,
     enquiry_type ENUM(
         'retail_trade','channel_partner','product_offers','distribution_network',
@@ -60,152 +42,55 @@ CREATE TABLE enquiries (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- 4. Workshops & Training Sessions
-CREATE TABLE workshops (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    title VARCHAR(180) NOT NULL,
-    topic VARCHAR(120),
-    trainer VARCHAR(120) DEFAULT 'GE Tradecom Certified Specialist',
-    city VARCHAR(100) NOT NULL,
-    venue VARCHAR(180) NOT NULL,
-    session_date DATE NOT NULL,
-    session_time VARCHAR(50) NOT NULL,
-    seats_total INT DEFAULT 20,
-    seats_booked INT DEFAULT 0,
-    is_active TINYINT(1) DEFAULT 1
-);
-
--- 5. Approved Campaigns & Promotions
-CREATE TABLE campaigns (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    title VARCHAR(180) NOT NULL,
-    segment VARCHAR(100) NOT NULL,
-    eligible_products VARCHAR(255) NOT NULL,
-    summary TEXT NOT NULL,
-    terms TEXT NOT NULL,
-    start_date DATE NOT NULL,
-    end_date DATE NOT NULL,
-    is_active TINYINT(1) DEFAULT 1
-);
-
--- 6. Authorised Service Centres
-CREATE TABLE service_centres (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    centre_name VARCHAR(160) NOT NULL,
-    city VARCHAR(100) NOT NULL,
-    address TEXT NOT NULL,
-    phone VARCHAR(30) NOT NULL,
-    services_offered VARCHAR(255) NOT NULL,
-    hours VARCHAR(120) NOT NULL,
-    is_verified TINYINT(1) DEFAULT 1,
-    is_active TINYINT(1) DEFAULT 1
-);
-
--- 7. Newsletter Subscribers
-CREATE TABLE subscribers (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    email VARCHAR(150) NOT NULL UNIQUE,
-    consent_given TINYINT(1) DEFAULT 1,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
--- 8. Admin Users (Default login: admin@getradecom.com / Admin@123)
-CREATE TABLE admin_users (
+-- 3. Marketing / Launch Subscribers (With Explicit Consent)
+CREATE TABLE IF NOT EXISTS subscribers (
     id INT AUTO_INCREMENT PRIMARY KEY,
     email VARCHAR(120) NOT NULL UNIQUE,
-    password_hash VARCHAR(255) NOT NULL,
-    name VARCHAR(100) NOT NULL
+    consent_given TINYINT(1) NOT NULL DEFAULT 1,
+    subscribed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Seed Admin User (Password: Admin@123)
-INSERT INTO admin_users (email, password_hash, name) VALUES
-('admin@getradecom.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'GE Tradecom Admin');
-
--- Seed Sample Products (Distributor-Safe, No Unverified Retail Prices)
-INSERT INTO products (category, name, slug, tagline, description, key_specs, colors, badge, is_featured) VALUES
-('iPhone', 'iPhone Duo', 'iphone-duo', 'Foldable iPhone. Twice the canvas.', 'Foldable flagship iPhone listed on Apple India with 256GB to 2TB configurations. Available for Assam channel enquiries through GE Tradecom.', 'From ₹2,99,900 | 256GB / 512GB / 1TB / 2TB | Foldable Form Factor', 'Star White, Night Sky', 'NEW', 1),
-('iPhone', 'iPhone 18 Pro', 'iphone-18-pro', 'Pro performance. Elevated to 2TB.', 'Pro iPhone lineup with capacities up to 2TB and four finishes. Fulfilled across Assam via verified GE Tradecom partners.', 'From ₹1,64,900 | 256GB / 512GB / 1TB / 2TB | Pro Camera System', 'Burgundy, Glacier, Silver, Black', 'PRO', 1),
-('iPhone', 'iPhone Air', 'iphone-air', 'Remarkably thin. Built to move.', 'Ultra-light iPhone Air in four signature finishes, distributed across Assam partner outlets.', 'From ₹1,49,900 | Ultra-Thin Design | Apple India Lineup', 'Sky Blue, Light Gold, Cloud White, Space Black', 'NEW', 0),
-('iPhone', 'iPhone 17', 'iphone-17', 'Everyday brilliance in five finishes.', 'Core iPhone 17 lineup with vibrant colour options and dependable all-day capability.', 'From ₹99,900 | Five Colour Finishes | Apple India Lineup', 'Lavender, Sage, Mist Blue, White, Black', 'POPULAR', 0),
-('iPhone', 'iPhone 17e', 'iphone-17e', 'Essential iPhone. Smart value.', 'Accessible entry into the latest iPhone generation for consumers, students, and SMB fleets.', 'From ₹79,900 | Essential Lineup | Apple India Store', 'Soft Pink, White, Black', NULL, 0),
-('iPhone', 'iPhone 16', 'iphone-16', 'Proven performance for daily workflows.', 'Dependable iPhone 16 family available through verified GE Tradecom Assam channel partners.', 'From ₹89,900 | Proven Generation | Apple India Store', 'Black, Pink, White, Teal, Ultramarine', NULL, 0),
-('Mac', 'MacBook Neo', 'macbook-neo', 'The magic of Mac at a surprising price.', 'Compact MacBook Neo in 256GB and 512GB configurations with four expressive finishes.', 'From ₹79,900 | 256GB / 512GB | 8 Colour & Storage Combinations', 'Blush, Indigo, Silver, Citrus', 'NEW', 1),
-('Mac', 'MacBook Air 13" and 15"', 'macbook-air', 'Thin. Fast. Powerful and portable.', 'Apple Silicon MacBook Air family ideal for SMEs, educators, and mobile professionals across Assam.', 'From ₹1,49,900 | 13-inch & 15-inch | Fanless Portability', 'Sky Blue, Silver, Starlight, Midnight', 'POPULAR', 0),
-('Mac', 'MacBook Pro 14" and 16"', 'macbook-pro', 'A powerful laptop for every kind of pro.', 'Workstation-class MacBook Pro featuring M6 on the 14-inch model for creators and engineers.', 'From ₹2,39,900 | New 14" with M6 | 14-inch & 16-inch', 'Space Black, Silver', 'NEW', 1),
-('Mac', 'MacBook Pro PROLED XDR Display', 'macbook-pro-proled-xdr', 'The most advanced MacBook Pro with the world''s best laptop display.', 'Flagship 14-inch & 16-inch MacBook Pro featuring PROLED XDR display technology for colour-critical workflows.', 'From ₹3,49,900 | PROLED XDR Display | 14-inch & 16-inch', 'Space Black, Silver', 'NEW', 0),
-('Mac', 'iMac', 'imac', 'An all-in-one desktop for creativity and productivity.', 'Sleek desktop iMac built for reception desks, creative teams, classrooms, and home offices.', 'From ₹1,74,900 | All-in-One Desktop | Apple India Lineup', 'Blue, Purple, Pink, Orange, Yellow, Green, Silver', 'NEW', 0),
-('Mac', 'Mac mini', 'mac-mini', 'The mini-est, most affordable Mac desktop.', 'Small-footprint Mac mini ideal for office deployments, labs, and developers.', 'From ₹99,900 | Compact Desktop | Apple India Lineup', 'Silver', 'NEW', 0),
-('Mac', 'Mac Studio', 'mac-studio', 'Powerful performance and connectivity for pros.', 'High-throughput Mac Studio engineered for 3D, video, audio, and software build pipelines.', 'From ₹2,79,900 | Studio Desktop | Apple India Lineup', 'Silver', 'NEW', 0),
-('Mac', 'Studio Display', 'studio-display', 'A 5K Retina display that''s perfect for Mac.', 'Apple Studio Display with multiple glass, stand, and mount configurations for Mac desks.', 'From ₹1,89,900 | 5K Retina | Multiple Glass & Stand Options', 'Silver', NULL, 0),
-('Mac', 'Studio Display XDR', 'studio-display-xdr', 'The ultimate 5K Retina XDR display for creative and pro workflows.', 'Studio Display XDR offering multiple glass, stand, and VESA mount configurations.', 'From ₹3,99,900 | 5K Retina XDR | Glass & Mount Options', 'Silver', 'PRO', 0),
-('iPad', 'iPad Pro', 'ipad-pro', 'The ultimate iPad experience with the most advanced technology.', '11-inch & 13-inch iPad Pro (M5) with Wi-Fi and Wi-Fi + Cellular options, plus nano-texture glass on 1TB/2TB.', 'From ₹1,39,900 | Apple M5 | 11" & 13" | 256GB–2TB', 'Space Black, Silver', 'PRO', 1),
-('iPad', 'iPad Air', 'ipad-air', 'Serious performance in a thin and light design.', '11-inch & 13-inch iPad Air (M4) built for students, educators, and mobile business teams across Assam.', 'From ₹89,900 | Apple M4 | 11" & 13" Display', 'Space Grey, Blue, Purple, Starlight', 'POPULAR', 0),
-('iPad', 'iPad', 'ipad-a16', 'The colourful, all-screen iPad for the things you do every day.', 'All-screen iPad powered by A16 in four bright finishes for schools, retail counters, and daily use.', 'From ₹49,900 | A16 Chip | All-Screen Design', 'Blue, Pink, Yellow, Silver', NULL, 0),
-('iPad', 'iPad mini', 'ipad-mini', 'The full iPad experience in an ultra-portable design.', 'Compact iPad mini powered by A20 Pro for field teams, healthcare, aviation, and note-taking.', 'From ₹82,900 | A20 Pro Chip | Ultra-Portable', 'Space Grey, Starlight', 'NEW', 0),
-('Watch', 'Apple Watch Series 12', 'apple-watch-series-12', 'The ultimate way to watch your health.', 'Latest Apple Watch Series 12 across aluminium and premium case finishes with varied band pairings.', 'From ₹56,900 | Aluminium & Premium Cases | Multi-Size', 'Dark Bronze, Light Gold, Black, Space Grey, Radiant Gold, Natural, Pearl White, Night Blue', 'NEW', 1),
-('Watch', 'Apple Watch Ultra 4', 'apple-watch-ultra-4', 'The ultimate sports and adventure watch.', 'Built for outdoor endurance, adventure, and demanding conditions in Natural and Black titanium.', 'From ₹1,09,900 | Rugged Titanium Case | Ultra Lineup', 'Natural, Black', 'NEW', 0),
-('Watch', 'Apple Watch SE 3', 'apple-watch-se-3', 'Essential health features at a great value.', 'Accessible Apple Watch SE 3 with core safety, fitness, and notification features.', 'From ₹29,900 | Midnight & Starlight | Essential Watch', 'Midnight, Starlight', NULL, 0),
-('AirPods', 'AirPods 5', 'airpods-5', 'Discover the magic of Active Noise Cancellation.', 'AirPods 5 featuring Active Noise Cancellation on Apple India.', '₹14,900 | Active Noise Cancellation | Open-Fit Design', 'White', 'NEW', 0),
-('AirPods', 'AirPods 5 with Wireless Charging Case', 'airpods-5-wireless-case', 'Active Noise Cancellation, volume swipe and longer battery life.', 'AirPods 5 paired with a Wireless Charging Case for seamless desk and travel top-ups.', '₹17,900 | Wireless Charging Case | Volume Swipe', 'White', 'NEW', 0),
-('AirPods', 'AirPods Pro 3', 'airpods-pro-3', 'The world''s best in-ear Active Noise Cancellation, with heart rate sensing during workouts.', 'AirPods Pro 3 with MagSafe Charging Case (USB-C) and workout heart-rate sensing.', '₹27,900 | Heart-Rate Sensing | MagSafe USB-C Case', 'White', 'POPULAR', 0),
-('AirPods', 'AirPods Max 2', 'airpods-max-2', 'The ultimate over-ear personal listening experience.', 'AirPods Max 2 over-ear headphones listed on Apple India with spatial audio.', '₹74,900 | Over-Ear Headphones | Spatial Audio', 'Black, Purple, Midnight, Starlight', 'PRO', 0),
-('TV & Home', 'Apple TV 4K', 'apple-tv-4k', 'Cinematic 4K for living rooms and boardrooms.', 'Apple TV 4K streaming and AirPlay presentation hub for homes, lounges, and meeting rooms.', '4K HDR | AirPlay Hub | Apple India Store', 'Black', NULL, 0),
-('TV & Home', 'HomePod mini 2', 'homepod-mini-2', 'Room-filling sound in five finishes.', 'Compact HomePod mini 2 smart speaker available in five colourways.', '5 Finishes | Smart Home & Audio | Apple India', 'White, Dark Blue, Dark Green, Light Pink, Midnight', 'NEW', 0),
-('Accessories', 'Beats 360', 'beats-360', 'Over-ear Beats with interchangeable cushions.', 'Beats 360 over-ear headphones featuring customizable interchangeable cushion kits.', 'Beats | Over-Ear | Interchangeable Cushions', 'Black, Pink, Sky, Cloud', 'BEATS', 0),
-('Accessories', 'Powerbeats Pro 2', 'powerbeats-pro-2', 'Heart-rate monitoring meets secure-fit ANC.', 'Powerbeats Pro 2 wireless earbuds with built-in heart-rate monitoring and Active Noise Cancellation.', 'Beats | Heart-Rate Monitoring | ANC | Wireless Earbuds', 'Jet Black', 'BEATS', 0),
-('Accessories', 'Powerbeats Fit', 'powerbeats-fit', 'Locked-in wingtips. Active Noise Cancellation.', 'Powerbeats Fit wireless earbuds with secure-fit wingtips and ANC.', 'Beats | Secure-Fit Wingtips | ANC', 'Spark Orange', 'BEATS', 0),
-('Accessories', 'Beats Studio Pro', 'beats-studio-pro', 'Studio-tuned over-ear ANC.', 'Beats Studio Pro wireless over-ear headphones with Active Noise Cancellation.', 'Beats | Over-Ear | ANC', 'Sandstone', 'BEATS', 0),
-('Accessories', 'Beats Solo 4', 'beats-solo-4', 'Iconic on-ear wireless sound.', 'Beats Solo 4 wireless on-ear headphones for everyday listening.', 'Beats | On-Ear Wireless', 'Slate Blue', 'BEATS', 0),
-('Accessories', 'Beats 360 UltraPlush Cushion Kit', 'beats-360-ultraplush-cushion-kit', 'Plush comfort swap for Beats 360.', 'Replacement/interchangeable UltraPlush cushion kit designed for Beats 360.', 'Beats 360 Compatible | Cushion Kit', 'Black, Cloud', 'BEATS', 0),
-('Accessories', 'Beats 360 Performance Knit Cushion Kit', 'beats-360-performance-knit-cushion-kit', 'Breathable knit cushions for Beats 360.', 'Replacement/interchangeable Performance Knit cushion kit for Beats 360.', 'Beats 360 Compatible | Cushion Kit', 'Volt, Navy', 'BEATS', 0),
-('Accessories', 'iPhone Duo Case', 'iphone-duo-case', 'Tailored protection for iPhone Duo.', 'Official Apple protective case engineered specifically for the foldable iPhone Duo.', 'Compatible: iPhone Duo | Apple Accessories', 'Sand, Navy Blue', NULL, 0),
-('Accessories', 'iPhone Duo Folio with Kickstand', 'iphone-duo-folio-kickstand', 'Folio protection with built-in viewing stand.', 'Official iPhone Duo Folio with integrated kickstand for hands-free viewing.', 'Compatible: iPhone Duo | Integrated Kickstand', 'Taupe, Navy Blue', NULL, 0),
-('Accessories', 'iPhone 18 Pro Silicone Case with MagSafe', 'iphone-18-pro-silicone-case', 'Soft-touch silicone with MagSafe alignment.', 'Apple Silicone Case with MagSafe designed for iPhone 18 Pro.', 'Compatible: iPhone 18 Pro | MagSafe', 'Crisp Blue, Magenta, Navy, Black', NULL, 0),
-('Accessories', 'iPhone 18 Pro TechWoven Case with MagSafe', 'iphone-18-pro-techwoven-case', 'Textured TechWoven finish with MagSafe.', 'Apple TechWoven Case with MagSafe tailored for iPhone 18 Pro.', 'Compatible: iPhone 18 Pro | TechWoven | MagSafe', 'Burgundy, Chambray Blue', NULL, 0),
-('Accessories', 'iPhone 18 Pro Clear Case with MagSafe', 'iphone-18-pro-clear-case', 'Crystal-clear protection that shows the finish.', 'Apple Clear Case with MagSafe engineered for iPhone 18 Pro.', 'Compatible: iPhone 18 Pro | MagSafe | Clear', 'Clear', NULL, 0),
-('Accessories', 'iPhone FineWoven Wallet with MagSafe', 'iphone-finewoven-wallet-magsafe', 'Snap-on MagSafe card carry.', 'Apple FineWoven Wallet with MagSafe for MagSafe-compatible iPhone models.', 'Compatible: MagSafe iPhone | FineWoven', 'Wildflower Blue, Navy, Burgundy, Magenta, Olive', NULL, 0),
-('Accessories', 'Wrist Strap', 'wrist-strap', 'Secure everyday carry for cases & AirPods.', 'Apple Wrist Strap compatible with select iPhone cases and AirPods cases.', 'Compatible: iPhone Cases / AirPods Case', 'Crisp Blue', NULL, 0),
-('Accessories', 'Crossbody Strap', 'crossbody-strap', 'Hands-free carry for compatible iPhone cases.', 'Apple Crossbody Strap designed for compatible iPhone cases.', 'Compatible: iPhone Cases', 'Crisp Blue, Burgundy, Light Grey', NULL, 0),
-('Accessories', 'MagSafe Charger', 'magsafe-charger', 'Fast magnetic wireless charging for iPhone.', 'Official Apple MagSafe Charger with magnetic alignment and cable options.', 'Compatible: iPhone | Magnetic Wireless Charging', 'White', NULL, 0),
-('Accessories', 'iPhone Air MagSafe Battery', 'iphone-air-magsafe-battery', 'Slim snap-on power for iPhone Air.', 'Dedicated MagSafe Battery pack engineered for iPhone Air.', 'Compatible: iPhone Air | MagSafe', 'White', 'NEW', 0),
-('Accessories', 'Sport Band', 'apple-watch-sport-band', 'Durable fluoroelastomer band for Apple Watch.', 'Official Apple Watch Sport Band in seasonal colours.', 'Compatible: Apple Watch | Fluoroelastomer', 'Wildflower Blue', NULL, 0),
-('Accessories', 'Sport Loop', 'apple-watch-sport-loop', 'Breathable woven nylon loop.', 'Soft, breathable Apple Watch Sport Loop with hook-and-loop fastener.', 'Compatible: Apple Watch | Woven Nylon', 'Burgundy', NULL, 0),
-('Accessories', 'Magnetic Link', 'apple-watch-magnetic-link', 'Effortless magnetic wrap for Apple Watch.', 'Refined Apple Watch Magnetic Link band for everyday and business wear.', 'Compatible: Apple Watch | Magnetic Closure', 'Camel', NULL, 0),
-('Accessories', 'AirTag', 'airtag', 'Keep track of keys, bags, and field gear.', 'Apple AirTag available in Single and 4-pack options for Find My tracking.', 'Single / 4-Pack | Find My Network', 'White', NULL, 0),
-('Accessories', 'AirTag FineWoven Key Ring', 'airtag-finewoven-key-ring', 'Secure FineWoven loop for AirTag.', 'Official AirTag FineWoven Key Ring accessory.', 'Compatible: AirTag | FineWoven', 'Olive', NULL, 0),
-('Accessories', 'Apple Pencil Pro', 'apple-pencil-pro', 'Precision stylus with squeeze & haptic feedback.', 'Apple Pencil Pro with squeeze gestures, barrel roll, and magnetic pairing for compatible iPads.', 'Squeeze & Barrel Roll | Haptic Feedback | Find My', 'White', 'NEW', 0),
-('Accessories', 'Apple Pencil (USB-C)', 'apple-pencil-usbc', 'Everyday precision for notes and markup.', 'Apple Pencil (USB-C) ideal for classrooms, students, and daily iPad note-taking.', 'USB-C Pairing & Charging | Compatible iPads', 'White', NULL, 0),
-('Accessories', 'Smart Folio', 'smart-folio', 'Slim front-and-back cover for iPad.', 'Apple Smart Folio for iPad mini and compatible iPad models.', 'Compatible: iPad mini & iPad | Magnetic Cover', 'Navy', NULL, 0),
-('Accessories', 'Magic Keyboard for iPad Pro', 'magic-keyboard-ipad-pro', 'Floating cantilever typing & trackpad for iPad Pro.', 'Magic Keyboard engineered for iPad Pro with responsive keys and built-in trackpad.', 'Compatible: iPad Pro | Backlit Keys & Trackpad', 'White', 'PRO', 0),
-('Accessories', 'Magic Keyboard', 'magic-keyboard', 'Wireless tactile typing for Mac.', 'Official Apple Magic Keyboard available in multiple layouts and configurations.', 'Compatible: Mac | Wireless Rechargeable', 'White, Black', NULL, 0),
-('Accessories', 'Magic Mouse', 'magic-mouse', 'Multi-Touch wireless mouse for Mac.', 'Official Apple Magic Mouse with Multi-Touch surface.', 'Compatible: Mac | Multi-Touch Surface', 'White, Black', NULL, 0),
-('Accessories', 'Magic Trackpad', 'magic-trackpad', 'Force Touch gesture control for Mac.', 'Official Apple Magic Trackpad supporting full Multi-Touch and Force Touch gestures.', 'Compatible: Mac | Force Touch', 'White, Black', NULL, 0),
-('Accessories', '35W Dual USB-C Port Power Adapter', '35w-dual-usb-c-power-adapter', 'Charge two devices simultaneously.', 'Compact Apple 35W Dual USB-C Port Power Adapter for MacBook, iPad, and iPhone.', '35W Output | Dual USB-C Ports', 'White', NULL, 0),
-('Accessories', 'USB-C Charge Cable', 'usb-c-charge-cable', 'Woven USB-C charging & sync cable.', 'Official Apple USB-C Charge Cable available in multiple lengths.', 'USB-C | Multiple Lengths', 'White', NULL, 0),
-('Accessories', 'Polishing Cloth', 'polishing-cloth', 'Safe cleaning for nano-texture & XDR glass.', 'Soft, non-abrasive Apple Polishing Cloth safe for any Apple display.', 'Safe for Nano-Texture & XDR Displays', 'White', NULL, 0),
-('Accessories', 'EarPods (USB-C)', 'earpods-usbc', 'Plug-and-play USB-C wired audio.', 'Apple EarPods (USB-C) with built-in remote and microphone.', 'USB-C Connector | Built-in Mic & Remote', 'White', NULL, 0),
-('Accessories', 'Siri Remote', 'siri-remote', 'Precision touch clickpad for Apple TV.', 'Official Apple Siri Remote for Apple TV 4K.', 'Compatible: Apple TV | Touch Clickpad', 'Silver, Black', NULL, 0);
-
--- Seed Sample Assam Dealers
-INSERT INTO dealers (store_name, district, town, pin_code, address, phone, email, opening_hours, categories_handled, map_url, supports_pickup, supports_delivery) VALUES
-('GE Tradecom Partner — GS Road Hub', 'Kamrup Metropolitan (Guwahati)', 'Guwahati', '781005', 'GS Road, Christian Basti, Guwahati, Assam', '+91 361 234 5601', 'guwahati@getradecom.com', '10:30 AM – 8:30 PM (Mon–Sat)', 'iPhone, Mac, iPad, Watch, AirPods, Accessories', 'https://maps.google.com/?q=GS+Road+Guwahati+Assam', 1, 1),
-('Brahmaputra Digital Point', 'Dibrugarh', 'Dibrugarh', '786001', 'HS Road, Near Thana Chariali, Dibrugarh, Assam', '+91 373 232 4102', 'dibrugarh@getradecom.com', '10:00 AM – 8:00 PM (Mon–Sat)', 'iPhone, Mac, iPad, Watch, Accessories', 'https://maps.google.com/?q=Dibrugarh+Assam', 1, 0),
-('Upper Assam Tech Retail', 'Jorhat', 'Jorhat', '785001', 'AT Road, Gar-Ali, Jorhat, Assam', '+91 376 230 1188', 'jorhat@getradecom.com', '10:30 AM – 8:00 PM (Mon–Sat)', 'iPhone, iPad, Watch, AirPods', 'https://maps.google.com/?q=Jorhat+Assam', 1, 0),
-('Central Assam Apple Zone', 'Nagaon', 'Nagaon', '782001', 'Haibargaon Main Road, Nagaon, Assam', '+91 3672 220 450', 'nagaon@getradecom.com', '10:00 AM – 8:00 PM (Mon–Sat)', 'iPhone, Mac, Watch, Accessories', 'https://maps.google.com/?q=Nagaon+Assam', 1, 0),
-('Barak Valley Authorised Outlet', 'Cachar (Silchar)', 'Silchar', '788001', 'Central Road, Silchar, Cachar, Assam', '+91 3842 245 790', 'silchar@getradecom.com', '10:30 AM – 8:30 PM (Mon–Sat)', 'iPhone, Mac, iPad, AirPods, Accessories', 'https://maps.google.com/?q=Silchar+Assam', 1, 1);
-
--- Seed Sample Assam Workshops
-INSERT INTO workshops (title, topic, trainer, city, venue, session_date, session_time, seats_total, seats_booked) VALUES
-('Getting Started with MacBook M4', 'Productivity & Apple Silicon Workflows', 'Rohan Sarma (Apple Channel Trainer)', 'Guwahati', 'GE Tradecom Experience Lounge, GS Road', '2026-12-05', '11:00 AM – 12:30 PM', 25, 9),
-('iPhone Photography & Pro Video', '48MP Camera & Cinematic Editing', 'Ananya Das (Creative Specialist)', 'Dibrugarh', 'Brahmaputra Digital Studio, HS Road', '2026-12-12', '3:00 PM – 4:30 PM', 20, 6),
-('iPad & Apple Pencil for Business', 'Mobile Workflows & Team Notes', 'Kangkan Bora (B2B Solutions Lead)', 'Jorhat', 'Upper Assam Tech Hub, Gar-Ali', '2026-12-19', '11:30 AM – 1:00 PM', 18, 4);
-
--- Seed Sample Approved Campaigns
-INSERT INTO campaigns (title, segment, eligible_products, summary, terms, start_date, end_date) VALUES
-('Assam Enterprise Mac M4 Deployment Drive', 'SMEs & Institutions', 'MacBook Air M4, MacBook Pro M4 Pro', 'Structured consultation, team sizing, and partner-coordinated fleet fulfilment for Assam businesses and educational institutions.', 'Subject to corporate verification, stock allocation, and participating Assam channel partner commercial terms.', '2026-11-01', '2026-12-31'),
-('Verified Outlet Trade-In Evaluation Week', 'Individual & Business Upgrades', 'iPhone 17 Pro, MacBook Air M4, iPad Air', 'Bring eligible existing devices for physical inspection and upgrade guidance at participating verified GE Tradecom partner outlets.', 'Valuation depends on physical inspection, working condition, and participating partner programme rules.', '2026-11-15', '2026-12-20');
-
--- Seed Sample Service Centres
-INSERT INTO service_centres (centre_name, city, address, phone, services_offered, hours) VALUES
-('Guwahati Authorised Service Desk', 'Guwahati', 'GS Road, Christian Basti, Guwahati, Assam 781005', '+91 361 234 5699', 'Hardware Diagnostics, Battery Service, Warranty Verification', '10:00 AM – 6:30 PM (Mon–Sat)'),
-('Upper Assam Care Point', 'Dibrugarh', 'HS Road, Dibrugarh, Assam 786001', '+91 373 232 4199', 'iPhone & Mac Diagnostics, Software Support, Escalation Intake', '10:00 AM – 6:00 PM (Mon–Sat)');
+-- Seed Current Active Products (Synced from data/products.json, Zero Pricing)
+INSERT INTO products (category, name, slug, tagline, description, key_specs, colors, image_url, badge, is_featured, is_active) VALUES
+('iPhone', 'iPhone Duo', 'iphone-duo', 'Foldable iPhone. Twice the canvas.', 'Foldable flagship iPhone listed on Apple India with 256GB to 2TB configurations. Available for Assam channel enquiries through GE Tradecom.', '256GB / 512GB / 1TB / 2TB | Foldable Form Factor', 'Star White, Night Sky', 'assets/images/placeholder-product.png', 'NEW', 1, 1),
+('iPhone', 'iPhone 18 Pro Max', 'iphone-18-pro-max', 'Pro performance. Maximum canvas.', 'Flagship 6.9-inch iPhone 18 Pro Max with configurations up to 2TB in four finishes across Assam.', '256GB / 512GB / 1TB / 2TB | Pro Camera System', 'Burgundy, Glacier, Silver, Black', 'assets/images/products/iphone-18-pro-max/iphone-18-pro-max-burgundy.png', 'PRO', 1, 1),
+('iPhone', 'iPhone 18 Pro', 'iphone-18-pro', 'Pro performance. Elevated to 2TB.', 'Pro iPhone lineup with capacities up to 2TB and four finishes. Fulfilled across Assam via verified GE Tradecom partners.', '256GB / 512GB / 1TB / 2TB | Pro Camera System', 'Burgundy, Glacier, Silver, Black', 'assets/images/placeholder-product.png', 'PRO', 1, 1),
+('iPhone', 'iPhone Air', 'iphone-air', 'Remarkably thin. Built to move.', 'Ultra-light iPhone Air in four signature finishes, distributed across Assam partner outlets.', 'Ultra-Thin Design | Apple India Lineup', 'Sky Blue, Light Gold, Cloud White, Space Black', 'assets/images/placeholder-product.png', 'NEW', 0, 1),
+('iPhone', 'iPhone 17', 'iphone-17', 'Everyday brilliance in five finishes.', 'Core iPhone 17 lineup with vibrant colour options and dependable all-day capability.', 'Five Colour Finishes | Apple India Lineup', 'Lavender, Sage, Mist Blue, White, Black', 'assets/images/placeholder-product.png', 'POPULAR', 0, 1),
+('iPhone', 'iPhone 17e', 'iphone-17e', 'Essential iPhone. Smart value.', 'Entry configuration for Assam''s Apple General Trade channel, available through authorised GE Tradecom retail partners.', 'Essential Lineup | General Trade Channel', 'Soft Pink, White, Black', 'assets/images/placeholder-product.png', NULL, 0, 1),
+('iPhone', 'iPhone 16', 'iphone-16', 'Proven performance for daily workflows.', 'Dependable iPhone 16 family available through verified GE Tradecom Assam channel partners.', 'Proven Generation | General Trade Channel', 'Black, Pink, White, Teal, Ultramarine', 'assets/images/placeholder-product.png', NULL, 0, 1),
+('Mac', 'MacBook Neo', 'macbook-neo', 'The magic of Mac in a compact everyday design.', 'Compact MacBook Neo in 256GB and 512GB configurations with four expressive finishes.', 'Apple Silicon | Everyday Mac', 'Silver, Blush, Citrus, Indigo', 'assets/images/products/macbook-neo/macbook-neo-silver.png', NULL, 1, 1),
+('Mac', 'MacBook Air 13" and 15"', 'macbook-air', 'Thin. Fast. Powerful and portable.', 'Apple Silicon MacBook Air family suited to Assam''s retail channel and mobile professional workflows.', '13" & 15" | All-Day Battery', 'Sky Blue, Starlight, Midnight, Silver', 'assets/images/products/macbook-air/macbook-air-sky-blue.png', NULL, 0, 1),
+('Mac', 'MacBook Pro 14" and 16"', 'macbook-pro', 'A powerful laptop for every kind of pro.', 'Workstation-class MacBook Pro featuring M6 on the 14-inch model for creators and engineers.', 'New 14" with M6 | 14" & 16"', 'Space Black, Silver', 'assets/images/products/macbook-pro/macbook-pro-space-black.png', 'NEW', 0, 1),
+('Mac', 'MacBook Pro 14" and 16" PROLED XDR Display', 'macbook-pro-proled-xdr', 'The most advanced MacBook Pro with the world''s best laptop display.', 'Flagship 14-inch & 16-inch MacBook Pro featuring PROLED XDR display technology for colour-critical workflows.', 'PROLED XDR Display | 14" & 16"', 'Space Black, Silver', 'assets/images/products/macbook-pro-proled-xdr/macbook-pro-proled-xdr-space-black.png', 'NEW', 0, 1),
+('Mac', 'iMac', 'imac', 'An all-in-one desktop for creativity and productivity.', 'Sleek all-in-one iMac for creative work, retail counters, and home offices across Assam.', '24" 4.5K Retina | All-in-One', 'Blue, Purple, Pink, Orange, Yellow, Green, Silver', 'assets/images/products/imac/imac-blue.png', 'NEW', 1, 1),
+('Mac', 'Mac mini', 'mac-mini', 'The mini-est, most affordable Mac desktop.', 'Small-footprint Mac mini suited to office deployments and developer workflows.', 'Compact Desktop | Apple Silicon', 'Silver', 'assets/images/products/mac-mini/mac-mini.png', 'NEW', 0, 1),
+('Mac', 'Mac Studio', 'mac-studio', 'Powerful performance and connectivity for pros.', 'High-throughput Mac Studio engineered for 3D, video, audio, and software build pipelines.', 'Pro Workstation | High-Speed I/O', 'Silver', 'assets/images/products/mac-studio/mac-studio.png', 'NEW', 0, 1),
+('Mac', 'Studio Display', 'studio-display', 'A 5K Retina display that''s perfect for Mac.', 'Apple Studio Display with multiple glass, stand, and mount configurations for Mac desks.', '27" 5K Retina | Studio Camera & Audio', 'Silver', 'assets/images/products/studio-display/studio-display.png', NULL, 0, 1),
+('Mac', 'Studio Display XDR', 'studio-display-xdr', 'The ultimate 5K Retina XDR display for creative and pro workflows.', 'Studio Display XDR offering multiple glass, stand, and VESA mount configurations.', '5K Retina XDR | Pro Workflows', 'Silver', 'assets/images/products/studio-display-xdr/studio-display-xdr.png', NULL, 0, 1),
+('iPad', 'iPad Pro', 'ipad-pro', 'The ultimate iPad experience with the most advanced technology.', '11-inch & 13-inch iPad Pro (M5) with Wi-Fi and Wi-Fi + Cellular options, plus nano-texture glass on 1TB/2TB.', 'Apple M5 | 11" & 13" | 256GB–2TB', 'Space Black, Silver', 'assets/images/products/ipad-pro/ipad-pro-space-black.png', 'PRO', 1, 1),
+('iPad', 'iPad Air', 'ipad-air', 'Serious performance in a thin and light design.', '11-inch & 13-inch iPad Air (M4) for mobile business and retail teams across Assam.', 'Apple M4 | 11" & 13" Display', 'Space Grey, Blue, Purple, Starlight', 'assets/images/products/ipad-air/ipad-air-space-grey.png', 'POPULAR', 0, 1),
+('iPad', 'iPad', 'ipad-a16', 'The colourful, all-screen iPad for the things you do every day.', 'All-screen iPad powered by A16 in four bright finishes for retail counters and everyday use.', 'A16 Chip | All-Screen Design', 'Blue, Pink, Yellow, Silver', 'assets/images/products/ipad-a16/ipad-blue.png', NULL, 0, 1),
+('iPad', 'iPad mini', 'ipad-mini', 'The full iPad experience in an ultra-portable design.', 'Compact iPad mini powered by A20 Pro for field teams, healthcare, aviation, and note-taking.', 'A20 Pro Chip | Ultra-Portable', 'Space Grey, Starlight', 'assets/images/products/ipad-mini/ipad-mini-space-grey.png', 'NEW', 0, 1),
+('Watch', 'Apple Watch Series 12', 'apple-watch-series-12', 'The ultimate way to watch your health.', 'Latest Apple Watch Series 12 across aluminium and premium case finishes with varied band pairings.', 'Aluminium & Premium Cases | Multi-Size', 'Dark Bronze, Light Gold, Black, Space Grey, Radiant Gold, Natural, Pearl White, Night Blue', 'assets/images/placeholder-product.png', 'NEW', 0, 1),
+('Watch', 'Apple Watch Ultra 4', 'apple-watch-ultra-4', 'The ultimate sports and adventure watch.', 'Built for outdoor endurance, adventure, and demanding conditions in Natural and Black titanium.', 'Rugged Titanium Case | Ultra Lineup', 'Natural, Black', 'assets/images/placeholder-product.png', 'NEW', 1, 1),
+('Watch', 'Apple Watch SE 3', 'apple-watch-se-3', 'Essential health features at a great value.', 'Accessible Apple Watch SE 3 with core safety, fitness, and notification features.', 'Midnight & Starlight | Essential Watch', 'Midnight, Starlight', 'assets/images/placeholder-product.png', NULL, 0, 1),
+('AirPods', 'AirPods 5', 'airpods-5', 'Discover the magic of Active Noise Cancellation.', 'AirPods 5 featuring Active Noise Cancellation on Apple India.', 'Active Noise Cancellation | Open-Fit Design', 'White', 'assets/images/products/airpods-5/airpods-5.png', 'NEW', 1, 1),
+('AirPods', 'AirPods 5 with Wireless Charging Case', 'airpods-5-wireless-case', 'Active Noise Cancellation, volume swipe and longer battery life.', 'AirPods 5 paired with a Wireless Charging Case for seamless desk and travel top-ups.', 'Wireless Charging Case | Volume Swipe', 'White', 'assets/images/products/airpods-5-wireless-case/airpods-5-wireless-case.png', 'NEW', 0, 1),
+('AirPods', 'AirPods Pro 3', 'airpods-pro-3', 'The world''s best in-ear Active Noise Cancellation, with heart rate sensing during workouts.', 'AirPods Pro 3 with MagSafe Charging Case (USB-C) and workout heart-rate sensing.', 'Heart-Rate Sensing | MagSafe USB-C Case', 'White', 'assets/images/products/airpods-pro-3/airpods-pro-3.png', 'POPULAR', 0, 1),
+('AirPods', 'AirPods Max 2', 'airpods-max-2', 'The ultimate over-ear personal listening experience.', 'AirPods Max 2 over-ear headphones listed on Apple India with spatial audio.', 'Over-Ear Headphones | Spatial Audio', 'Midnight, Starlight, Blue, Purple, Orange', 'assets/images/products/airpods-max-2/airpods-max-2-midnight.png', 'PRO', 0, 1),
+('TV & Home', 'Apple TV 4K', 'apple-tv-4k', 'The ultimate cinematic experience.', 'Apple TV 4K with Siri Remote for living rooms, executive lounges, and boardroom AirPlay.', '4K HDR | Siri Remote', 'Black', 'assets/images/products/apple-tv-4k/apple-tv-4k-black.png', 'NEW', 0, 1),
+('TV & Home', 'HomePod mini 2', 'homepod-mini-2', 'Room-filling sound in a compact design.', 'HomePod mini 2 delivering room-filling 360-degree audio and smart home control in five finishes.', '5 Finishes | Smart Home & Audio', 'Dark Green, White, Dark Blue, Light Pink, Midnight', 'assets/images/products/homepod-mini-2/homepod-mini-2-dark-green.png', 'NEW', 0, 1),
+('TV & Home', 'Apple HomeView', 'apple-homeview', 'Keep the whole home connected, entertained and in the know.', 'Apple HomeView smart home display for seamless home control, calls, and entertainment across Assam.', 'Smart Home Display | General Trade Channel', 'Silver, Light Pink, Starlight, Natural', 'assets/images/products/apple-homeview/apple-homeview-silver.png', 'NEW', 1, 1),
+('TV & Home', 'HomePod', 'homepod', 'Immersive, high-fidelity audio. Profound sound.', 'Full-size HomePod engineered for room-sensing computational audio and spatial sound.', 'Spatial Audio | Room Sensing', 'Midnight, White', 'assets/images/products/homepod/homepod-midnight.png', NULL, 0, 1)
+ON DUPLICATE KEY UPDATE
+  category = VALUES(category),
+  name = VALUES(name),
+  tagline = VALUES(tagline),
+  description = VALUES(description),
+  key_specs = VALUES(key_specs),
+  colors = VALUES(colors),
+  image_url = VALUES(image_url),
+  badge = VALUES(badge),
+  is_featured = VALUES(is_featured),
+  is_active = VALUES(is_active);

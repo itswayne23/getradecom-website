@@ -2,9 +2,20 @@
 require_once __DIR__ . '/../app/includes/bootstrap.php';
 
 $slug = trim($_GET['slug'] ?? '');
-$stmt = $pdo->prepare("SELECT * FROM products WHERE slug = :slug AND is_active = 1 LIMIT 1");
-$stmt->execute([':slug' => $slug]);
-$product = $stmt->fetch();
+$product = false;
+try {
+    $stmt = $pdo->prepare("SELECT * FROM products WHERE slug = :slug AND is_active = 1 LIMIT 1");
+    $stmt->execute([':slug' => $slug]);
+    $product = $stmt->fetch();
+} catch (Throwable $e) {
+    error_log('Product detail query failed: ' . $e->getMessage());
+    foreach (load_products_fallback() as $row) {
+        if (($row['slug'] ?? '') === $slug) {
+            $product = $row;
+            break;
+        }
+    }
+}
 
 if (!$product) {
     $page_title = 'Product Not Found';
@@ -12,6 +23,20 @@ if (!$product) {
     echo '<div class="max-w-4xl mx-auto px-4 py-24 text-center"><h1 class="font-display text-3xl font-semibold text-[#1d1d1f] mb-3">Product not found</h1><p class="text-sm text-[#6e6e73] mb-6">The requested Apple product could not be found in the active catalogue.</p><a href="products.php" class="inline-block px-6 py-2.5 rounded-full bg-[#0071e3] text-white text-sm font-medium">Back to Products</a></div>';
     require_once __DIR__ . '/../app/includes/footer.php';
     exit;
+}
+
+$related = [];
+try {
+    $rel_stmt = $pdo->prepare("SELECT * FROM products WHERE category = :cat AND id != :id AND is_active = 1 LIMIT 3");
+    $rel_stmt->execute([':cat' => $product['category'], ':id' => $product['id']]);
+    $related = $rel_stmt->fetchAll();
+} catch (Throwable $e) {
+    error_log('Related products query failed: ' . $e->getMessage());
+    $related = array_slice(
+        array_values(array_filter(load_products_fallback(), static fn($p) => ($p['category'] ?? '') === ($product['category'] ?? '') && ($p['slug'] ?? '') !== $slug)),
+        0,
+        3
+    );
 }
 
 $page_title = $product['name'] . ' — Specifications & Enquiry';
@@ -22,10 +47,6 @@ $page_description = mb_substr(
     158
 );
 require_once __DIR__ . '/../app/includes/header.php';
-
-$rel_stmt = $pdo->prepare("SELECT * FROM products WHERE category = :cat AND id != :id AND is_active = 1 LIMIT 3");
-$rel_stmt->execute([':cat' => $product['category'], ':id' => $product['id']]);
-$related = $rel_stmt->fetchAll();
 
 $specs_list = array_values(array_filter(array_map('trim', explode('|', $product['key_specs'] ?? '')), fn($s) => $s !== '' && !preg_match('/₹|\bINR\b|\bRs\.?/ui', $s)));
 $finishes = array_filter(array_map('trim', explode(',', $product['colors'] ?? '')));

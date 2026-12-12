@@ -2,7 +2,6 @@
 require_once __DIR__ . '/../app/includes/bootstrap.php';
 $page_title = 'Product Portfolio & Compare';
 $page_description = 'Explore the Apple product portfolio distributed by GE Tradecom Pvt. Ltd. across Assam — iPhone, Mac, iPad, Apple Watch, AirPods and TV & Home.';
-require_once __DIR__ . '/../app/includes/header.php';
 
 $categories = ['All', 'iPhone', 'Mac', 'iPad', 'Watch', 'AirPods', 'TV & Home'];
 $selected_category = $_GET['category'] ?? 'All';
@@ -11,26 +10,43 @@ if (!in_array($selected_category, $categories, true)) {
 }
 $search = trim($_GET['q'] ?? '');
 
-$sql = "SELECT * FROM products WHERE is_active = 1";
-$params = [];
+$products = [];
+try {
+    $sql = "SELECT * FROM products WHERE is_active = 1";
+    $params = [];
 
-if ($selected_category !== 'All') {
-    $sql .= " AND category = :category";
-    $params[':category'] = $selected_category;
+    if ($selected_category !== 'All') {
+        $sql .= " AND category = :category";
+        $params[':category'] = $selected_category;
+    }
+
+    if ($search !== '') {
+        $sql .= " AND (name LIKE :q1 OR tagline LIKE :q2 OR key_specs LIKE :q3)";
+        $like = '%' . $search . '%';
+        $params[':q1'] = $like;
+        $params[':q2'] = $like;
+        $params[':q3'] = $like;
+    }
+
+    $sql .= " ORDER BY FIELD(category, 'iPhone', 'Mac', 'iPad', 'Watch', 'AirPods', 'TV & Home'), FIELD(slug, 'iphone-duo', 'iphone-18-pro-max', 'iphone-18-pro', 'iphone-air', 'iphone-17', 'iphone-17e', 'iphone-16'), id ASC";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
+    $products = $stmt->fetchAll();
+} catch (Throwable $e) {
+    error_log('Products query failed: ' . $e->getMessage());
+    $products = array_values(array_filter(load_products_fallback(), static function ($p) use ($selected_category, $search) {
+        if ($selected_category !== 'All' && ($p['category'] ?? '') !== $selected_category) {
+            return false;
+        }
+        if ($search !== '') {
+            $haystack = strtolower(($p['name'] ?? '') . ' ' . ($p['tagline'] ?? '') . ' ' . ($p['key_specs'] ?? ''));
+            return str_contains($haystack, strtolower($search));
+        }
+        return true;
+    }));
 }
 
-if ($search !== '') {
-    $sql .= " AND (name LIKE :q1 OR tagline LIKE :q2 OR key_specs LIKE :q3)";
-    $like = '%' . $search . '%';
-    $params[':q1'] = $like;
-    $params[':q2'] = $like;
-    $params[':q3'] = $like;
-}
-
-$sql .= " ORDER BY FIELD(category, 'iPhone', 'Mac', 'iPad', 'Watch', 'AirPods', 'TV & Home'), FIELD(slug, 'iphone-duo', 'iphone-18-pro-max', 'iphone-18-pro', 'iphone-air', 'iphone-17', 'iphone-17e', 'iphone-16'), id ASC";
-$stmt = $pdo->prepare($sql);
-$stmt->execute($params);
-$products = $stmt->fetchAll();
+require_once __DIR__ . '/../app/includes/header.php';
 // #region agent log
 $__cats = [];
 foreach ($products as $__p) { $__cats[$__p['category']] = ($__cats[$__p['category']] ?? 0) + 1; }
